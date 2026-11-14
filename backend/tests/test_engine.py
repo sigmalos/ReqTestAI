@@ -200,3 +200,47 @@ async def test_ablation_presets_switch_stages():
     assert llm.stage_count("quality") == 1 and llm.stage_count("supplement") == 0
     scenario_prompt = next(m for s, m in llm.calls if s == "scenario" and "REQ-004" in m[-1]["content"][-3000:])
     assert "质量问题" in scenario_prompt[-1]["content"]
+
+
+# --------------------------------------------------------------------------- 实验评估
+async def test_evaluate_run_metrics():
+    import json as _json
+
+    from reqtestai.evaluation import evaluate_run
+
+    reference = {
+        "reference_requirements": [
+            {"id": "R1", "description": "借阅", "test_points": [{"id": "R1-P1", "type": "normal", "description": "x"}]},
+            {"id": "R2", "description": "上限", "test_points": [{"id": "R2-P1", "type": "boundary", "description": "y"},
+                                                               {"id": "R2-P2", "type": "boundary", "description": "z"}]},
+        ],
+        "reference_issues": [{"id": "I1", "requirement_id": "R2", "type": "ambiguity", "description": "q"}],
+    }
+
+    def judge_cases(text):
+        ids = sorted(set(__import__("re").findall(r'"case_id": "(TC-\d+)"', text)))
+        return {"judgments": [{"case_id": i, "valid": i != ids[-1], "requirement_ids": ["R1"] if n == 0 else ["R2"],
+                               "test_points": ["R1-P1"] if n == 0 else ["R2-P1"]} for n, i in enumerate(ids)]}
+
+    judge = FakeLLM({
+        "judge_cases": judge_cases,
+        "judge_extraction": lambda _: {"matches": [{"reference_id": "R1", "correct": True},
+                                                   {"reference_id": "R2", "correct": False}]},
+        "judge_issues": lambda _: {"judgments": [{"issue_id": "ISS-001", "matched_reference": "I1", "valid": True},
+                                                 {"issue_id": "ISS-002", "matched_reference": None, "valid": False}]},
+    })
+    from reqtestai.metamodel import RequirementIssue
+    cases = [_case("TC-001", "REQ-001"), _case("TC-002", "REQ-002", "boundary", {"n": "4"}),
+             _case("TC-003", "REQ-002", "boundary", {"n": "4"})]
+    issues = [RequirementIssue(id="ISS-001", type="ambiguity", description="a"),
+              RequirementIssue(id="ISS-002", type="ambiguity", description="b")]
+    res = await evaluate_run(judge, "原文", reference, cases=cases, model=RequirementModel.model_validate(ANALYSIS),
+                             issues=issues, seconds=12.3)
+    m = res["metrics"]
+    assert m["case_validity"] == round(2 / 3 * 100, 2)
+    assert m["requirement_coverage"] == 100.0 and m["test_point_coverage"] == round(2 / 3 * 100, 2)
+    assert m["duplicate_rate"] == round(1 / 3 * 100, 2)
+    assert m["extraction_accuracy"] == 50.0
+    assert m["issue_precision"] == 50.0 and m["issue_recall"] == 100.0
+    assert m["test_point_coverage_by_type"] == {"normal": 100.0, "boundary": 50.0}
+    _json.dumps(res)  # 可序列化

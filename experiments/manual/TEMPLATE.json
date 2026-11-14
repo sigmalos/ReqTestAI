@@ -1,0 +1,17 @@
+{
+  "designer": "成员姓名",
+  "design_minutes": 0,
+  "note": "只阅读原始需求完成，未参考工具输出",
+  "test_cases": [
+    {
+      "title": "在借 4 本时再借 1 本",
+      "requirement_ids": ["REQ-002"],
+      "type": "boundary",
+      "priority": "high",
+      "preconditions": ["用户已登录", "当前在借 4 本"],
+      "steps": ["选择一本库存充足的图书", "点击借阅"],
+      "test_data": [{"name": "当前在借数量", "value": "4"}],
+      "expected_result": "借阅成功，在借数量变为 5"
+    }
+  ]
+}
