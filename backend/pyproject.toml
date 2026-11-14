@@ -1,0 +1,38 @@
+[project]
+name = "reqtestai"
+version = "0.1.0"
+description = "ReqTestAI: 基于大语言模型的需求理解与自动化测试用例生成工具"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlalchemy>=2.0",
+    "openai>=1.40",
+    "python-multipart>=0.0.9",
+    "openpyxl>=3.1",
+]
+
+[project.scripts]
+reqtestai = "reqtestai.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["reqtestai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["live: 需要真实 LLM API 的测试（默认跳过，使用 -m live 运行）"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
