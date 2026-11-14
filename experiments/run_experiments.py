@@ -174,7 +174,7 @@ def summarize(all_results: dict[str, dict[str, dict]], out: Path, meta: dict) ->
             lines.append(f"| {name} | " + " | ".join(_fmt(agg[c].get(key)) for c in cols) + " |")
         return lines
 
-    md = [f"# ReqTestAI 实验结果汇总", "",
+    md = ["# ReqTestAI 实验结果汇总", "",
           f"- 运行时间：{meta['time']}", f"- 生成模型：`{meta['model']}`　裁判模型：`{meta['judge_model']}`",
           f"- 案例：{', '.join(all_results)}（共 {len(all_results)} 个，各指标为案例平均值）",
           "- 指标由裁判模型依据人工编制的参考需求 / 参考测试点 / 参考问题判定，详见 eval/ 下的逐条判定记录；"

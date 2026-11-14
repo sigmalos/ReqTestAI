@@ -79,13 +79,13 @@ class LLMClient:
         return {}
 
     @classmethod
-    def from_settings(cls, settings: Settings | None = None, model: str | None = None) -> "LLMClient":
+    def from_settings(cls, settings: Settings | None = None, model: str | None = None) -> LLMClient:
         s = settings or get_settings()
         return cls(base_url=s.openai_base_url, api_key=s.model_api_key, model=model or s.model_name,
                    temperature=s.llm_temperature, timeout=s.llm_timeout, concurrency=s.llm_concurrency,
                    thinking=s.llm_thinking)
 
-    def with_model(self, model: str) -> "LLMClient":
+    def with_model(self, model: str) -> LLMClient:
         """共享调用记录、仅切换模型名称（用于裁判模型等）。"""
         clone = LLMClient(self.base_url, self.api_key, model, self.temperature, self.timeout,
                           self.concurrency, self.thinking, self.records)

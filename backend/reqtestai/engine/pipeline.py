@@ -14,7 +14,7 @@ from __future__ import annotations
 import asyncio
 import time
 from collections import defaultdict
-from typing import Awaitable, Callable
+from collections.abc import Awaitable, Callable
 
 from pydantic import BaseModel, Field
 
@@ -100,7 +100,7 @@ async def run_generation(
     await _emit(progress, lo, f"开始为 {len(targets)} 条需求生成测试场景与用例")
     results = await asyncio.gather(*(one(r) for r in targets), return_exceptions=True)
     scenarios, cases, warnings = [], [], []
-    for req, g in zip(targets, results):
+    for req, g in zip(targets, results, strict=True):
         if isinstance(g, BaseException):
             warnings.append(f"{req.id} 生成失败：{g}")
             continue
@@ -133,16 +133,16 @@ async def run_coverage_feedback(
                     f"第 {rnd} 轮覆盖反馈：{len(targets)} 条需求待补充 "
                     f"（未覆盖 {len(report.uncovered_requirements)}，部分覆盖 {len(report.partial_requirements)}）")
 
-        async def one(item):
+        async def one(item, pool=cases + added, round_no=rnd):
             missing = item.missing_types if item.case_ids else item.expected_types
-            titles = [c.title for c in cases + added if item.requirement_id in c.requirement_ids]
+            titles = [c.title for c in pool if item.requirement_id in c.requirement_ids]
             return await supplement_cases(llm, by_id[item.requirement_id],
                                           [f"{t}({TYPE_LABEL.get(t, t)})" for t in missing],
-                                          titles, known, rnd, opts.max_repair)
+                                          titles, known, round_no, opts.max_repair)
 
         results = await asyncio.gather(*(one(t) for t in targets), return_exceptions=True)
         new: list[TestCaseRecord] = []
-        for item, res in zip(targets, results):
+        for item, res in zip(targets, results, strict=True):
             if isinstance(res, BaseException):
                 warnings.append(f"{item.requirement_id} 补充生成失败：{res}")
             else:

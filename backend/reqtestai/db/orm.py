@@ -45,13 +45,13 @@ class Project(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_now, onupdate=_now)
 
-    requirements: Mapped[list["RequirementRow"]] = relationship(
+    requirements: Mapped[list[RequirementRow]] = relationship(
         back_populates="project", cascade="all, delete-orphan", order_by="RequirementRow.id")
-    test_cases: Mapped[list["TestCaseRow"]] = relationship(
+    test_cases: Mapped[list[TestCaseRow]] = relationship(
         back_populates="project", cascade="all, delete-orphan", order_by="TestCaseRow.id")
-    issues: Mapped[list["IssueRow"]] = relationship(cascade="all, delete-orphan", order_by="IssueRow.id")
-    scenarios: Mapped[list["ScenarioRow"]] = relationship(cascade="all, delete-orphan", order_by="ScenarioRow.id")
-    llm_calls: Mapped[list["LLMCallRow"]] = relationship(cascade="all, delete-orphan")
+    issues: Mapped[list[IssueRow]] = relationship(cascade="all, delete-orphan", order_by="IssueRow.id")
+    scenarios: Mapped[list[ScenarioRow]] = relationship(cascade="all, delete-orphan", order_by="ScenarioRow.id")
+    llm_calls: Mapped[list[LLMCallRow]] = relationship(cascade="all, delete-orphan")
 
 
 class RequirementRow(Base):
@@ -71,7 +71,7 @@ class RequirementRow(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_now, onupdate=_now)
 
     project: Mapped[Project] = relationship(back_populates="requirements")
-    test_cases: Mapped[list["TestCaseRow"]] = relationship(secondary=requirement_case,
+    test_cases: Mapped[list[TestCaseRow]] = relationship(secondary=requirement_case,
                                                            back_populates="requirements")
 
 

@@ -37,3 +37,7 @@ addopts = "-m 'not live'"
 [tool.ruff]
 line-length = 110
 target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["B008", "E501", "UP042"]  # B008：FastAPI 的 Depends/File 默认参数是标准写法；UP042：保持 str 枚举的 str() 行为

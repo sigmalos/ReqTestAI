@@ -217,7 +217,7 @@ async def evaluate_run(judge: ChatModel, raw_text: str, reference: dict, *, case
         tasks["issues"] = judge_issues(judge, raw_text, reference, issues, model)
     keys = [k for k, v in tasks.items() if v is not None]
     values = await asyncio.gather(*(tasks[k] for k in keys))
-    out = dict(zip(keys, values))
+    out = dict(zip(keys, values, strict=True))
 
     metrics: dict[str, Any] = {"total_cases": len(cases)}
     verdicts: list[_CaseVerdict] = out.get("cases", [])

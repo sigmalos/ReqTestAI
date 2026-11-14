@@ -13,8 +13,17 @@ from ..llm import prompts
 from ..llm.client import ChatModel
 from ..llm.structured import generate_structured
 from ..metamodel import (
-    CaseCertainty, CaseStatus, Certainty, Requirement, RequirementIssue, ReviewResult, ScenarioSet,
-    TestCase, TestCaseRecord, TestCaseSet, TestScenario,
+    CaseCertainty,
+    CaseStatus,
+    Certainty,
+    Requirement,
+    RequirementIssue,
+    ReviewResult,
+    ScenarioSet,
+    TestCase,
+    TestCaseRecord,
+    TestCaseSet,
+    TestScenario,
 )
 from .design_methods import design_hints
 

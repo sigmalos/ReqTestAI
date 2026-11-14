@@ -8,7 +8,14 @@ from reqtestai.engine.pipeline import ABLATION_PRESETS, PipelineOptions, run_pip
 from reqtestai.engine.quality import merge_issues, rule_check
 from reqtestai.llm.structured import StructuredOutputError, extract_json, generate_structured
 from reqtestai.metamodel import (
-    CaseStatus, Certainty, IssueType, Requirement, RequirementModel, ScenarioType, TestCaseRecord, TestCaseSet,
+    CaseStatus,
+    Certainty,
+    IssueType,
+    Requirement,
+    RequirementModel,
+    ScenarioType,
+    TestCaseRecord,
+    TestCaseSet,
 )
 
 from .fake_llm import ANALYSIS, LIBRARY_TEXT, FakeLLM

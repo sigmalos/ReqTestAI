@@ -81,7 +81,7 @@ def _dedup_project(db: Session, project) -> int:
     rows = repo.project_cases(db, project.id)
     records = [repo.case_from_row(r) for r in rows]
     n = mark_duplicates(records)
-    for row, rec in zip(rows, records):
+    for row, rec in zip(rows, records, strict=True):
         row.status, row.duplicate_of = rec.status.value, rec.duplicate_of
     return n
 

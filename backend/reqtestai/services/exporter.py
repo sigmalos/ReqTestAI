@@ -85,7 +85,7 @@ def to_markdown(project: Project, coverage: CoverageReport) -> str:
                 f"　**确定性**：{CERT_CN[r.certainty.value]}",
                 f"- **描述**：{r.description}",
                 f"- **前置条件**：{_items(r.preconditions)}",
-                f"- **输入**：" + ("；".join(_input_desc(f) for f in r.inputs) or "—"),
+                "- **输入**：" + ("；".join(_input_desc(f) for f in r.inputs) or "—"),
                 f"- **业务规则**：{_items(r.business_rules)}",
                 f"- **约束条件**：{_items(r.constraints)}",
                 f"- **预期行为**：{_items(r.expected_behavior)}",
@@ -154,7 +154,7 @@ def to_xlsx(project: Project, coverage: CoverageReport) -> bytes:
                          "异常处理", "原文来源", "确认状态"],
            [[r.id, r.title, REQ_TYPE_CN.get(r.type.value), r.description, _items(r.preconditions),
              _items(r.business_rules), _items(r.constraints), _items(r.expected_behavior), _items(r.error_handling),
-             r.source_text, row.confirm_status] for r, row in zip(reqs, project.requirements)],
+             r.source_text, row.confirm_status] for r, row in zip(reqs, project.requirements, strict=True)],
            [10, 18, 10, 30, 25, 25, 25, 25, 25, 30, 10])
     _sheet(wb, "需求问题", ["问题编号", "需求编号", "类型", "严重度", "问题描述", "澄清问题", "来源", "状态", "答复"],
            [[i.issue_id, i.requirement_id or "全局", ISSUE_CN.get(i.type), PRIORITY_CN.get(i.severity), i.description,

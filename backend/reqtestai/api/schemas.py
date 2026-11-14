@@ -43,7 +43,7 @@ class ProjectOut(BaseModel):
     stats: ProjectStats
 
     @classmethod
-    def of(cls, p: Project) -> "ProjectOut":
+    def of(cls, p: Project) -> ProjectOut:
         return cls(
             id=p.id, name=p.name, description=p.description, raw_text=p.raw_text, system_name=p.system_name,
             status=p.status, created_at=p.created_at, updated_at=p.updated_at,
@@ -69,7 +69,7 @@ class RequirementOut(BaseModel):
     data: dict[str, Any]
 
     @classmethod
-    def of(cls, r: RequirementRow) -> "RequirementOut":
+    def of(cls, r: RequirementRow) -> RequirementOut:
         return cls(id=r.id, req_id=r.req_id, confirm_status=r.confirm_status, source_verified=r.source_verified,
                    case_count=sum(1 for c in r.test_cases if c.status != "duplicate"),
                    data=repo.requirement_from_row(r).model_dump(mode="json"))
@@ -100,7 +100,7 @@ class IssueOut(BaseModel):
     answer: str
 
     @classmethod
-    def of(cls, i: IssueRow) -> "IssueOut":
+    def of(cls, i: IssueRow) -> IssueOut:
         return cls(id=i.id, issue_id=i.issue_id, requirement_id=i.requirement_id, type=i.type, severity=i.severity,
                    description=i.description, evidence=i.evidence, clarification_questions=i.clarification_questions,
                    suggestion=i.suggestion, source=i.source, status=i.status, answer=i.answer)
@@ -126,7 +126,7 @@ class ScenarioOut(BaseModel):
     data: dict[str, Any]
 
     @classmethod
-    def of(cls, s: ScenarioRow) -> "ScenarioOut":
+    def of(cls, s: ScenarioRow) -> ScenarioOut:
         return cls(id=s.id, data=repo.scenario_from_row(s).model_dump(mode="json"))
 
 
@@ -136,7 +136,7 @@ class CaseOut(BaseModel):
     updated_at: datetime
 
     @classmethod
-    def of(cls, row: TestCaseRow) -> "CaseOut":
+    def of(cls, row: TestCaseRow) -> CaseOut:
         return cls(pk=row.id, data=repo.case_from_row(row).model_dump(mode="json"), updated_at=row.updated_at)
 
 

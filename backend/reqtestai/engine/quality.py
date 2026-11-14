@@ -9,7 +9,13 @@ from ..llm import prompts
 from ..llm.client import ChatModel
 from ..llm.structured import generate_structured
 from ..metamodel import (
-    Certainty, IssueType, QualityReport, RequirementIssue, RequirementModel, RequirementType, Severity,
+    Certainty,
+    IssueType,
+    QualityReport,
+    RequirementIssue,
+    RequirementModel,
+    RequirementType,
+    Severity,
 )
 from .textsim import jaccard
 
