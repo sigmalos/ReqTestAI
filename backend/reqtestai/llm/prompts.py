@@ -41,7 +41,8 @@ def analysis_messages(requirement_text: str, clarifications: list[dict] | None =
 1. 将需求拆分为独立、原子、可单独测试的需求条目（一条需求只描述一个功能或一条规则）；
 2. 识别每条需求的功能描述、参与者、前置条件和正常情况下的预期行为（expected_behavior）；
 3. 提取业务规则（business_rules）和数量、时间、范围等约束条件（constraints）；
-4. 识别输入参数（inputs）：原文明确给出数值范围或长度限制时，填写 min_value/max_value 或 min_length/max_length；
+4. 识别输入参数（inputs）：只列出用户可直接输入或选择的参数；原文明确给出合法取值范围或长度限制时，
+   填写 min_value/max_value 或 min_length/max_length（由系统计算得到的量，如逾期天数，不要填写取值范围）；
 5. 若原文说明了失败或异常时系统的行为，填写 error_handling；未说明的不要编造；
 6. 识别需求中可能存在的歧义和缺失条件，写入该需求的 open_questions；
 7. 不要自行补充原文中没有明确规定的业务规则；确需补充的推断内容必须标记为 inferred 或 to_confirm；
@@ -109,6 +110,7 @@ def scenario_messages(requirement: BaseModel, context: list[str], design_hints: 
 1. 结合等价类划分、边界值分析、决策表、状态迁移等方法，在 design_method 中写明所用方法；
 2. 下方“测试设计建议”由工具根据需求模型自动推导，请逐条落实为场景；
 3. 每个场景的 expected_outcome 必须能从需求条目中得到支持，并在 basis 中写明依据；
+   场景的前置状态必须是系统中可能真实存在的状态（不要构造“已在借 6 本”“续借次数为 2”这类违反约束、不可达的状态）；
 4. 需求中没有明确规定的预期行为不得编造：此类场景的 certainty 标记为 to_confirm，并在 expected_outcome 中写明“待确认：…”；
 5. 场景数量以落实设计建议为准，一般 4～10 个；场景之间不要重复或仅措辞不同；
 6. requirement_ids 至少包含 {getattr(requirement, 'id', '')}，若场景同时验证其他需求可一并列出。

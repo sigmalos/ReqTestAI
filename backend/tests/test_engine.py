@@ -110,7 +110,9 @@ def test_rule_check_detects_four_dimensions():
     assert ("REQ-001", IssueType.ambiguity) in types
     assert ("REQ-001", IssueType.untestability) in types
     assert any(t == IssueType.inconsistency for _, t in types)
-    assert ("REQ-002", IssueType.untestability) in types  # 有约束但未说明失败时的处理
+    # 有约束但未说明失败时的处理：汇总为一条全局可测试性问题
+    glob = [i for i in rule_check(model) if i.requirement_id is None and i.type == IssueType.untestability]
+    assert len(glob) == 1 and "REQ-002" in glob[0].description and "REQ-003" in glob[0].description
 
 
 def test_merge_issues_deduplicates_rule_and_llm():
@@ -198,7 +200,8 @@ async def test_ablation_presets_switch_stages():
     llm = FakeLLM()
     await run_pipeline(llm, LIBRARY_TEXT, ABLATION_PRESETS["v3_structured_quality"])
     assert llm.stage_count("quality") == 1 and llm.stage_count("supplement") == 0
-    scenario_prompt = next(m for s, m in llm.calls if s == "scenario" and "REQ-004" in m[-1]["content"][-3000:])
+    scenario_prompt = next(m for s, m in llm.calls
+                           if s == "scenario" and '"id":"REQ-004"' in m[-1]["content"].split("目标需求：")[1][:200])
     assert "质量问题" in scenario_prompt[-1]["content"]
 
 

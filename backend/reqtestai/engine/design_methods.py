@@ -97,14 +97,14 @@ def boundary_points(bound: NumericBound) -> list[BoundaryPoint]:
         h = bound.high
         if h > 1:
             pts.append((0, "有效（最小合法取值）"))
-        pts += [(h - step, "有效"), (h, "有效（上边界）"), (h + step, "无效（超出上限）")]
+        pts += [(h - step, "有效"), (h, "有效（上边界）"), (h + step, "超出上限，应被拒绝")]
     elif bound.kind == "min" and bound.low is not None:
         lo = bound.low
-        pts += [(lo - step, "无效（低于下限）"), (lo, "有效（下边界）"), (lo + step, "有效")]
+        pts += [(lo - step, "低于下限，应被拒绝"), (lo, "有效（下边界）"), (lo + step, "有效")]
     elif bound.kind == "range" and bound.low is not None and bound.high is not None:
         lo, h = bound.low, bound.high
-        pts += [(lo - step, "无效（低于下限）"), (lo, "有效（下边界）"), (lo + step, "有效"),
-                (h - step, "有效"), (h, "有效（上边界）"), (h + step, "无效（超出上限）")]
+        pts += [(lo - step, "低于下限，应被拒绝"), (lo, "有效（下边界）"), (lo + step, "有效"),
+                (h - step, "有效"), (h, "有效（上边界）"), (h + step, "超出上限，应被拒绝")]
     elif bound.kind == "threshold" and bound.low is not None:
         t = bound.low
         pts += [(t - step, "临界点以下"), (t, "临界点"), (t + step, "临界点以上")]
@@ -136,7 +136,7 @@ def equivalence_classes(req: Requirement) -> list[str]:
         elif f.data_type == DataType.boolean:
             out.append(f"{f.name}：true / false")
         if f.required:
-            out.append(f"{f.name}：为空/未提供（无效等价类，只需一个场景）")
+            out.append(f"{f.name}：为空/未提供（无效等价类，只需一个场景；若该参数由系统计算而非用户输入则忽略）")
     return out
 
 
@@ -171,7 +171,9 @@ def design_hints(req: Requirement) -> str:
     lines: list[str] = []
     bounds = extract_bounds(req)
     if bounds:
-        lines.append("【边界值分析】")
+        lines.append("【边界值分析】（取值指用户输入值或“操作完成后”的数量；"
+                     "若约束针对系统状态，如“在借最多 5 本”，应设计为“已有 4 本再借 1 本 / 已有 5 本再借 1 本”，"
+                     "不要构造违反约束、系统中不可能存在的前置状态）")
         for b in bounds:
             pts = boundary_points(b)
             if pts:

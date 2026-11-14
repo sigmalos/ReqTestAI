@@ -87,8 +87,8 @@ async def generate_cases(llm: ChatModel, req: Requirement, scenarios: list[TestS
         if c.scenario_id not in sc_ids:
             c.scenario_id = None
         sc = sc_by_id.get(c.scenario_id or "")
-        if sc is not None and sc.certainty != Certainty.explicit:
-            c.certainty = CaseCertainty.to_confirm  # 场景依据为推断/待确认时，用例同样待确认
+        if sc is not None and sc.certainty == Certainty.to_confirm:
+            c.certainty = CaseCertainty.to_confirm  # 场景预期待确认时，用例同样待确认
         cases.append(to_record(c, source="generated"))
     return cases, res.unresolved_errors
 

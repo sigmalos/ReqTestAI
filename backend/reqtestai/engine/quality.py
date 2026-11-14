@@ -26,6 +26,7 @@ def rule_check(model: RequirementModel) -> list[RequirementIssue]:
     """基于元模型字段的确定性检查（不调用 LLM）。"""
     issues: list[RequirementIssue] = []
     numeric_rules: dict[tuple[str, str, str], set[tuple[str, str]]] = defaultdict(set)
+    no_error_handling: list[str] = []
 
     for r in model.requirements:
         # 明确性：模糊词语
@@ -57,16 +58,21 @@ def rule_check(model: RequirementModel) -> list[RequirementIssue]:
                 clarification_questions=["该功能执行成功后系统应呈现什么结果？"],
             ))
         elif r.condition_items() and not r.error_handling and r.type != RequirementType.non_functional:
-            issues.append(RequirementIssue(
-                requirement_id=r.id, type=IssueType.untestability, severity=Severity.low, source="rule",
-                description="需求未说明条件不满足（失败）时系统的返回结果或提示信息", evidence=r.source_text,
-                clarification_questions=["当条件不满足时，系统应如何提示用户（错误信息、是否允许重试等）？"],
-            ))
+            no_error_handling.append(r.id)
         # 收集数值约束，用于一致性检查
         for t in [r.description, *(i.content for i in r.condition_items())]:
             for m in _NUMERIC_RULE.finditer(t):
                 key = (m.group(1), m.group(2), m.group(4))
                 numeric_rules[key].add((m.group(3), r.id))
+
+    # 可测试性：失败时的系统反馈缺失属于普遍现象，汇总为一条全局问题，避免逐条重复报告
+    if no_error_handling:
+        issues.append(RequirementIssue(
+            requirement_id=None, type=IssueType.untestability, severity=Severity.low, source="rule",
+            description=f"{len(no_error_handling)} 条带约束的需求未说明条件不满足时系统的返回结果或提示信息："
+                        + "、".join(no_error_handling),
+            clarification_questions=["当条件不满足时，系统应统一如何反馈（错误提示文案、错误码、是否允许重试）？"],
+        ))
 
     # 一致性：同一约束出现不同数值
     for (verb, subject, unit), values in numeric_rules.items():
@@ -125,7 +131,9 @@ def merge_issues(rule_issues: list[RequirementIssue], llm_issues: list[Requireme
                 continue
             same_word = ri.type == IssueType.ambiguity and any(
                 w in li.description + li.evidence for w in _VAGUE_RE.findall(ri.description))
-            if same_word or ri.type == IssueType.untestability or jaccard(_issue_text(li), _issue_text(ri)) >= 0.25:
+            # 规则检查的“待确认/开放问题”与 LLM 对同一需求的完整性问题通常是同一回事，直接合并
+            if (same_word or ri.type in (IssueType.untestability, IssueType.incompleteness)
+                    or jaccard(_issue_text(li), _issue_text(ri)) >= 0.25):
                 target = li
                 break
         if target is None:
