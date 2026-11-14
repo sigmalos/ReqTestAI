@@ -72,6 +72,7 @@ async def analyze_project(project_id: int, progress: Progress, *, use_clarificat
         project.options = {**(project.options or {}), "clarifications": clar,
                            "glossary": result.model.glossary}
         repo.save_llm_calls(db, project.id, llm.records)
+    progress(100, f"分析完成：{len(reqs)} 条结构化需求，{len(issues)} 个需求问题")
     return {"requirements": len(reqs), "issues": len(issues), "clarifications": len(clar),
             "warnings": result.unresolved_errors, "seconds": round(time.perf_counter() - t0, 2)}
 
@@ -154,6 +155,7 @@ async def supplement_project(project_id: int, progress: Progress, *, options: di
         repo.add_cases(db, project, added)
         dups = _dedup_project(db, project)
         repo.save_llm_calls(db, project.id, llm.records)
+    progress(100, f"补充完成：{rounds} 轮反馈，新增 {len(added)} 条用例")
     return {"supplemented": len(added), "feedback_rounds": rounds, "duplicates": dups, "warnings": warnings}
 
 

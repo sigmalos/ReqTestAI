@@ -65,7 +65,8 @@ onMounted(load)
 
 <style scoped>
 .title { display: flex; align-items: center; gap: 10px; margin-top: 8px !important; }
-.steps { min-width: 420px; flex: 0 1 520px; }
+.steps { width: 640px; max-width: 100%; }
+.steps :deep(.el-step__title) { white-space: nowrap; font-size: 13px; }
 .tabs :deep(.el-tabs__header) { margin-bottom: 16px; }
 .badge { margin-left: 4px; }
 .badge :deep(.el-badge__content) { transform: translateY(-2px); }

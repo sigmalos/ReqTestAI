@@ -52,9 +52,9 @@ onMounted(refreshHealth)
 .logo span { font-size: 18px; font-weight: 700; letter-spacing: .5px; }
 .logo small { opacity: .75; font-size: 12px; }
 .nav { display: flex; align-items: center; gap: 6px; }
-.nav-link { display: flex; align-items: center; gap: 4px; color: #dbe7f3; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; }
+.nav-link { white-space: nowrap; display: flex; align-items: center; gap: 4px; color: #dbe7f3; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; }
 .nav-link:hover, .nav-link.active { background: #ffffff1f; color: #fff; }
 .model-tag { margin-left: 8px; }
 .main { padding: 0; }
-@media (max-width: 700px) { .logo small { display: none; } .header { padding: 0 12px; } }
+@media (max-width: 700px) { .logo small, .model-tag { display: none; } .header { padding: 0 12px; } }
 </style>
