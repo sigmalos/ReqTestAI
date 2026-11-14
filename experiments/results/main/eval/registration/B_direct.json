@@ -1,0 +1,326 @@
+{
+ "metrics": {
+  "total_cases": 25,
+  "valid_cases": 25,
+  "case_validity": 100.0,
+  "requirement_coverage": 100.0,
+  "test_point_coverage": 88.46,
+  "duplicate_rate": 0.0,
+  "to_confirm_rate": 4.0,
+  "uncovered_reference_requirements": [],
+  "uncovered_test_points": [
+   "R5-P3",
+   "R6-P1",
+   "R7-P3"
+  ],
+  "test_point_coverage_by_type": {
+   "normal": 100.0,
+   "boundary": 90.91,
+   "exception": 83.33,
+   "business_rule": 100.0,
+   "combination": 0.0
+  },
+  "design_seconds": 19.6,
+  "llm_calls": 1,
+  "llm_attempts": 1,
+  "llm_failed": 0,
+  "llm_prompt_tokens": 727,
+  "llm_completion_tokens": 4042,
+  "llm_latency_s": 19.62,
+  "feedback_rounds": 0,
+  "judge_calls": {
+   "calls": 2,
+   "attempts": 2,
+   "failed": 0,
+   "prompt_tokens": 5678,
+   "completion_tokens": 1459,
+   "latency_s": 26.9
+  }
+ },
+ "judgments": {
+  "cases": [
+   {
+    "case_id": "TC-001",
+    "valid": true,
+    "reason": "合法数据注册成功场景，步骤明确、预期可判定，验证注册基本流程",
+    "requirement_ids": [
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "test_points": [
+     "R1-P1",
+     "R2-P2",
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-002",
+    "valid": true,
+    "reason": "10位手机号边界被拒绝，预期提示与需求一致",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-003",
+    "valid": true,
+    "reason": "含非数字字符的手机号被拒绝，符合需求规则",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P3"
+    ]
+   },
+   {
+    "case_id": "TC-004",
+    "valid": true,
+    "reason": "已注册手机号重复注册被拒绝，符合需求",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P4"
+    ]
+   },
+   {
+    "case_id": "TC-005",
+    "valid": true,
+    "reason": "8位含字母数字密码边界合法，注册成功预期可判定",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-006",
+    "valid": true,
+    "reason": "20位密码为长度上限边界，含字母数字，注册成功符合需求",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-007",
+    "valid": true,
+    "reason": "7位密码低于下限被拒绝，符合需求",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-008",
+    "valid": true,
+    "reason": "21位密码超上限被拒绝，符合需求",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-009",
+    "valid": true,
+    "reason": "纯字母密码被拒绝，符合密码需同时包含字母和数字的规则",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P4"
+    ]
+   },
+   {
+    "case_id": "TC-010",
+    "valid": true,
+    "reason": "纯数字密码被拒绝，符合密码规则",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P4"
+    ]
+   },
+   {
+    "case_id": "TC-011",
+    "valid": true,
+    "reason": "5分钟内有效验证码注册成功，验证验证码有效性窗口",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-012",
+    "valid": true,
+    "reason": "超过5分钟的验证码失效，符合需求",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-013",
+    "valid": true,
+    "reason": "错误验证码被拒绝，符合需求",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-014",
+    "valid": true,
+    "reason": "2字符用户名为长度下限边界，注册成功符合需求",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-015",
+    "valid": true,
+    "reason": "16字符用户名为长度上限边界，注册成功符合需求",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-016",
+    "valid": true,
+    "reason": "用户名1个字符被拒绝，符合需求4，预期结果可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-017",
+    "valid": true,
+    "reason": "用户名17个字符被拒绝，符合需求4边界，预期结果可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P3"
+    ]
+   },
+   {
+    "case_id": "TC-018",
+    "valid": true,
+    "reason": "用户名含特殊字符 ab@# 被拒绝，符合需求4，预期结果可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P4"
+    ]
+   },
+   {
+    "case_id": "TC-019",
+    "valid": true,
+    "reason": "正确手机号密码登录成功并跳转首页，符合需求5，预期结果可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-020",
+    "valid": true,
+    "reason": "错误密码登录失败符合需求5，预期结果中具体提示文案为常见默认行为且未标记待确认，属于对未明确文案的合理限定但核心预期（登录失败）可从需求支持",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-021",
+    "valid": true,
+    "reason": "连续输错5次后锁定且锁定期间正确密码也无法登录，符合需求6，预期结果可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2",
+     "R6-P3"
+    ]
+   },
+   {
+    "case_id": "TC-022",
+    "valid": true,
+    "reason": "锁定30分钟后可重新登录，符合需求6，前置条件明确，预期结果可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P4"
+    ]
+   },
+   {
+    "case_id": "TC-023",
+    "valid": true,
+    "reason": "验证码正确且新密码合法时重置成功，符合需求7，预期结果可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-024",
+    "valid": true,
+    "reason": "新密码与旧密码相同被拒绝，符合需求7，预期结果可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-025",
+    "valid": true,
+    "reason": "检查密码不以明文存储，符合需求8，且已标记待确认",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   }
+  ],
+  "extraction": null,
+  "issues": null
+ }
+}

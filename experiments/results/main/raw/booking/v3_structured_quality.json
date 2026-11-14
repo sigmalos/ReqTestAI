@@ -1,0 +1,6360 @@
+{
+ "options": {
+  "use_structuring": true,
+  "use_quality_check": true,
+  "use_review": true,
+  "use_coverage_feedback": false,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": {
+  "system_name": "会议室预约管理系统",
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "title": "员工可以预约会议室，预约时需选择会议室、",
+    "type": "functional",
+    "description": "员工可以预约会议室，预约时需选择会议室、日期、开始时间和结束时间。",
+    "priority": "high",
+    "actors": [
+     "员工"
+    ],
+    "preconditions": [
+     {
+      "content": "员工已登录系统",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "会议室",
+      "data_type": "enum",
+      "description": "预约的会议室",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "日期",
+      "data_type": "date",
+      "description": "预约的日期",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "开始时间",
+      "data_type": "string",
+      "description": "预约开始时间",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "结束时间",
+      "data_type": "string",
+      "description": "预约结束时间",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [],
+    "constraints": [],
+    "expected_behavior": [
+     {
+      "content": "系统创建预约记录",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "员工可以预约会议室，预约时需选择会议室、日期、开始时间和结束时间。",
+    "depends_on": [],
+    "certainty": "explicit",
+    "open_questions": [
+     "开始时间和结束时间的格式未明确（如 HH:mm）",
+     "会议室列表如何获取未说明"
+    ]
+   },
+   {
+    "id": "REQ-002",
+    "title": "单次预约时长为 30 分钟至 4 小时，",
+    "type": "constraint",
+    "description": "单次预约时长为 30 分钟至 4 小时，预约时间以 30 分钟为单位。",
+    "priority": "high",
+    "actors": [
+     "员工"
+    ],
+    "preconditions": [],
+    "inputs": [
+     {
+      "name": "开始时间",
+      "data_type": "string",
+      "description": "预约开始时间",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "结束时间",
+      "data_type": "string",
+      "description": "预约结束时间",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "预约时长必须在 30 分钟到 4 小时之间（含）",
+      "certainty": "explicit"
+     },
+     {
+      "content": "预约时间必须以 30 分钟为单位",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "单次预约时长最小 30 分钟",
+      "certainty": "explicit"
+     },
+     {
+      "content": "单次预约时长最大 4 小时（240 分钟）",
+      "certainty": "explicit"
+     },
+     {
+      "content": "预约时间以 30 分钟为增量",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "系统接受符合时长和单位要求的预约",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "单次预约时长为 30 分钟至 4 小时，预约时间以 30 分钟为单位。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "预约时间以 30 分钟为单位是否意味着开始时间和结束时间都必须是整点或半点？"
+    ]
+   },
+   {
+    "id": "REQ-003",
+    "title": "同一会议室在同一时间段内不能被重复预约。",
+    "type": "business_rule",
+    "description": "同一会议室在同一时间段内不能被重复预约。",
+    "priority": "high",
+    "actors": [
+     "员工"
+    ],
+    "preconditions": [],
+    "inputs": [
+     {
+      "name": "会议室",
+      "data_type": "enum",
+      "description": "预约的会议室",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "日期",
+      "data_type": "date",
+      "description": "预约的日期",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "开始时间",
+      "data_type": "string",
+      "description": "预约开始时间",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "结束时间",
+      "data_type": "string",
+      "description": "预约结束时间",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "同一会议室在同一时间段内不能被重复预约",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [],
+    "expected_behavior": [
+     {
+      "content": "系统检查时间冲突，若无冲突则创建预约",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [
+     {
+      "content": "若存在时间冲突，系统应拒绝预约并提示冲突",
+      "certainty": "inferred"
+     }
+    ],
+    "source_text": "同一会议室在同一时间段内不能被重复预约。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "时间段重叠的判定规则未明确（如是否允许首尾相接）"
+    ]
+   },
+   {
+    "id": "REQ-004",
+    "title": "只能预约未来 14 天内的会议室。",
+    "type": "constraint",
+    "description": "只能预约未来 14 天内的会议室。",
+    "priority": "high",
+    "actors": [
+     "员工"
+    ],
+    "preconditions": [],
+    "inputs": [
+     {
+      "name": "日期",
+      "data_type": "date",
+      "description": "预约的日期",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "预约日期必须在当前日期之后的 14 天内（含）",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "预约日期范围：当前日期至当前日期+14 天",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "系统接受在允许日期范围内的预约",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [
+     {
+      "content": "若预约日期超出范围，系统应拒绝预约并提示",
+      "certainty": "inferred"
+     }
+    ],
+    "source_text": "只能预约未来 14 天内的会议室。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "“未来 14 天内”是否包含当天？",
+     "是否包含第 14 天当天？"
+    ]
+   },
+   {
+    "id": "REQ-005",
+    "title": "员工可以取消自己的预约，会议开始前 1 ",
+    "type": "functional",
+    "description": "员工可以取消自己的预约，会议开始前 1 小时内不能取消。",
+    "priority": "high",
+    "actors": [
+     "员工"
+    ],
+    "preconditions": [
+     {
+      "content": "员工已登录系统",
+      "certainty": "inferred"
+     },
+     {
+      "content": "存在该员工自己的预约",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "预约记录",
+      "data_type": "other",
+      "description": "要取消的预约",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "员工只能取消自己的预约",
+      "certainty": "explicit"
+     },
+     {
+      "content": "会议开始前 1 小时内不能取消预约",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "取消操作必须在会议开始时间前至少 1 小时进行",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "系统取消预约并释放会议室",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [
+     {
+      "content": "若在会议开始前 1 小时内尝试取消，系统应拒绝并提示",
+      "certainty": "inferred"
+     }
+    ],
+    "source_text": "员工可以取消自己的预约，会议开始前 1 小时内不能取消。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "取消操作是否需要二次确认？",
+     "取消后是否通知相关人员？"
+    ]
+   },
+   {
+    "id": "REQ-006",
+    "title": "会议开始 15 分钟后仍未签到的预约将自",
+    "type": "functional",
+    "description": "会议开始 15 分钟后仍未签到的预约将自动释放。",
+    "priority": "high",
+    "actors": [
+     "系统"
+    ],
+    "preconditions": [
+     {
+      "content": "存在已预约且未签到的会议",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "会议开始 15 分钟后仍未签到，预约自动释放",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "自动释放触发时间：会议开始时间 + 15 分钟",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "系统自动释放该预约，会议室变为可用",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "会议开始 15 分钟后仍未签到的预约将自动释放。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "签到功能如何实现未说明",
+     "自动释放是否需要通知预约人？"
+    ]
+   },
+   {
+    "id": "REQ-007",
+    "title": "每名员工同时最多持有 3 个未开始的预约",
+    "type": "business_rule",
+    "description": "每名员工同时最多持有 3 个未开始的预约。",
+    "priority": "high",
+    "actors": [
+     "员工"
+    ],
+    "preconditions": [],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "每名员工同时最多持有 3 个未开始的预约",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "员工未开始预约数量上限为 3",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "系统检查员工未开始预约数量，若未超过 3 个则允许创建新预约",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [
+     {
+      "content": "若员工已有 3 个未开始预约，系统应拒绝新预约并提示",
+      "certainty": "inferred"
+     }
+    ],
+    "source_text": "每名员工同时最多持有 3 个未开始的预约。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "“未开始的预约”是否包括已开始但未结束的预约？",
+     "取消预约后是否立即释放名额？"
+    ]
+   },
+   {
+    "id": "REQ-008",
+    "title": "管理员可以对预约进行适当调整。",
+    "type": "functional",
+    "description": "管理员可以对预约进行适当调整。",
+    "priority": "medium",
+    "actors": [
+     "管理员"
+    ],
+    "preconditions": [
+     {
+      "content": "管理员已登录系统",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "预约记录",
+      "data_type": "other",
+      "description": "要调整的预约",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "调整内容",
+      "data_type": "other",
+      "description": "调整的具体内容（如时间、会议室等）",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "inferred"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "管理员可以对预约进行适当调整",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [],
+    "expected_behavior": [
+     {
+      "content": "系统根据管理员的调整更新预约信息",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "管理员可以对预约进行适当调整。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "“适当调整”的具体范围未明确（如是否可修改时间、会议室、取消预约等）",
+     "调整是否需要遵循其他预约规则（如时长、冲突等）？",
+     "调整是否需要通知员工？"
+    ]
+   }
+  ],
+  "glossary": [
+   "预约：员工对会议室在特定时间段的使用申请",
+   "签到：员工在会议开始时确认使用会议室的行为",
+   "自动释放：系统在会议开始 15 分钟后未签到时自动取消预约并释放会议室",
+   "未开始的预约：当前时间早于预约开始时间的预约"
+  ]
+ },
+ "source_verified": {
+  "REQ-001": true,
+  "REQ-002": true,
+  "REQ-003": true,
+  "REQ-004": true,
+  "REQ-005": true,
+  "REQ-006": true,
+  "REQ-007": true,
+  "REQ-008": true
+ },
+ "issues": [
+  {
+   "id": "ISS-001",
+   "requirement_id": "REQ-001",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "预约创建失败时的错误处理未定义：如时间冲突、超出 14 天、超过 3 个未开始预约、时长不合法等场景下系统返回什么结果、是否给出具体原因均未说明，影响可测试性。",
+   "evidence": "REQ-001：error_handling 为空；expected_behavior 仅“系统创建预约记录”",
+   "clarification_questions": [
+    "预约失败时系统返回什么错误码/提示信息？",
+    "不同失败原因（冲突、超期、超名额、时长不合法）是否返回不同提示？",
+    "开始时间和结束时间的格式未明确（如 HH:mm）",
+    "会议室列表如何获取未说明"
+   ],
+   "suggestion": "补充预约创建失败的错误处理与返回结果。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-002",
+   "requirement_id": "REQ-001",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "开始时间和结束时间的输入格式未定义（如 HH:mm 还是 HH:mm:ss），且未说明结束时间必须晚于开始时间，导致输入校验用例无法确定预期结果。",
+   "evidence": "REQ-001：inputs 中开始时间/结束时间 data_type 为 string，allowed_values 为空；open_questions：“开始时间和结束时间的格式未明确（如 HH:mm）”",
+   "clarification_questions": [
+    "开始时间和结束时间的输入格式是什么？",
+    "是否要求结束时间必须晚于开始时间？",
+    "是否允许跨天预约？"
+   ],
+   "suggestion": "明确时间格式及开始/结束时间的先后关系约束。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-003",
+   "requirement_id": "REQ-002",
+   "type": "ambiguity",
+   "severity": "medium",
+   "description": "“预约时间以 30 分钟为单位”的约束对象不明确：是要求开始时间和结束时间都必须落在整点或半点，还是仅要求时长是 30 分钟的整数倍。两种理解会导致完全不同的边界用例和预期结果。",
+   "evidence": "REQ-002：“预约时间以 30 分钟为单位”；open_questions：“预约时间以 30 分钟为单位是否意味着开始时间和结束时间都必须是整点或半点？”",
+   "clarification_questions": [
+    "“以 30 分钟为单位”是指开始时间和结束时间都必须为整点或半点，还是仅指预约时长必须是 30 分钟的整数倍？",
+    "若仅指时长，是否允许开始时间为 09:15、时长为 30 分钟（即结束时间 09:45）？"
+   ],
+   "suggestion": "明确该约束的判定对象（开始/结束时间对齐 vs 时长增量），并给出正反例。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-004",
+   "requirement_id": "REQ-002",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "需求存在待确认或缺失的信息：预约时间以 30 分钟为单位是否意味着开始时间和结束时间都必须是整点或半点？",
+   "evidence": "单次预约时长为 30 分钟至 4 小时，预约时间以 30 分钟为单位。",
+   "clarification_questions": [
+    "预约时间以 30 分钟为单位是否意味着开始时间和结束时间都必须是整点或半点？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  },
+  {
+   "id": "ISS-005",
+   "requirement_id": "REQ-003",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "未定义“同一时间段”的重叠判定规则，无法确定首尾相接（如 09:00-10:00 与 10:00-11:00）是否算冲突，也无法确定部分重叠、完全包含等情形的预期结果。",
+   "evidence": "REQ-003：“同一会议室在同一时间段内不能被重复预约”；open_questions：“时间段重叠的判定规则未明确（如是否允许首尾相接）”",
+   "clarification_questions": [
+    "首尾相接的预约（前一个结束时间等于后一个开始时间）是否视为冲突？",
+    "部分重叠和完全包含是否都视为冲突？",
+    "冲突判定是否只针对同一会议室同一天？",
+    "时间段重叠的判定规则未明确（如是否允许首尾相接）"
+   ],
+   "suggestion": "补充重叠判定规则（如 start1 < end2 且 start2 < end1 视为冲突），并明确首尾相接的处理。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-006",
+   "requirement_id": "REQ-004",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "“未来 14 天内”的时间口径不明确：是否包含当天、是否包含第 14 天当天、以自然日还是 24 小时计算均未说明，导致边界日期（当天、第 14 天）的预期结果无法确定。",
+   "evidence": "REQ-004：“只能预约未来 14 天内的会议室”；open_questions：“‘未来 14 天内’是否包含当天？”“是否包含第 14 天当天？”",
+   "clarification_questions": [
+    "“未来 14 天内”是否包含预约当天？",
+    "第 14 天当天是否可预约？",
+    "14 天是按自然日计算还是按 24 小时计算？"
+   ],
+   "suggestion": "明确日期范围的起止边界（含/不含当天、含/不含第 14 天）及计算方式。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-007",
+   "requirement_id": "REQ-004",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "需求存在待确认或缺失的信息：“未来 14 天内”是否包含当天？；是否包含第 14 天当天？",
+   "evidence": "只能预约未来 14 天内的会议室。",
+   "clarification_questions": [
+    "“未来 14 天内”是否包含当天？",
+    "是否包含第 14 天当天？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  },
+  {
+   "id": "ISS-008",
+   "requirement_id": "REQ-005",
+   "type": "ambiguity",
+   "severity": "medium",
+   "description": "“会议开始前 1 小时内不能取消”的边界不明确：恰好提前 1 小时（等于 1 小时）是否允许取消，以及以分钟还是秒为精度判定未说明。",
+   "evidence": "REQ-005：“会议开始前 1 小时内不能取消”；constraints：“取消操作必须在会议开始时间前至少 1 小时进行”",
+   "clarification_questions": [
+    "恰好距会议开始 1 小时时是否允许取消？",
+    "判定精度是分钟还是秒？"
+   ],
+   "suggestion": "明确边界条件（如“距开始时间小于 60 分钟时禁止取消”）。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-009",
+   "requirement_id": "REQ-005",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "取消预约失败时的处理未定义：如取消他人预约、会议开始前 1 小时内取消、预约不存在等场景下系统返回什么结果未说明。",
+   "evidence": "REQ-005：error_handling 为 inferred“若在会议开始前 1 小时内尝试取消，系统应拒绝并提示”，未覆盖取消他人预约、预约不存在等情形",
+   "clarification_questions": [
+    "取消他人预约时系统返回什么错误？",
+    "预约不存在或已取消时再次取消，系统如何响应？",
+    "取消操作是否需要二次确认？",
+    "取消后是否通知相关人员？"
+   ],
+   "suggestion": "补充取消操作各类失败场景的错误处理。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-010",
+   "requirement_id": "REQ-006",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "“签到”功能本身未在需求中定义（无签到入口、签到时间窗口、签到方式），而自动释放依赖签到状态，导致无法设计签到及自动释放的测试用例。",
+   "evidence": "REQ-006：“会议开始 15 分钟后仍未签到的预约将自动释放”；open_questions：“签到功能如何实现未说明”",
+   "clarification_questions": [
+    "签到由谁、在什么时间窗口内、通过什么方式完成？",
+    "签到状态如何记录和查询？",
+    "自动释放后原预约记录的状态是什么？",
+    "签到功能如何实现未说明",
+    "自动释放是否需要通知预约人？"
+   ],
+   "suggestion": "补充签到功能需求（操作者、时间窗口、方式、状态变更）。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-011",
+   "requirement_id": "REQ-006",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "自动释放的触发机制未说明：是定时任务轮询还是事件触发、触发延迟容忍度、释放后预约记录是删除还是标记为已释放均未定义，影响可测试性。",
+   "evidence": "REQ-006：“预约将自动释放”；expected_behavior：“系统自动释放该预约，会议室变为可用”",
+   "clarification_questions": [
+    "自动释放由定时任务还是实时事件触发？允许的触发延迟是多少？",
+    "释放后预约记录是删除还是保留并标记状态？",
+    "释放后是否通知预约人？"
+   ],
+   "suggestion": "明确触发机制、时间精度、记录状态变更及通知行为。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-012",
+   "requirement_id": "REQ-007",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "“未开始的预约”定义存在冲突：术语表定义为“当前时间早于预约开始时间的预约”，但 open_questions 又提出是否包括已开始但未结束的预约，导致名额统计口径不确定。",
+   "evidence": "REQ-007：“每名员工同时最多持有 3 个未开始的预约”；glossary：“未开始的预约：当前时间早于预约开始时间的预约”；open_questions：“‘未开始的预约’是否包括已开始但未结束的预约？”",
+   "clarification_questions": [
+    "“未开始的预约”是否仅指当前时间早于开始时间的预约？",
+    "已开始但未结束的预约是否占用名额？",
+    "取消预约后名额是否立即释放？"
+   ],
+   "suggestion": "统一“未开始的预约”定义，并明确名额释放时机。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-013",
+   "requirement_id": "REQ-007",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "超过 3 个未开始预约时的错误处理仅为推断，未明确系统返回结果；且未说明名额统计是否包含已取消、已释放、已结束的预约，影响边界用例设计。",
+   "evidence": "REQ-007：error_handling 为 inferred“若员工已有 3 个未开始预约，系统应拒绝新预约并提示”；open_questions：“取消预约后是否立即释放名额？”",
+   "clarification_questions": [
+    "已有 3 个未开始预约时，系统返回什么错误信息？",
+    "已取消、已自动释放、已结束的预约是否计入名额？",
+    "取消后名额是否立即释放？",
+    "“未开始的预约”是否包括已开始但未结束的预约？",
+    "取消预约后是否立即释放名额？"
+   ],
+   "suggestion": "明确名额统计口径及超限时的错误返回。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-014",
+   "requirement_id": "REQ-008",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "“适当调整”为模糊词语，未说明管理员可调整的字段范围（时间、会议室、取消等）、调整时是否需遵循时长/冲突/14 天等既有规则，无法确定预期结果。",
+   "evidence": "REQ-008：“管理员可以对预约进行适当调整”；open_questions：“‘适当调整’的具体范围未明确（如是否可修改时间、会议室、取消预约等）”“调整是否需要遵循其他预约规则（如时长、冲突等）？”",
+   "clarification_questions": [
+    "管理员可调整哪些字段（时间、会议室、取消预约等）？",
+    "调整时是否必须满足 REQ-002、REQ-003、REQ-004 等约束？",
+    "调整是否需要通知预约员工？",
+    "“适当”的具体标准是什么（给出明确的数值、时限或范围）？"
+   ],
+   "suggestion": "用可枚举的调整操作替代“适当调整”，并明确调整需遵循的规则。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-015",
+   "requirement_id": "REQ-008",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "管理员调整预约失败时的处理未定义：如调整后产生时间冲突、超出 14 天范围、违反时长限制时，系统应拒绝还是强制覆盖，未说明返回结果。",
+   "evidence": "REQ-008：error_handling 为空；expected_behavior：“系统根据管理员的调整更新预约信息”",
+   "clarification_questions": [
+    "管理员调整导致冲突或违反规则时，系统应拒绝还是允许强制覆盖？",
+    "失败时返回什么错误信息？",
+    "“适当调整”的具体范围未明确（如是否可修改时间、会议室、取消预约等）",
+    "调整是否需要遵循其他预约规则（如时长、冲突等）？",
+    "调整是否需要通知员工？"
+   ],
+   "suggestion": "补充管理员调整的失败处理与错误提示。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-016",
+   "requirement_id": null,
+   "type": "inconsistency",
+   "severity": "medium",
+   "description": "REQ-006 自动释放与 REQ-005 取消规则存在潜在冲突：会议开始后 15 分钟内预约仍处于“已开始”状态，此时员工能否取消未说明；且自动释放与手动取消的优先级、状态流转关系未定义。",
+   "evidence": "REQ-005：“会议开始前 1 小时内不能取消”；REQ-006：“会议开始 15 分钟后仍未签到的预约将自动释放”",
+   "clarification_questions": [
+    "会议开始后、自动释放前，员工能否取消预约？",
+    "自动释放与手动取消同时触发时以哪个为准？"
+   ],
+   "suggestion": "明确会议开始后预约的状态流转及取消/释放的优先级。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-017",
+   "requirement_id": null,
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "系统缺少统一的时区/时间基准说明，所有时间相关规则（14 天范围、提前 1 小时、15 分钟自动释放）均依赖当前时间，未定义以服务器时间还是用户本地时间为准。",
+   "evidence": "REQ-004、REQ-005、REQ-006 均涉及时间判定，但需求未说明时间基准",
+   "clarification_questions": [
+    "系统以服务器时间还是用户本地时间为准？",
+    "是否涉及跨时区场景？"
+   ],
+   "suggestion": "明确系统统一时间基准及时区处理。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-018",
+   "requirement_id": null,
+   "type": "untestability",
+   "severity": "low",
+   "description": "4 条带约束的需求未说明条件不满足时系统的返回结果或提示信息：REQ-001、REQ-002、REQ-006、REQ-008",
+   "evidence": "",
+   "clarification_questions": [
+    "当条件不满足时，系统应统一如何反馈（错误提示文案、错误码、是否允许重试）？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "SC-001-01",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "员工已登录，选择有效会议室、未来日期、合法开始时间和结束时间，成功创建预约",
+   "description": "员工已登录，选择有效会议室、未来日期、合法开始时间和结束时间，成功创建预约",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期（如明天）",
+    "开始时间：10:00",
+    "结束时间：11:00"
+   ],
+   "expected_outcome": "系统创建预约记录，预约成功",
+   "basis": "REQ-001 描述：员工可以预约会议室，预约时需选择会议室、日期、开始时间和结束时间；预期行为：系统创建预约记录",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-02",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工已登录，未选择会议室，提交预约",
+   "description": "员工已登录，未选择会议室，提交预约",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：未选择（为空）",
+    "日期：选择一个未来日期",
+    "开始时间：10:00",
+    "结束时间：11:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约，但需求未明确错误处理方式及提示信息",
+   "basis": "REQ-001 输入要求会议室为必填（required: true），但错误处理未定义",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-03",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工已登录，未选择日期，提交预约",
+   "description": "员工已登录，未选择日期，提交预约",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：未选择（为空）",
+    "开始时间：10:00",
+    "结束时间：11:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约，但需求未明确错误处理方式及提示信息",
+   "basis": "REQ-001 输入要求日期为必填（required: true），但错误处理未定义",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-04",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工已登录，未填写开始时间，提交预约",
+   "description": "员工已登录，未填写开始时间，提交预约",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期",
+    "开始时间：未填写（为空）",
+    "结束时间：11:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约，但需求未明确错误处理方式及提示信息",
+   "basis": "REQ-001 输入要求开始时间为必填（required: true），但错误处理未定义",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-05",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工已登录，未填写结束时间，提交预约",
+   "description": "员工已登录，未填写结束时间，提交预约",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期",
+    "开始时间：10:00",
+    "结束时间：未填写（为空）"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约，但需求未明确错误处理方式及提示信息",
+   "basis": "REQ-001 输入要求结束时间为必填（required: true），但错误处理未定义",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-06",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "state_transition",
+   "title": "员工未登录系统，尝试提交预约",
+   "description": "员工未登录系统，尝试提交预约",
+   "conditions": [
+    "员工未登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期",
+    "开始时间：10:00",
+    "结束时间：11:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝预约操作（如跳转登录或提示未登录），但需求未明确未登录时的处理方式",
+   "basis": "REQ-001 前置条件：员工已登录系统（inferred），但未定义未登录时的行为",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-07",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "员工已登录，开始时间与结束时间相同（时长为0）",
+   "description": "员工已登录，开始时间与结束时间相同（时长为0）",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期",
+    "开始时间：10:00",
+    "结束时间：10:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约（时长不合法），但需求未明确时长约束及错误处理",
+   "basis": "REQ-001 未定义开始时间与结束时间的关系；REQ-002 规定单次预约时长为30分钟至4小时，但 REQ-001 本身未明确",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-08",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "员工已登录，结束时间早于开始时间",
+   "description": "员工已登录，结束时间早于开始时间",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期",
+    "开始时间：11:00",
+    "结束时间：10:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约（结束时间早于开始时间），但需求未明确校验规则及错误处理",
+   "basis": "REQ-001 未定义结束时间必须晚于开始时间，存在歧义",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-09",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "员工已登录，预约时间与已有预约冲突（同一会议室同一时间段已被预约）",
+   "description": "员工已登录，预约时间与已有预约冲突（同一会议室同一时间段已被预约）",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期",
+    "开始时间：10:00",
+    "结束时间：11:00",
+    "该会议室在所选日期10:00-11:00已有其他预约"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约（时间冲突），但需求未明确冲突处理及错误提示",
+   "basis": "REQ-001 未定义冲突处理；REQ-003 规定同一会议室同一时间段不能重复预约，但 REQ-001 本身未明确",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-10",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "员工已登录，预约日期超出未来14天范围",
+   "description": "员工已登录，预约日期超出未来14天范围",
+   "conditions": [
+    "员工已登录系统",
+    "会议室：选择一个有效会议室",
+    "日期：选择未来第15天",
+    "开始时间：10:00",
+    "结束时间：11:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约（超出可预约范围），但需求未明确日期范围约束及错误处理",
+   "basis": "REQ-001 未定义日期范围；REQ-004 规定只能预约未来14天内，但 REQ-001 本身未明确",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-11",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "员工已登录，已持有3个未开始的预约，尝试再预约",
+   "description": "员工已登录，已持有3个未开始的预约，尝试再预约",
+   "conditions": [
+    "员工已登录系统",
+    "员工当前已有3个未开始的预约",
+    "会议室：选择一个有效会议室",
+    "日期：选择一个未来日期",
+    "开始时间：10:00",
+    "结束时间：11:00"
+   ],
+   "expected_outcome": "待确认：系统应拒绝创建预约（超过最大未开始预约数），但需求未明确数量限制及错误处理",
+   "basis": "REQ-001 未定义预约数量限制；REQ-007 规定每名员工同时最多持有3个未开始的预约，但 REQ-001 本身未明确",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-01",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "预约时长与30分钟单位均满足要求，系统接受预约（决策表规则1：全部条件满足）",
+   "description": "预约时长与30分钟单位均满足要求，系统接受预约（决策表规则1：全部条件满足）",
+   "conditions": [
+    "开始时间 09:00，结束时间 10:00（时长 60 分钟，为 30 分钟整数倍）",
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "expected_outcome": "系统接受该预约，预约创建成功",
+   "basis": "business_rules：预约时长必须在 30 分钟到 4 小时之间（含）；预约时间必须以 30 分钟为单位；expected_behavior：系统接受符合时长和单位要求的预约",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-02",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "预约时长取下边界 30 分钟，验证最小合法时长被接受",
+   "description": "预约时长取下边界 30 分钟，验证最小合法时长被接受",
+   "conditions": [
+    "开始时间 09:00，结束时间 09:30（时长 30 分钟，等于下限）"
+   ],
+   "expected_outcome": "系统接受该预约（30 分钟为合法下边界）",
+   "basis": "constraints：单次预约时长最小 30 分钟；business_rules：预约时长必须在 30 分钟到 4 小时之间（含）",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-03",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "预约时长低于下限 29 分钟，验证被拒绝",
+   "description": "预约时长低于下限 29 分钟，验证被拒绝",
+   "conditions": [
+    "开始时间 09:00，结束时间 09:29（时长 29 分钟，低于下限）"
+   ],
+   "expected_outcome": "系统拒绝该预约（时长不足 30 分钟）",
+   "basis": "constraints：单次预约时长最小 30 分钟；business_rules：预约时长必须在 30 分钟到 4 小时之间（含）",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-04",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "预约时长取上边界 4 小时（240 分钟），验证最大合法时长被接受",
+   "description": "预约时长取上边界 4 小时（240 分钟），验证最大合法时长被接受",
+   "conditions": [
+    "开始时间 09:00，结束时间 13:00（时长 240 分钟，等于上限）"
+   ],
+   "expected_outcome": "系统接受该预约（4 小时为合法上边界）",
+   "basis": "constraints：单次预约时长最大 4 小时（240 分钟）；business_rules：预约时长必须在 30 分钟到 4 小时之间（含）",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-05",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "预约时长超过上限 5 小时，验证被拒绝",
+   "description": "预约时长超过上限 5 小时，验证被拒绝",
+   "conditions": [
+    "开始时间 09:00，结束时间 14:00（时长 300 分钟，超过上限）"
+   ],
+   "expected_outcome": "系统拒绝该预约（时长超过 4 小时）",
+   "basis": "constraints：单次预约时长最大 4 小时（240 分钟）；business_rules：预约时长必须在 30 分钟到 4 小时之间（含）",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-06",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "开始时间未提供（无效等价类），验证系统处理",
+   "description": "开始时间未提供（无效等价类），验证系统处理",
+   "conditions": [
+    "开始时间为空/未提供，结束时间 10:00"
+   ],
+   "expected_outcome": "系统拒绝该预约（开始时间为必填项，缺失时无法完成预约）",
+   "basis": "inputs：开始时间 required=true；expected_behavior：系统接受符合时长和单位要求的预约（隐含不符合要求则拒绝）",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-002-07",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "结束时间未提供（无效等价类），验证系统处理",
+   "description": "结束时间未提供（无效等价类），验证系统处理",
+   "conditions": [
+    "开始时间 09:00，结束时间为空/未提供"
+   ],
+   "expected_outcome": "系统拒绝该预约（结束时间为必填项，缺失时无法完成预约）",
+   "basis": "inputs：结束时间 required=true；expected_behavior：系统接受符合时长和单位要求的预约（隐含不符合要求则拒绝）",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-002-08",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "时长在 30 分钟至 4 小时之间但非 30 分钟整数倍（如 45 分钟），验证单位约束（决策表规则3：仅不满足 C2）",
+   "description": "时长在 30 分钟至 4 小时之间但非 30 分钟整数倍（如 45 分钟），验证单位约束（决策表规则3：仅不满足 C2）",
+   "conditions": [
+    "开始时间 09:00，结束时间 09:45（时长 45 分钟，非 30 分钟整数倍）"
+   ],
+   "expected_outcome": "待确认：系统是否拒绝该预约取决于“以 30 分钟为单位”的约束对象——若要求时长必须为 30 分钟整数倍则应拒绝；若仅要求开始/结束时间落在整点或半点，则 09:00–09:45 中结束时间 09:45 不满足整点/半点，同样应拒绝，但需求未明确该口径，需需求方确认",
+   "basis": "business_rules：预约时间必须以 30 分钟为单位；open_questions：预约时间以 30 分钟为单位是否意味着开始时间和结束时间都必须是整点或半点？",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-09",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "时长满足 30 分钟至 4 小时且为 30 分钟整数倍，但开始时间不在整点/半点（如 09:15–10:15），验证单位约束的另一种理解（决策表规则3的变体）",
+   "description": "时长满足 30 分钟至 4 小时且为 30 分钟整数倍，但开始时间不在整点/半点（如 09:15–10:15），验证单位约束的另一种理解（决策表规则3的变体）",
+   "conditions": [
+    "开始时间 09:15，结束时间 10:15（时长 60 分钟，为 30 分钟整数倍，但起止时间均不在整点/半点）"
+   ],
+   "expected_outcome": "待确认：若“以 30 分钟为单位”要求开始/结束时间必须落在整点或半点，则应拒绝；若仅要求时长为 30 分钟整数倍，则应接受。需求未明确该口径，需需求方确认",
+   "basis": "business_rules：预约时间必须以 30 分钟为单位；open_questions：预约时间以 30 分钟为单位是否意味着开始时间和结束时间都必须是整点或半点？",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-01",
+   "requirement_ids": [
+    "REQ-003",
+    "REQ-001"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "目标会议室在指定日期与时间段内无任何已有预约，员工提交预约申请。",
+   "description": "目标会议室在指定日期与时间段内无任何已有预约，员工提交预约申请。",
+   "conditions": [
+    "会议室：A会议室（有效值）",
+    "日期：2025-06-10（未来14天内）",
+    "开始时间：09:00",
+    "结束时间：10:00",
+    "该会议室在该日期09:00-10:00无任何已有预约"
+   ],
+   "expected_outcome": "系统检查时间冲突，确认无冲突后创建预约，预约成功。",
+   "basis": "REQ-003 expected_behavior：系统检查时间冲突，若无冲突则创建预约。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-02",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工提交预约时未选择会议室（会议室为空/未提供）。",
+   "description": "员工提交预约时未选择会议室（会议室为空/未提供）。",
+   "conditions": [
+    "会议室：未提供（空值）",
+    "日期：2025-06-10",
+    "开始时间：09:00",
+    "结束时间：10:00"
+   ],
+   "expected_outcome": "系统拒绝预约（提示文案待确认）。",
+   "basis": "REQ-003 inputs 中会议室为必填（required:true）；REQ-001 要求预约时需选择会议室。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-003-03",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工提交预约时未提供日期（日期为空/未提供）。",
+   "description": "员工提交预约时未提供日期（日期为空/未提供）。",
+   "conditions": [
+    "会议室：A会议室",
+    "日期：未提供（空值）",
+    "开始时间：09:00",
+    "结束时间：10:00"
+   ],
+   "expected_outcome": "系统拒绝预约（提示文案待确认）。",
+   "basis": "REQ-003 inputs 中日期为必填（required:true）；REQ-001 要求预约时需选择日期。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-003-04",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工提交预约时未提供开始时间（开始时间为空/未提供）。",
+   "description": "员工提交预约时未提供开始时间（开始时间为空/未提供）。",
+   "conditions": [
+    "会议室：A会议室",
+    "日期：2025-06-10",
+    "开始时间：未提供（空值）",
+    "结束时间：10:00"
+   ],
+   "expected_outcome": "系统拒绝预约（提示文案待确认）。",
+   "basis": "REQ-003 inputs 中开始时间为必填（required:true）；REQ-001 要求预约时需选择开始时间。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-003-05",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "员工提交预约时未提供结束时间（结束时间为空/未提供）。",
+   "description": "员工提交预约时未提供结束时间（结束时间为空/未提供）。",
+   "conditions": [
+    "会议室：A会议室",
+    "日期：2025-06-10",
+    "开始时间：09:00",
+    "结束时间：未提供（空值）"
+   ],
+   "expected_outcome": "系统拒绝预约（提示文案待确认）。",
+   "basis": "REQ-003 inputs 中结束时间为必填（required:true）；REQ-001 要求预约时需选择结束时间。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-003-06",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "目标会议室在指定日期与时间段内已存在完全相同的预约，员工再次提交相同时间段的预约。",
+   "description": "目标会议室在指定日期与时间段内已存在完全相同的预约，员工再次提交相同时间段的预约。",
+   "conditions": [
+    "会议室：A会议室",
+    "日期：2025-06-10",
+    "开始时间：09:00",
+    "结束时间：10:00",
+    "该会议室在该日期09:00-10:00已存在一条有效预约"
+   ],
+   "expected_outcome": "系统检查到时间冲突，拒绝预约并提示冲突（提示文案待确认）。",
+   "basis": "REQ-003 business_rules：同一会议室在同一时间段内不能被重复预约；error_handling：若存在时间冲突，系统应拒绝预约并提示冲突。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-07",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "目标会议室在指定日期与时间段内已存在部分重叠的预约，员工提交与已有预约部分重叠的时间段。",
+   "description": "目标会议室在指定日期与时间段内已存在部分重叠的预约，员工提交与已有预约部分重叠的时间段。",
+   "conditions": [
+    "会议室：A会议室",
+    "日期：2025-06-10",
+    "开始时间：09:30",
+    "结束时间：10:30",
+    "该会议室在该日期09:00-10:00已存在一条有效预约"
+   ],
+   "expected_outcome": "待确认：需求未明确部分重叠是否属于“同一时间段”，无法确定系统应拒绝预约还是允许创建。",
+   "basis": "REQ-003 open_questions：时间段重叠的判定规则未明确；business_rules 仅规定“同一时间段内不能被重复预约”。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-08",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "目标会议室在指定日期已存在09:00-10:00的预约，员工提交首尾相接的10:00-11:00预约。",
+   "description": "目标会议室在指定日期已存在09:00-10:00的预约，员工提交首尾相接的10:00-11:00预约。",
+   "conditions": [
+    "会议室：A会议室",
+    "日期：2025-06-10",
+    "开始时间：10:00",
+    "结束时间：11:00",
+    "该会议室在该日期09:00-10:00已存在一条有效预约"
+   ],
+   "expected_outcome": "待确认：需求未明确首尾相接（结束时间等于下一预约开始时间）是否算冲突，无法确定系统应拒绝预约还是允许创建。",
+   "basis": "REQ-003 open_questions：时间段重叠的判定规则未明确（如是否允许首尾相接）。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-09",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "目标会议室在指定日期已存在09:00-11:00的预约，员工提交完全被包含的09:30-10:00预约。",
+   "description": "目标会议室在指定日期已存在09:00-11:00的预约，员工提交完全被包含的09:30-10:00预约。",
+   "conditions": [
+    "会议室：A会议室",
+    "日期：2025-06-10",
+    "开始时间：09:30",
+    "结束时间：10:00",
+    "该会议室在该日期09:00-11:00已存在一条有效预约"
+   ],
+   "expected_outcome": "待确认：需求未明确完全包含情形是否属于“同一时间段”，无法确定系统应拒绝预约还是允许创建。",
+   "basis": "REQ-003 open_questions：时间段重叠的判定规则未明确；business_rules 仅规定“同一时间段内不能被重复预约”。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-10",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "同一时间段内，A会议室已有预约，员工尝试预约B会议室（不同会议室）的同一时间段。",
+   "description": "同一时间段内，A会议室已有预约，员工尝试预约B会议室（不同会议室）的同一时间段。",
+   "conditions": [
+    "会议室：B会议室",
+    "日期：2025-06-10",
+    "开始时间：09:00",
+    "结束时间：10:00",
+    "A会议室在该日期09:00-10:00已存在一条有效预约"
+   ],
+   "expected_outcome": "系统检查B会议室在该时间段无冲突，创建预约成功。",
+   "basis": "REQ-003 business_rules：同一会议室在同一时间段内不能被重复预约（约束仅针对同一会议室）。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-004-01",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "预约日期为当前日期之后的第 7 天（处于 14 天范围内的有效等价类），系统应接受预约。",
+   "description": "预约日期为当前日期之后的第 7 天（处于 14 天范围内的有效等价类），系统应接受预约。",
+   "conditions": [
+    "当前日期为 D",
+    "预约日期为 D+7",
+    "其他预约信息（会议室、开始时间、结束时间）合法"
+   ],
+   "expected_outcome": "系统接受该预约，预约创建成功。",
+   "basis": "REQ-004 业务规则：预约日期必须在当前日期之后的 14 天内（含）；约束：预约日期范围：当前日期至当前日期+14 天；expected_behavior：系统接受在允许日期范围内的预约。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-02",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "预约日期为当前日期当天（下边界），验证是否允许预约当天。",
+   "description": "预约日期为当前日期当天（下边界），验证是否允许预约当天。",
+   "conditions": [
+    "当前日期为 D",
+    "预约日期为 D"
+   ],
+   "expected_outcome": "待确认：需求未明确“未来 14 天内”是否包含当天，无法确定系统是接受还是拒绝当天预约。",
+   "basis": "REQ-004 open_questions：“未来 14 天内”是否包含当天？；约束描述为“当前日期至当前日期+14 天”，但未明确当天是否可预约。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-03",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "预约日期为当前日期之后的第 14 天（上边界），验证是否允许预约第 14 天当天。",
+   "description": "预约日期为当前日期之后的第 14 天（上边界），验证是否允许预约第 14 天当天。",
+   "conditions": [
+    "当前日期为 D",
+    "预约日期为 D+14"
+   ],
+   "expected_outcome": "待确认：需求未明确“未来 14 天内”是否包含第 14 天当天，无法确定系统是接受还是拒绝该预约。",
+   "basis": "REQ-004 open_questions：是否包含第 14 天当天？；约束描述为“当前日期至当前日期+14 天”，但未明确第 14 天是否可预约。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-04",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "预约日期为当前日期之后的第 15 天（超出上边界），系统应拒绝预约。",
+   "description": "预约日期为当前日期之后的第 15 天（超出上边界），系统应拒绝预约。",
+   "conditions": [
+    "当前日期为 D",
+    "预约日期为 D+15"
+   ],
+   "expected_outcome": "系统拒绝该预约并提示（提示文案待确认）。",
+   "basis": "REQ-004 业务规则：预约日期必须在当前日期之后的 14 天内（含）；约束：预约日期范围：当前日期至当前日期+14 天；error_handling：若预约日期超出范围，系统应拒绝预约并提示。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-004-05",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "预约日期为空/未提供，验证系统对缺失必填日期的处理。",
+   "description": "预约日期为空/未提供，验证系统对缺失必填日期的处理。",
+   "conditions": [
+    "当前日期为 D",
+    "预约日期未提供（为空）"
+   ],
+   "expected_outcome": "系统拒绝该预约并提示（提示文案待确认）。",
+   "basis": "REQ-004 inputs：日期为必填（required=true）；error_handling：若预约日期超出范围，系统应拒绝预约并提示（缺失必填项按无效输入处理）。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-004-06",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "boundary_value",
+   "title": "预约日期为当前日期之前的过去日期，验证系统对过去日期的处理。",
+   "description": "预约日期为当前日期之前的过去日期，验证系统对过去日期的处理。",
+   "conditions": [
+    "当前日期为 D",
+    "预约日期为 D-1"
+   ],
+   "expected_outcome": "系统拒绝该预约并提示（提示文案待确认）。",
+   "basis": "REQ-004 业务规则：预约日期必须在当前日期之后的 14 天内（含）；约束：预约日期范围：当前日期至当前日期+14 天；error_handling：若预约日期超出范围，系统应拒绝预约并提示。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-004-07",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "决策表验证：预约日期在允许范围内（D 至 D+14）时接受，超出范围（早于 D 或晚于 D+14）时拒绝。",
+   "description": "决策表验证：预约日期在允许范围内（D 至 D+14）时接受，超出范围（早于 D 或晚于 D+14）时拒绝。",
+   "conditions": [
+    "条件1：预约日期是否早于当前日期 D",
+    "条件2：预约日期是否晚于当前日期+14 天",
+    "条件3：预约日期是否在 D 至 D+14 之间"
+   ],
+   "expected_outcome": "当预约日期在 D 至 D+14 之间时系统接受预约；当预约日期早于 D 或晚于 D+14 时系统拒绝预约并提示（提示文案待确认）。",
+   "basis": "REQ-004 业务规则：预约日期必须在当前日期之后的 14 天内（含）；约束：预约日期范围：当前日期至当前日期+14 天；expected_behavior：系统接受在允许日期范围内的预约；error_handling：若预约日期超出范围，系统应拒绝预约并提示。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-08",
+   "requirement_ids": [
+    "REQ-004",
+    "REQ-001"
+   ],
+   "type": "combination",
+   "design_method": "scenario",
+   "title": "组合场景：员工选择会议室、日期（D+7）、开始时间和结束时间，日期在允许范围内且其他预约信息合法，验证完整预约流程。",
+   "description": "组合场景：员工选择会议室、日期（D+7）、开始时间和结束时间，日期在允许范围内且其他预约信息合法，验证完整预约流程。",
+   "conditions": [
+    "当前日期为 D",
+    "预约日期为 D+7",
+    "已选择会议室",
+    "开始时间和结束时间合法（满足 REQ-002 时长要求）"
+   ],
+   "expected_outcome": "系统接受该预约，预约创建成功。",
+   "basis": "REQ-004 约束：预约日期范围：当前日期至当前日期+14 天；expected_behavior：系统接受在允许日期范围内的预约；REQ-001：员工可以预约会议室，预约时需选择会议室、日期、开始时间和结束时间。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-01",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "员工取消自己尚未开始的预约，且距离会议开始时间超过 1 小时，全部前置条件与业务规则均满足。",
+   "description": "员工取消自己尚未开始的预约，且距离会议开始时间超过 1 小时，全部前置条件与业务规则均满足。",
+   "conditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约",
+    "预约的会议开始时间距当前时间大于 1 小时（如 2 小时）"
+   ],
+   "expected_outcome": "系统取消该预约并释放会议室，取消操作成功。",
+   "basis": "REQ-005 业务规则“员工只能取消自己的预约”“会议开始前 1 小时内不能取消预约”；约束“取消操作必须在会议开始时间前至少 1 小时进行”；预期行为“系统取消预约并释放会议室”。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-02",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "距离会议开始时间恰好 1 小时（下边界）时尝试取消预约。",
+   "description": "距离会议开始时间恰好 1 小时（下边界）时尝试取消预约。",
+   "conditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约",
+    "预约的会议开始时间距当前时间恰好等于 1 小时"
+   ],
+   "expected_outcome": "待确认：需求规定“会议开始前 1 小时内不能取消”，但未明确“恰好提前 1 小时（等于 1 小时）”是否允许取消，也未说明判定精度（分钟或秒），需需求方确认该边界是否允许取消。",
+   "basis": "REQ-005 约束“取消操作必须在会议开始时间前至少 1 小时进行”；已识别质量问题 [ambiguity]：恰好提前 1 小时是否允许取消及判定精度未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-03",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "距离会议开始时间不足 1 小时（低于下限，如 0 小时即会议已开始或 30 分钟）时尝试取消预约。",
+   "description": "距离会议开始时间不足 1 小时（低于下限，如 0 小时即会议已开始或 30 分钟）时尝试取消预约。",
+   "conditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约",
+    "预约的会议开始时间距当前时间小于 1 小时（如 30 分钟或 0 小时）"
+   ],
+   "expected_outcome": "系统拒绝取消操作，预约保持有效，会议室不被释放（提示文案待确认）。",
+   "basis": "REQ-005 业务规则“会议开始前 1 小时内不能取消预约”；约束“取消操作必须在会议开始时间前至少 1 小时进行”；错误处理“若在会议开始前 1 小时内尝试取消，系统应拒绝并提示”。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-005-04",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "取消操作未提供预约记录（预约记录为空/未提供）这一无效等价类。",
+   "description": "取消操作未提供预约记录（预约记录为空/未提供）这一无效等价类。",
+   "conditions": [
+    "员工已登录系统",
+    "取消请求中预约记录为空或未提供"
+   ],
+   "expected_outcome": "待确认：需求未定义预约记录为空或未提供时系统的处理结果（拒绝原因、提示内容、是否产生副作用），需需求方确认。",
+   "basis": "REQ-005 输入“预约记录”为必填；已识别质量问题 [incompleteness]：取消预约失败时的处理未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-05",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "员工未登录系统时尝试取消预约（仅不满足前置条件“员工已登录系统”）。",
+   "description": "员工未登录系统时尝试取消预约（仅不满足前置条件“员工已登录系统”）。",
+   "conditions": [
+    "员工未登录系统",
+    "存在该员工自己的预约",
+    "预约的会议开始时间距当前时间大于 1 小时"
+   ],
+   "expected_outcome": "待确认：需求未定义未登录状态下取消预约的处理结果（是否拒绝、是否跳转登录、提示内容），需需求方确认。",
+   "basis": "REQ-005 前置条件“员工已登录系统”（inferred）；已识别质量问题 [incompleteness]：取消预约失败时的处理未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-06",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "员工已登录但系统中不存在该员工自己的预约（仅不满足前置条件“存在该员工自己的预约”），如预约已被取消或不存在。",
+   "description": "员工已登录但系统中不存在该员工自己的预约（仅不满足前置条件“存在该员工自己的预约”），如预约已被取消或不存在。",
+   "conditions": [
+    "员工已登录系统",
+    "系统中不存在该员工自己的预约（预约记录不存在或已被取消）"
+   ],
+   "expected_outcome": "待确认：需求未定义预约不存在时取消操作的处理结果（拒绝原因、提示内容），需需求方确认。",
+   "basis": "REQ-005 前置条件“存在该员工自己的预约”（inferred）；已识别质量问题 [incompleteness]：预约不存在等场景下系统返回什么结果未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-07",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "员工尝试取消他人的预约（仅不满足业务规则“员工只能取消自己的预约”）。",
+   "description": "员工尝试取消他人的预约（仅不满足业务规则“员工只能取消自己的预约”）。",
+   "conditions": [
+    "员工已登录系统",
+    "存在预约，但该预约属于其他员工",
+    "预约的会议开始时间距当前时间大于 1 小时"
+   ],
+   "expected_outcome": "待确认：需求规定员工只能取消自己的预约，但未定义取消他人预约时系统的处理结果（拒绝原因、提示内容、是否泄露他人预约信息），需需求方确认。",
+   "basis": "REQ-005 业务规则“员工只能取消自己的预约”；已识别质量问题 [incompleteness]：取消他人预约场景下系统返回什么结果未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-08",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "多条件组合：员工已登录、预约属于本人，但会议开始时间距当前时间不足 1 小时，同时尝试取消。",
+   "description": "多条件组合：员工已登录、预约属于本人，但会议开始时间距当前时间不足 1 小时，同时尝试取消。",
+   "conditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约",
+    "预约的会议开始时间距当前时间小于 1 小时（如 30 分钟）"
+   ],
+   "expected_outcome": "系统拒绝取消操作，预约保持有效，会议室不被释放（提示文案待确认）。",
+   "basis": "REQ-005 业务规则“员工只能取消自己的预约”“会议开始前 1 小时内不能取消预约”；约束“取消操作必须在会议开始时间前至少 1 小时进行”；错误处理“若在会议开始前 1 小时内尝试取消，系统应拒绝并提示”。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-005-09",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "多条件组合：员工已登录、预约属于本人、会议开始时间距当前时间大于 1 小时，但预约已被系统自动释放（如 REQ-006 会议开始 15 分钟后未签到自动释放后的状态），尝试取消。",
+   "description": "多条件组合：员工已登录、预约属于本人、会议开始时间距当前时间大于 1 小时，但预约已被系统自动释放（如 REQ-006 会议开始 15 分钟后未签到自动释放后的状态），尝试取消。",
+   "conditions": [
+    "员工已登录系统",
+    "预约属于本人但已被系统自动释放（状态为已释放/已失效）",
+    "原会议开始时间距当前时间大于 1 小时"
+   ],
+   "expected_outcome": "待确认：需求未定义对已释放/已失效预约执行取消操作的处理结果（拒绝原因、提示内容），需需求方确认。",
+   "basis": "REQ-005 前置条件“存在该员工自己的预约”；REQ-006 会议开始 15 分钟后仍未签到的预约将自动释放；已识别质量问题 [incompleteness]：取消预约失败时的处理未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-01",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "存在已预约且未签到的会议，会议开始后超过15分钟仍未签到，系统自动释放该预约。",
+   "description": "存在已预约且未签到的会议，会议开始后超过15分钟仍未签到，系统自动释放该预约。",
+   "conditions": [
+    "存在一条已预约且未签到的会议记录（REQ-001 创建的预约）",
+    "当前时间 > 会议开始时间 + 15 分钟",
+    "该预约在会议开始后 15 分钟内没有任何签到记录"
+   ],
+   "expected_outcome": "系统自动释放该预约，会议室在该时间段变为可用（可被其他员工预约）。释放的具体触发机制（定时轮询/事件触发）、释放后预约记录是删除还是标记为已释放、以及是否通知预约人，待确认。",
+   "basis": "REQ-006 业务规则：会议开始 15 分钟后仍未签到，预约自动释放；约束：自动释放触发时间 = 会议开始时间 + 15 分钟；预期行为：系统自动释放该预约，会议室变为可用。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-02",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "会议开始后恰好 15 分钟时仍未签到，验证自动释放的边界触发时机。",
+   "description": "会议开始后恰好 15 分钟时仍未签到，验证自动释放的边界触发时机。",
+   "conditions": [
+    "存在一条已预约且未签到的会议记录",
+    "当前时间 = 会议开始时间 + 15 分钟（边界点）",
+    "该预约在会议开始后 15 分钟内没有任何签到记录"
+   ],
+   "expected_outcome": "在会议开始时间 + 15 分钟这一边界时刻，系统应触发自动释放该预约，会议室变为可用。触发延迟容忍度（是否允许秒级/分钟级延迟）待确认。",
+   "basis": "REQ-006 约束：自动释放触发时间 = 会议开始时间 + 15 分钟；业务规则：会议开始 15 分钟后仍未签到，预约自动释放。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-03",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "会议开始后未满 15 分钟（如 14 分钟）仍未签到，验证预约不会被提前释放。",
+   "description": "会议开始后未满 15 分钟（如 14 分钟）仍未签到，验证预约不会被提前释放。",
+   "conditions": [
+    "存在一条已预约且未签到的会议记录",
+    "当前时间 = 会议开始时间 + 14 分钟（小于 15 分钟）",
+    "该预约在会议开始后 14 分钟内没有任何签到记录"
+   ],
+   "expected_outcome": "系统不应释放该预约，预约仍保持有效状态，会议室仍被该预约占用。",
+   "basis": "REQ-006 约束：自动释放触发时间 = 会议开始时间 + 15 分钟，未达到该时间点不应触发释放。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-04",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "前置条件不满足：系统中不存在已预约且未签到的会议（例如所有预约均已签到或已取消），验证系统不会误释放。",
+   "description": "前置条件不满足：系统中不存在已预约且未签到的会议（例如所有预约均已签到或已取消），验证系统不会误释放。",
+   "conditions": [
+    "系统中不存在已预约且未签到的会议记录（所有预约均已签到、已取消或已释放）",
+    "当前时间已超过某些会议的开始时间 + 15 分钟"
+   ],
+   "expected_outcome": "系统不执行任何自动释放操作，不产生错误的释放记录，会议室状态保持不变。",
+   "basis": "REQ-006 前置条件：存在已预约且未签到的会议；决策表规则2：仅不满足前置条件时不应触发释放。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-05",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "会议开始后 15 分钟内已完成签到，验证预约不会被自动释放。",
+   "description": "会议开始后 15 分钟内已完成签到，验证预约不会被自动释放。",
+   "conditions": [
+    "存在一条已预约的会议记录",
+    "预约人在会议开始后 15 分钟内完成了签到（签到状态变为已签到）",
+    "当前时间 > 会议开始时间 + 15 分钟"
+   ],
+   "expected_outcome": "系统不释放该预约，预约保持有效状态，会议室继续被该预约占用。",
+   "basis": "REQ-006 业务规则：会议开始 15 分钟后仍未签到，预约自动释放；已签到则不满足“仍未签到”条件，不应释放。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-06",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "多条预约中部分已签到、部分未签到，验证系统仅释放超时未签到的预约。",
+   "description": "多条预约中部分已签到、部分未签到，验证系统仅释放超时未签到的预约。",
+   "conditions": [
+    "存在多条已预约的会议记录",
+    "其中部分预约在会议开始后 15 分钟内已签到",
+    "其中部分预约在会议开始后 15 分钟后仍未签到",
+    "当前时间 > 这些会议的开始时间 + 15 分钟"
+   ],
+   "expected_outcome": "系统仅自动释放超时未签到的预约，已签到的预约保持有效，会议室可用性按释放结果相应变化。",
+   "basis": "REQ-006 业务规则：会议开始 15 分钟后仍未签到，预约自动释放；预期行为：系统自动释放该预约，会议室变为可用。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-07",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "预约被自动释放后，会议室变为可用，其他员工可重新预约该时间段。",
+   "description": "预约被自动释放后，会议室变为可用，其他员工可重新预约该时间段。",
+   "conditions": [
+    "存在一条已预约且未签到的会议记录",
+    "当前时间 > 会议开始时间 + 15 分钟，系统已自动释放该预约",
+    "另一名员工尝试预约同一会议室同一时间段"
+   ],
+   "expected_outcome": "该会议室在该时间段变为可用，其他员工可以成功预约（需满足 REQ-002、REQ-003、REQ-004 等约束）。释放后预约记录是删除还是标记为已释放，待确认。",
+   "basis": "REQ-006 预期行为：系统自动释放该预约，会议室变为可用。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-08",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "验证自动释放的触发机制与可观测性：系统是否按预期定时/事件触发释放，以及释放后是否通知预约人。",
+   "description": "验证自动释放的触发机制与可观测性：系统是否按预期定时/事件触发释放，以及释放后是否通知预约人。",
+   "conditions": [
+    "存在一条已预约且未签到的会议记录",
+    "当前时间 > 会议开始时间 + 15 分钟",
+    "系统自动释放机制运行中"
+   ],
+   "expected_outcome": "待确认：自动释放的触发机制（定时任务轮询还是事件触发）、触发延迟容忍度、释放后预约记录是删除还是标记为已释放、以及是否需要通知预约人均未在需求中定义，无法确定核心结论。",
+   "basis": "REQ-006 开放问题：签到功能如何实现未说明；自动释放是否需要通知预约人？需求未定义触发机制与释放后记录处理方式。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-01",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "员工当前没有任何未开始的预约，创建第一个预约",
+   "description": "员工当前没有任何未开始的预约，创建第一个预约",
+   "conditions": [
+    "员工当前未开始预约数量为 0",
+    "员工提交一个合法的未来预约请求（会议室、日期、开始时间、结束时间均合法）"
+   ],
+   "expected_outcome": "系统检查员工未开始预约数量为 0，未超过 3 个，允许创建新预约，预约创建成功",
+   "basis": "REQ-007 业务规则：每名员工同时最多持有 3 个未开始的预约；expected_behavior：系统检查员工未开始预约数量，若未超过 3 个则允许创建新预约",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-02",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "员工当前已有 2 个未开始的预约，再创建第 3 个预约（上边界内）",
+   "description": "员工当前已有 2 个未开始的预约，再创建第 3 个预约（上边界内）",
+   "conditions": [
+    "员工当前未开始预约数量为 2",
+    "员工提交一个合法的未来预约请求"
+   ],
+   "expected_outcome": "系统检查员工未开始预约数量为 2，未超过 3 个，允许创建新预约，预约创建成功，创建后未开始预约数量变为 3",
+   "basis": "REQ-007 约束：员工未开始预约数量上限为 3；expected_behavior：若未超过 3 个则允许创建新预约",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-03",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "员工当前已有 3 个未开始的预约，再创建第 4 个预约（超出上边界）",
+   "description": "员工当前已有 3 个未开始的预约，再创建第 4 个预约（超出上边界）",
+   "conditions": [
+    "员工当前未开始预约数量为 3（已达上限）",
+    "员工提交一个合法的未来预约请求"
+   ],
+   "expected_outcome": "系统检查员工未开始预约数量为 3，已达到上限，拒绝创建新预约并给出提示（提示文案待确认）",
+   "basis": "REQ-007 约束：员工未开始预约数量上限为 3；error_handling：若员工已有 3 个未开始预约，系统应拒绝新预约并提示",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-007-04",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "员工已有 3 个未开始预约时尝试创建新预约，验证系统拒绝行为及错误反馈",
+   "description": "员工已有 3 个未开始预约时尝试创建新预约，验证系统拒绝行为及错误反馈",
+   "conditions": [
+    "员工当前未开始预约数量为 3",
+    "员工提交一个合法的未来预约请求"
+   ],
+   "expected_outcome": "待确认：系统拒绝新预约后返回的具体结果形式（错误码、提示文案、是否保留表单数据等）未在需求中明确规定；核心结论（拒绝创建）可由需求确定",
+   "basis": "REQ-007 error_handling 仅为推断（inferred），未明确系统返回结果；open_questions 指出错误处理不完整",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-05",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "员工已有 3 个未开始预约，取消其中一个预约后立即尝试创建新预约，验证名额是否释放",
+   "description": "员工已有 3 个未开始预约，取消其中一个预约后立即尝试创建新预约，验证名额是否释放",
+   "conditions": [
+    "员工当前未开始预约数量为 3",
+    "员工取消其中一个未开始的预约（满足 REQ-005 取消条件）",
+    "员工立即提交一个新的合法未来预约请求"
+   ],
+   "expected_outcome": "待确认：取消预约后名额是否立即释放、取消操作完成后未开始预约数量是否立即减为 2 并允许创建新预约，需求未明确规定",
+   "basis": "REQ-007 open_questions：取消预约后是否立即释放名额？需求未明确",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-06",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "员工已有 3 个未开始预约，其中一个预约因未签到被自动释放后，尝试创建新预约",
+   "description": "员工已有 3 个未开始预约，其中一个预约因未签到被自动释放后，尝试创建新预约",
+   "conditions": [
+    "员工当前未开始预约数量为 3",
+    "其中一个预约已开始 15 分钟且未签到，被系统自动释放（REQ-006）",
+    "员工提交一个新的合法未来预约请求"
+   ],
+   "expected_outcome": "待确认：自动释放的预约是否从“未开始预约”名额统计中移除、释放后是否允许创建新预约，需求未明确规定",
+   "basis": "REQ-007 open_questions 及 incompleteness：未说明名额统计是否包含已释放的预约；REQ-006 规定未签到预约自动释放",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-07",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "员工已有 3 个未开始预约，其中包含一个已开始但未结束的预约，再创建新预约",
+   "description": "员工已有 3 个未开始预约，其中包含一个已开始但未结束的预约，再创建新预约",
+   "conditions": [
+    "员工当前有 3 个预约：2 个未开始、1 个已开始但未结束",
+    "员工提交一个合法的未来预约请求"
+   ],
+   "expected_outcome": "待确认：已开始但未结束的预约是否计入“未开始预约”名额统计，从而决定新预约被允许还是被拒绝，需求未明确规定",
+   "basis": "REQ-007 open_questions：'未开始的预约'是否包括已开始但未结束的预约？术语表定义为当前时间早于预约开始时间，存在冲突",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-08",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "员工当前未开始预约数量为 0（最小合法取值），创建预约",
+   "description": "员工当前未开始预约数量为 0（最小合法取值），创建预约",
+   "conditions": [
+    "员工当前未开始预约数量为 0",
+    "员工提交一个合法的未来预约请求"
+   ],
+   "expected_outcome": "系统检查员工未开始预约数量为 0，未超过 3 个，允许创建新预约，预约创建成功",
+   "basis": "REQ-007 约束：员工未开始预约数量上限为 3；expected_behavior：若未超过 3 个则允许创建新预约",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-01",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "管理员已登录，对一条合法存在的预约记录提交调整内容，系统更新预约信息。",
+   "description": "管理员已登录，对一条合法存在的预约记录提交调整内容，系统更新预约信息。",
+   "conditions": [
+    "管理员已登录系统（前置条件满足）",
+    "存在一条合法且未开始的预约记录",
+    "管理员提交了非空的调整内容（如调整会议室或时间）"
+   ],
+   "expected_outcome": "系统根据管理员的调整更新该预约信息，调整成功。",
+   "basis": "REQ-008 业务规则“管理员可以对预约进行适当调整”及预期行为“系统根据管理员的调整更新预约信息”。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-02",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "管理员未登录（或会话失效）时尝试调整预约，系统应拒绝。",
+   "description": "管理员未登录（或会话失效）时尝试调整预约，系统应拒绝。",
+   "conditions": [
+    "管理员未登录系统（前置条件不满足）",
+    "存在一条合法预约记录",
+    "提交了调整内容"
+   ],
+   "expected_outcome": "系统拒绝该调整操作，预约信息保持不变（提示文案待确认）。",
+   "basis": "REQ-008 前置条件“管理员已登录系统”（inferred），决策表规则2：仅不满足 C1 时应被拒绝或给出相应提示。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-008-03",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "管理员已登录，但未提供预约记录（预约记录为空/未选择），系统应拒绝调整。",
+   "description": "管理员已登录，但未提供预约记录（预约记录为空/未选择），系统应拒绝调整。",
+   "conditions": [
+    "管理员已登录系统",
+    "预约记录参数为空或未提供",
+    "提交了调整内容"
+   ],
+   "expected_outcome": "系统拒绝该调整操作，不更新任何预约信息（提示文案待确认）。",
+   "basis": "REQ-008 输入“预约记录”为必填（required=true, explicit），空值属于无效等价类。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-008-04",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "管理员已登录并选择了预约记录，但未提供调整内容（调整内容为空/未提供），系统应拒绝调整。",
+   "description": "管理员已登录并选择了预约记录，但未提供调整内容（调整内容为空/未提供），系统应拒绝调整。",
+   "conditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录",
+    "调整内容为空或未提供"
+   ],
+   "expected_outcome": "系统拒绝该调整操作，预约信息保持不变（提示文案待确认）。",
+   "basis": "REQ-008 输入“调整内容”为必填（required=true, inferred），空值属于无效等价类。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-008-05",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "scenario",
+   "title": "管理员对预约进行调整，调整后与同一会议室已有预约产生时间冲突，验证系统是否遵循 REQ-003 冲突约束。",
+   "description": "管理员对预约进行调整，调整后与同一会议室已有预约产生时间冲突，验证系统是否遵循 REQ-003 冲突约束。",
+   "conditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录 A",
+    "同一会议室在调整后的目标时间段内已存在另一条有效预约 B",
+    "管理员提交将 A 调整到与 B 冲突的时间段"
+   ],
+   "expected_outcome": "待确认：需求未明确管理员调整预约时是否需遵循 REQ-003 的冲突约束，无法确定系统是拒绝调整还是强制覆盖。",
+   "basis": "REQ-008 open_questions“调整是否需要遵循其他预约规则（如时长、冲突等）？”及质量问题[ambiguity]；REQ-003 提供上下文但未明确适用于管理员调整。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-06",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "boundary_value",
+   "title": "管理员将预约调整到超出未来 14 天范围的日期，验证系统是否遵循 REQ-004 的 14 天约束。",
+   "description": "管理员将预约调整到超出未来 14 天范围的日期，验证系统是否遵循 REQ-004 的 14 天约束。",
+   "conditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录",
+    "管理员提交将预约日期调整到未来第 15 天（超出 14 天边界）"
+   ],
+   "expected_outcome": "待确认：需求未明确管理员调整预约时是否受 REQ-004 的 14 天范围约束，无法确定系统是拒绝调整还是允许超出范围。",
+   "basis": "REQ-008 open_questions“调整是否需要遵循其他预约规则（如时长、冲突等）？”及质量问题[ambiguity]；REQ-004 提供上下文但未明确适用于管理员调整。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-07",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "boundary_value",
+   "title": "管理员将预约时长调整为超出 30 分钟至 4 小时范围（如 5 小时），验证系统是否遵循 REQ-002 的时长约束。",
+   "description": "管理员将预约时长调整为超出 30 分钟至 4 小时范围（如 5 小时），验证系统是否遵循 REQ-002 的时长约束。",
+   "conditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录",
+    "管理员提交将预约时长调整为 5 小时（超出 4 小时上限）"
+   ],
+   "expected_outcome": "待确认：需求未明确管理员调整预约时是否受 REQ-002 的时长约束，无法确定系统是拒绝调整还是允许超长时长。",
+   "basis": "REQ-008 open_questions“调整是否需要遵循其他预约规则（如时长、冲突等）？”及质量问题[ambiguity]；REQ-002 提供上下文但未明确适用于管理员调整。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-08",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "管理员已登录且提供了预约记录与调整内容，但调整后同时违反冲突约束与 14 天范围约束，验证多条件共同作用下的系统行为。",
+   "description": "管理员已登录且提供了预约记录与调整内容，但调整后同时违反冲突约束与 14 天范围约束，验证多条件共同作用下的系统行为。",
+   "conditions": [
+    "管理员已登录系统（C1 满足）",
+    "提供了预约记录与调整内容（C2 满足）",
+    "调整后的目标时间段与同一会议室已有预约冲突",
+    "调整后的日期超出未来 14 天范围"
+   ],
+   "expected_outcome": "待确认：需求未明确管理员调整预约时是否需遵循冲突与 14 天等既有规则，无法确定系统是拒绝调整、部分拒绝还是强制覆盖。",
+   "basis": "REQ-008 open_questions 及质量问题[ambiguity][incompleteness]；REQ-003、REQ-004 提供上下文但未明确适用于管理员调整。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-09",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "scenario",
+   "title": "管理员对预约进行调整，调整后是否通知员工，验证系统是否触发通知。",
+   "description": "管理员对预约进行调整，调整后是否通知员工，验证系统是否触发通知。",
+   "conditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录",
+    "管理员提交了有效的调整内容并调整成功"
+   ],
+   "expected_outcome": "待确认：需求未明确调整成功后是否需要通知员工，无法确定系统是否发送通知。",
+   "basis": "REQ-008 open_questions“调整是否需要通知员工？”及质量问题[incompleteness]。",
+   "certainty": "to_confirm"
+  }
+ ],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "员工已登录，选择有效会议室、未来日期、合法开始时间和结束时间，成功创建预约",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期（如明天）",
+    "填写开始时间 10:00",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统创建预约记录，预约成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "员工已登录，未选择会议室，提交预约",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-02",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "不选择会议室（保持为空）",
+    "选择一个未来日期",
+    "填写开始时间 10:00",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "（空）"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（提示文案待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求规定会议室为必填，但未明确错误处理方式及提示信息",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "员工已登录，未选择日期，提交预约",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-03",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "不选择日期（保持为空）",
+    "填写开始时间 10:00",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "（空）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（提示文案待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求规定日期为必填，但未明确错误处理方式及提示信息",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "员工已登录，未填写开始时间，提交预约",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期",
+    "不填写开始时间（保持为空）",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "（空）"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（提示文案待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求规定开始时间为必填，但未明确错误处理方式及提示信息",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "员工已登录，未填写结束时间，提交预约",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期",
+    "填写开始时间 10:00",
+    "不填写结束时间（保持为空）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "（空）"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（提示文案待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求规定结束时间为必填，但未明确错误处理方式及提示信息",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "员工未登录系统，尝试提交预约",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工未登录系统"
+   ],
+   "steps": [
+    "尝试进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期",
+    "填写开始时间 10:00",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝预约操作（如跳转登录或提示未登录，具体处理方式待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求前置条件为员工已登录（inferred），但未定义未登录时的行为",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "员工已登录，开始时间与结束时间相同（时长为0）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-07",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期",
+    "填写开始时间 10:00",
+    "填写结束时间 10:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（时长不合法，具体校验规则及提示待确认）",
+   "certainty": "to_confirm",
+   "notes": "REQ-001 未定义开始时间与结束时间的关系及时长约束",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "员工已登录，结束时间早于开始时间",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-08",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期",
+    "填写开始时间 11:00",
+    "填写结束时间 10:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "11:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（结束时间早于开始时间，具体校验规则及提示待确认）",
+   "certainty": "to_confirm",
+   "notes": "REQ-001 未定义结束时间必须晚于开始时间",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "员工已登录，预约时间与已有预约冲突（同一会议室同一时间段已被预约）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-09",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "该会议室在所选日期10:00-11:00已有其他预约"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期",
+    "填写开始时间 10:00",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    },
+    {
+     "name": "已有预约",
+     "value": "同一会议室同一日期10:00-11:00"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（时间冲突，具体冲突处理及提示待确认）",
+   "certainty": "to_confirm",
+   "notes": "REQ-001 未定义冲突处理",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "员工已登录，预约日期超出未来14天范围",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-10",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择未来第15天的日期",
+    "填写开始时间 10:00",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "未来第15天"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（超出可预约范围，具体日期范围约束及提示待确认）",
+   "certainty": "to_confirm",
+   "notes": "REQ-001 未定义日期范围约束",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "员工已登录，已持有3个未开始的预约，尝试再预约",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-11",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "员工当前已有3个未开始的预约"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择一个有效会议室",
+    "选择一个未来日期",
+    "填写开始时间 10:00",
+    "填写结束时间 11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "有效会议室A"
+    },
+    {
+     "name": "日期",
+     "value": "明天（未来日期）"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    },
+    {
+     "name": "已有未开始预约数",
+     "value": "3"
+    }
+   ],
+   "expected_result": "系统拒绝创建预约（超过最大未开始预约数，具体数量限制及提示待确认）",
+   "certainty": "to_confirm",
+   "notes": "REQ-001 未定义预约数量限制",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "预约时长与30分钟单位均满足要求，系统接受预约",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "输入结束时间 10:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统接受该预约，预约创建成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "预约时长取下边界 30 分钟，验证最小合法时长被接受",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "输入结束时间 09:30",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "09:30"
+    }
+   ],
+   "expected_result": "系统接受该预约（30 分钟为合法下边界）",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "预约时长低于下限 29 分钟，验证被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "输入结束时间 09:29",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "09:29"
+    }
+   ],
+   "expected_result": "系统拒绝该预约（时长不足 30 分钟）（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "预约时长取上边界 4 小时（240 分钟），验证最大合法时长被接受",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "输入结束时间 13:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "13:00"
+    }
+   ],
+   "expected_result": "系统接受该预约（4 小时为合法上边界）",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-016",
+   "title": "预约时长超过上限 5 小时，验证被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-05",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "输入结束时间 14:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "14:00"
+    }
+   ],
+   "expected_result": "系统拒绝该预约（时长超过 4 小时）（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-017",
+   "title": "开始时间未提供，验证系统处理",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "不填写开始时间",
+    "输入结束时间 10:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "（空）"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统拒绝该预约（开始时间为必填项，缺失时无法完成预约）（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-018",
+   "title": "结束时间未提供，验证系统处理",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-07",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "不填写结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "（空）"
+    }
+   ],
+   "expected_result": "系统拒绝该预约（结束时间为必填项，缺失时无法完成预约）（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-019",
+   "title": "时长在 30 分钟至 4 小时之间但非 30 分钟整数倍（45 分钟），验证单位约束",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-08",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "输入结束时间 09:45",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "09:45"
+    }
+   ],
+   "expected_result": "待确认：系统是否拒绝该预约取决于“以 30 分钟为单位”的约束对象——若要求时长必须为 30 分钟整数倍则应拒绝；若仅要求开始/结束时间落在整点或半点，则结束时间 09:45 不满足整点/半点，同样应拒绝，但需求未明确该口径，需需求方确认",
+   "certainty": "to_confirm",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-020",
+   "title": "时长满足 30 分钟至 4 小时且为 30 分钟整数倍，但开始时间不在整点/半点（09:15–10:15），验证单位约束的另一种理解",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-09",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:15",
+    "输入结束时间 10:15",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:15"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:15"
+    }
+   ],
+   "expected_result": "待确认：若“以 30 分钟为单位”要求开始/结束时间必须落在整点或半点，则应拒绝；若仅要求时长为 30 分钟整数倍，则应接受。需求未明确该口径，需需求方确认",
+   "certainty": "to_confirm",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-021",
+   "title": "结束时间早于开始时间，验证系统处理",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 10:00",
+    "输入结束时间 09:30",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "09:30"
+    }
+   ],
+   "expected_result": "系统拒绝该预约（结束时间早于开始时间，无法构成合法时长）（提示文案待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求未明确结束时间早于开始时间的处理，但该输入无法满足时长约束，需确认提示口径",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-022",
+   "title": "时长超过上限且非 30 分钟整数倍（09:00–13:45），验证时长与单位约束同时违反时的处理",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "会议室、日期等前置条件满足 REQ-001"
+   ],
+   "steps": [
+    "以员工身份进入预约页面",
+    "选择满足 REQ-001 的会议室与日期",
+    "输入开始时间 09:00",
+    "输入结束时间 13:45",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "13:45"
+    }
+   ],
+   "expected_result": "系统拒绝该预约（时长 285 分钟超过 4 小时上限，且不满足 30 分钟单位约束）（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "验证时长上限与单位约束同时违反时的拒绝行为",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-023",
+   "title": "目标会议室在指定日期与时间段内无任何已有预约，员工提交预约申请",
+   "requirement_ids": [
+    "REQ-003",
+    "REQ-001"
+   ],
+   "scenario_id": "SC-003-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室为有效会议室",
+    "2025-06-10为可预约日期（未来14天内）",
+    "A会议室在2025-06-10 09:00-10:00无任何有效预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为09:00",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统检查时间冲突，确认无冲突后创建预约，预约成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-024",
+   "title": "员工提交预约时未选择会议室（会议室为空）",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-02",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "员工进入会议室预约页面"
+   ],
+   "steps": [
+    "不选择会议室（保持为空）",
+    "选择日期为2025-06-10",
+    "填写开始时间为09:00",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "（空值）"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统拒绝预约（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "会议室为必填项，核心结论（拒绝预约）可由需求确定；仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-025",
+   "title": "员工提交预约时未提供日期（日期为空）",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-03",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "员工进入会议室预约页面"
+   ],
+   "steps": [
+    "选择会议室为A会议室",
+    "不提供日期（保持为空）",
+    "填写开始时间为09:00",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "（空值）"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统拒绝预约（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "日期为必填项，核心结论（拒绝预约）可由需求确定；仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-026",
+   "title": "员工提交预约时未提供开始时间（开始时间为空）",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "员工进入会议室预约页面"
+   ],
+   "steps": [
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "不提供开始时间（保持为空）",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "（空值）"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "系统拒绝预约（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "开始时间为必填项，核心结论（拒绝预约）可由需求确定；仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-027",
+   "title": "员工提交预约时未提供结束时间（结束时间为空）",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "员工进入会议室预约页面"
+   ],
+   "steps": [
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为09:00",
+    "不提供结束时间（保持为空）",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "（空值）"
+    }
+   ],
+   "expected_result": "系统拒绝预约（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "结束时间为必填项，核心结论（拒绝预约）可由需求确定；仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-028",
+   "title": "目标会议室在指定日期与时间段内已存在完全相同的预约，员工再次提交相同时间段的预约",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-06",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-10:00已存在一条有效预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为09:00",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-10:00（有效）"
+    }
+   ],
+   "expected_result": "系统检查到时间冲突，拒绝预约并提示冲突（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "同一会议室同一时间段不能被重复预约，核心结论（拒绝预约）可由需求确定；仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-029",
+   "title": "目标会议室已存在部分重叠的预约，员工提交与已有预约部分重叠的时间段",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-07",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-10:00已存在一条有效预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为09:30",
+    "填写结束时间为10:30",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:30"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:30"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-10:00（有效）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确部分重叠是否属于“同一时间段”，无法确定系统应拒绝预约还是允许创建。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 指出时间段重叠判定规则未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-030",
+   "title": "目标会议室已存在09:00-10:00预约，员工提交首尾相接的10:00-11:00预约",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-08",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-10:00已存在一条有效预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为10:00",
+    "填写结束时间为11:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-10:00（有效）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确首尾相接（结束时间等于下一预约开始时间）是否算冲突，无法确定系统应拒绝预约还是允许创建。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 指出是否允许首尾相接未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-031",
+   "title": "目标会议室已存在09:00-11:00预约，员工提交完全被包含的09:30-10:00预约",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-09",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-11:00已存在一条有效预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为09:30",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:30"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-11:00（有效）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确完全包含情形是否属于“同一时间段”，无法确定系统应拒绝预约还是允许创建。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 指出时间段重叠判定规则未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-032",
+   "title": "同一时间段内A会议室已有预约，员工尝试预约B会议室的同一时间段",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-10",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-10:00已存在一条有效预约",
+    "B会议室为有效会议室且在该时间段无预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为B会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为09:00",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "B会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-10:00（有效）"
+    }
+   ],
+   "expected_result": "系统检查B会议室在该时间段无冲突，创建预约成功。",
+   "certainty": "confirmed",
+   "notes": "约束仅针对同一会议室，不同会议室同一时间段不冲突。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-033",
+   "title": "目标会议室已存在09:00-10:00预约，员工提交完全覆盖该预约的08:30-10:30预约",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-10:00已存在一条有效预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为08:30",
+    "填写结束时间为10:30",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "08:30"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:30"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-10:00（有效）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确新预约完全覆盖已有预约的情形是否属于“同一时间段”，无法确定系统应拒绝预约还是允许创建。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 指出时间段重叠判定规则未明确；已有用例仅覆盖部分重叠、首尾相接、被包含三种情形，未覆盖完全覆盖。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-034",
+   "title": "目标会议室已存在09:00-10:00预约，员工提交同一会议室同一日期但完全不重叠的11:00-12:00预约",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-10:00已存在一条有效预约"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-10",
+    "填写开始时间为11:00",
+    "填写结束时间为12:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "11:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "12:00"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-10:00（有效）"
+    }
+   ],
+   "expected_result": "系统检查A会议室在该时间段无冲突，创建预约成功。",
+   "certainty": "confirmed",
+   "notes": "验证同一会议室不同时间段可正常预约，已有用例仅覆盖无任何预约（C1）与不同会议室（C10）情形。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-035",
+   "title": "目标会议室在指定日期与时间段内已存在预约，员工提交同一会议室不同日期的相同时间段预约",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "A会议室在2025-06-10 09:00-10:00已存在一条有效预约",
+    "2025-06-11为可预约日期"
+   ],
+   "steps": [
+    "员工进入会议室预约页面",
+    "选择会议室为A会议室",
+    "选择日期为2025-06-11",
+    "填写开始时间为09:00",
+    "填写结束时间为10:00",
+    "提交预约申请"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A会议室"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-11"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    },
+    {
+     "name": "已有预约",
+     "value": "A会议室 2025-06-10 09:00-10:00（有效）"
+    }
+   ],
+   "expected_result": "系统检查A会议室在2025-06-11该时间段无冲突，创建预约成功。",
+   "certainty": "confirmed",
+   "notes": "验证冲突判定需同时满足同一会议室、同一日期、同一时间段，已有用例未覆盖不同日期情形。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-036",
+   "title": "预约日期为当前日期之后第7天（有效范围内）应接受预约",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "当前日期为 D",
+    "其他预约信息（会议室、开始时间、结束时间）合法"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "选择合法会议室",
+    "选择预约日期为 D+7",
+    "填写合法的开始时间和结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-06-08"
+    },
+    {
+     "name": "会议室",
+     "value": "会议室A"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统接受该预约，预约创建成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-037",
+   "title": "预约日期为当前日期当天（下边界）验证是否允许",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "当前日期为 D"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "选择合法会议室",
+    "选择预约日期为 D（当天）",
+    "填写合法的开始时间和结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "会议室",
+     "value": "会议室A"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "待确认：需求未明确“未来 14 天内”是否包含当天，无法确定系统是接受还是拒绝当天预约。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 中提出“未来 14 天内”是否包含当天，需人工确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-038",
+   "title": "预约日期为当前日期之后第14天（上边界）验证是否允许",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "当前日期为 D"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "选择合法会议室",
+    "选择预约日期为 D+14",
+    "填写合法的开始时间和结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-06-15"
+    },
+    {
+     "name": "会议室",
+     "value": "会议室A"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "待确认：需求未明确“未来 14 天内”是否包含第 14 天当天，无法确定系统是接受还是拒绝该预约。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 中提出是否包含第 14 天当天，需人工确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-039",
+   "title": "预约日期为当前日期之后第15天（超出上边界）应拒绝预约",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "当前日期为 D"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "选择合法会议室",
+    "选择预约日期为 D+15",
+    "填写合法的开始时间和结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-06-16"
+    },
+    {
+     "name": "会议室",
+     "value": "会议室A"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝该预约并提示（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝）由需求约束确定，仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-040",
+   "title": "预约日期为空/未提供时应拒绝预约",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "当前日期为 D"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "选择合法会议室",
+    "不填写预约日期（留空）",
+    "填写合法的开始时间和结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期",
+     "value": "（空）"
+    },
+    {
+     "name": "会议室",
+     "value": "会议室A"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝该预约并提示（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "日期为必填项，缺失必填项按无效输入处理，核心结论（拒绝）可确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-041",
+   "title": "预约日期为过去日期（D-1）时应拒绝预约",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "当前日期为 D"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "选择合法会议室",
+    "选择预约日期为 D-1",
+    "填写合法的开始时间和结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-05-31"
+    },
+    {
+     "name": "会议室",
+     "value": "会议室A"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统拒绝该预约并提示（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "过去日期早于允许范围下界，核心结论（拒绝）由需求约束确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-042",
+   "title": "决策表验证：日期在 D 至 D+14 内接受，早于 D 或晚于 D+14 拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "当前日期为 D"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "分别选择预约日期为 D-1、D+7、D+15 进行提交",
+    "记录每次提交的系统响应"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期（早于 D）",
+     "value": "2025-05-31"
+    },
+    {
+     "name": "预约日期（范围内）",
+     "value": "2025-06-08"
+    },
+    {
+     "name": "预约日期（晚于 D+14）",
+     "value": "2025-06-16"
+    }
+   ],
+   "expected_result": "当预约日期在 D 至 D+14 之间时系统接受预约；当预约日期早于 D 或晚于 D+14 时系统拒绝预约并提示（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论由需求约束确定，仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-043",
+   "title": "组合场景：日期在允许范围内且其他预约信息合法时完整预约流程成功",
+   "requirement_ids": [
+    "REQ-004",
+    "REQ-001"
+   ],
+   "scenario_id": "SC-004-08",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "当前日期为 D",
+    "已选择会议室",
+    "开始时间和结束时间合法（满足 REQ-002 时长要求）"
+   ],
+   "steps": [
+    "以员工身份进入会议室预约页面",
+    "选择会议室A",
+    "选择预约日期为 D+7",
+    "填写合法的开始时间和结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "当前日期",
+     "value": "2025-06-01"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-06-08"
+    },
+    {
+     "name": "会议室",
+     "value": "会议室A"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统接受该预约，预约创建成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-044",
+   "title": "员工取消本人预约且距会议开始超过1小时",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约"
+   ],
+   "steps": [
+    "员工登录系统",
+    "进入我的预约列表，选择本人尚未开始的预约",
+    "确认该预约的会议开始时间距当前时间大于1小时（如2小时）",
+    "执行取消预约操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-001，预约人=当前登录员工，会议开始时间=当前时间+2小时"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-01-01 12:00"
+    }
+   ],
+   "expected_result": "系统取消该预约并释放会议室，取消操作成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-045",
+   "title": "距会议开始恰好1小时时取消预约（下边界）",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约"
+   ],
+   "steps": [
+    "员工登录系统",
+    "选择本人预约，确认会议开始时间距当前时间恰好等于1小时",
+    "执行取消预约操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-002，预约人=当前登录员工"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-01-01 11:00"
+    }
+   ],
+   "expected_result": "待确认：需求规定“会议开始前1小时内不能取消”，但未明确恰好提前1小时（等于1小时）是否允许取消，也未说明判定精度（分钟或秒），需需求方确认该边界是否允许取消。",
+   "certainty": "to_confirm",
+   "notes": "边界判定口径待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-046",
+   "title": "距会议开始不足1小时时取消预约（低于下限）",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约"
+   ],
+   "steps": [
+    "员工登录系统",
+    "选择本人预约，确认会议开始时间距当前时间小于1小时（如30分钟）",
+    "执行取消预约操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-003，预约人=当前登录员工"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-01-01 10:30"
+    }
+   ],
+   "expected_result": "系统拒绝取消操作，预约保持有效，会议室不被释放（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝取消）由需求确定；提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-047",
+   "title": "取消预约时未提供预约记录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "员工登录系统",
+    "发起取消预约请求，预约记录为空或未提供",
+    "提交取消请求"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "空（未提供）"
+    }
+   ],
+   "expected_result": "待确认：需求未定义预约记录为空或未提供时系统的处理结果（拒绝原因、提示内容、是否产生副作用），需需求方确认。",
+   "certainty": "to_confirm",
+   "notes": "输入必填但缺失处理未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-048",
+   "title": "员工未登录时尝试取消预约",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工未登录系统",
+    "存在该员工自己的预约"
+   ],
+   "steps": [
+    "在未登录状态下发起取消预约操作",
+    "提交取消请求"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-005，预约人=该员工"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-01-01 12:00"
+    }
+   ],
+   "expected_result": "待确认：需求未定义未登录状态下取消预约的处理结果（是否拒绝、是否跳转登录、提示内容），需需求方确认。",
+   "certainty": "to_confirm",
+   "notes": "前置条件未满足时的处理未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-049",
+   "title": "员工已登录但预约不存在或已被取消时尝试取消",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "系统中不存在该员工自己的预约"
+   ],
+   "steps": [
+    "员工登录系统",
+    "选择或指定一个不存在/已被取消的预约记录",
+    "执行取消预约操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-006（不存在或状态为已取消）"
+    }
+   ],
+   "expected_result": "待确认：需求未定义预约不存在时取消操作的处理结果（拒绝原因、提示内容），需需求方确认。",
+   "certainty": "to_confirm",
+   "notes": "预约不存在场景处理未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-050",
+   "title": "员工尝试取消他人的预约",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "存在属于其他员工的预约"
+   ],
+   "steps": [
+    "员工登录系统",
+    "选择属于其他员工的预约记录",
+    "执行取消预约操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-007，预约人=其他员工"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-01-01 12:00"
+    }
+   ],
+   "expected_result": "待确认：需求规定员工只能取消自己的预约，但未定义取消他人预约时系统的处理结果（拒绝原因、提示内容、是否泄露他人预约信息），需需求方确认。",
+   "certainty": "to_confirm",
+   "notes": "越权取消的处理结果未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-051",
+   "title": "本人预约但距会议开始不足1小时时取消（多条件组合）",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-08",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约"
+   ],
+   "steps": [
+    "员工登录系统",
+    "选择本人预约，确认会议开始时间距当前时间小于1小时（如30分钟）",
+    "执行取消预约操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-008，预约人=当前登录员工"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-01-01 10:30"
+    }
+   ],
+   "expected_result": "系统拒绝取消操作，预约保持有效，会议室不被释放（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝取消）由需求确定；提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-052",
+   "title": "对已被系统自动释放的本人预约执行取消",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-09",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统",
+    "预约属于本人但已被系统自动释放（状态为已释放/已失效）"
+   ],
+   "steps": [
+    "员工登录系统",
+    "选择已被自动释放的本人预约记录",
+    "执行取消预约操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-009，预约人=当前登录员工，状态=已释放"
+    },
+    {
+     "name": "原会议开始时间",
+     "value": "2025-01-01 12:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    }
+   ],
+   "expected_result": "待确认：需求未定义对已释放/已失效预约执行取消操作的处理结果（拒绝原因、提示内容），需需求方确认。",
+   "certainty": "to_confirm",
+   "notes": "已释放预约的取消处理未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-053",
+   "title": "本人预约且距会议开始超过1小时，取消后会议室释放可被再次预约",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "存在该员工自己的预约，会议开始时间距当前时间大于1小时"
+   ],
+   "steps": [
+    "员工登录系统",
+    "选择本人预约并执行取消操作",
+    "确认取消成功",
+    "查询该预约原占用的会议室在会议时段的状态"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RES-010，预约人=当前登录员工，会议室=ROOM-1，会议开始时间=当前时间+2小时"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-01-01 10:00"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-01-01 12:00"
+    }
+   ],
+   "expected_result": "取消成功，该预约原占用的会议室在对应时段被释放，可被其他员工重新预约。",
+   "certainty": "confirmed",
+   "notes": "验证需求expected_behavior中“释放会议室”这一结果，现有用例仅断言取消成功未验证释放。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-054",
+   "title": "已预约未签到会议超过开始时间15分钟仍未签到，系统自动释放预约",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "存在一条已预约且未签到的会议记录（由 REQ-001 创建）",
+    "该预约在会议开始后 15 分钟内没有任何签到记录"
+   ],
+   "steps": [
+    "准备一条已预约且未签到的会议记录，记录会议开始时间 T",
+    "将系统当前时间推进到 T + 15 分钟之后（如 T + 16 分钟）",
+    "触发/等待系统自动释放机制执行",
+    "查询该预约的状态",
+    "查询该会议室在会议时间段内的可用性"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:16:00"
+    },
+    {
+     "name": "签到记录",
+     "value": "无"
+    },
+    {
+     "name": "预约状态（释放前）",
+     "value": "已预约未签到"
+    }
+   ],
+   "expected_result": "系统自动释放该预约，会议室在该时间段变为可用（可被其他员工预约）。释放的具体触发机制、释放后预约记录是删除还是标记为已释放、以及是否通知预约人待确认。",
+   "certainty": "to_confirm",
+   "notes": "释放触发机制与记录处理方式需求未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-055",
+   "title": "会议开始后恰好15分钟仍未签到，验证边界时刻自动释放触发",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "存在一条已预约且未签到的会议记录",
+    "该预约在会议开始后 15 分钟内没有任何签到记录"
+   ],
+   "steps": [
+    "准备一条已预约且未签到的会议记录，记录会议开始时间 T",
+    "将系统当前时间精确设置为 T + 15 分钟",
+    "触发/等待系统自动释放机制执行",
+    "查询该预约的状态",
+    "查询该会议室在会议时间段内的可用性"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:15:00"
+    },
+    {
+     "name": "签到记录",
+     "value": "无"
+    }
+   ],
+   "expected_result": "在会议开始时间 + 15 分钟这一边界时刻，系统应触发自动释放该预约，会议室变为可用。触发延迟容忍度（是否允许秒级/分钟级延迟）待确认。",
+   "certainty": "to_confirm",
+   "notes": "边界时刻是否立即触发及延迟容忍度需求未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-056",
+   "title": "会议开始后14分钟仍未签到，预约不应被提前释放",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "存在一条已预约且未签到的会议记录",
+    "该预约在会议开始后 14 分钟内没有任何签到记录"
+   ],
+   "steps": [
+    "准备一条已预约且未签到的会议记录，记录会议开始时间 T",
+    "将系统当前时间设置为 T + 14 分钟",
+    "触发/等待系统自动释放机制执行",
+    "查询该预约的状态",
+    "查询该会议室在会议时间段内的可用性"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:14:00"
+    },
+    {
+     "name": "签到记录",
+     "value": "无"
+    }
+   ],
+   "expected_result": "系统不应释放该预约，预约仍保持有效状态，会议室仍被该预约占用。",
+   "certainty": "confirmed",
+   "notes": "未达到 15 分钟触发点，依据约束可确定不释放。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-057",
+   "title": "系统中不存在已预约且未签到的会议时，系统不执行误释放",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "系统中不存在已预约且未签到的会议记录（所有预约均已签到、已取消或已释放）"
+   ],
+   "steps": [
+    "准备系统数据：所有预约均为已签到、已取消或已释放状态",
+    "将系统当前时间推进到超过某些会议开始时间 + 15 分钟",
+    "触发/等待系统自动释放机制执行",
+    "查询所有预约状态与会议室状态"
+   ],
+   "test_data": [
+    {
+     "name": "预约A状态",
+     "value": "已签到"
+    },
+    {
+     "name": "预约B状态",
+     "value": "已取消"
+    },
+    {
+     "name": "预约C状态",
+     "value": "已释放"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:30:00"
+    }
+   ],
+   "expected_result": "系统不执行任何自动释放操作，不产生错误的释放记录，会议室状态保持不变。",
+   "certainty": "confirmed",
+   "notes": "前置条件不满足，依据需求可确定不触发释放。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-058",
+   "title": "会议开始后15分钟内已完成签到，预约不被自动释放",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-05",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "存在一条已预约的会议记录",
+    "预约人在会议开始后 15 分钟内完成了签到"
+   ],
+   "steps": [
+    "准备一条已预约的会议记录，记录会议开始时间 T",
+    "在 T + 5 分钟时执行签到操作，签到状态变为已签到",
+    "将系统当前时间推进到 T + 16 分钟",
+    "触发/等待系统自动释放机制执行",
+    "查询该预约的状态",
+    "查询该会议室在会议时间段内的可用性"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "签到时间",
+     "value": "2025-06-01 10:05:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:16:00"
+    },
+    {
+     "name": "签到状态",
+     "value": "已签到"
+    }
+   ],
+   "expected_result": "系统不释放该预约，预约保持有效状态，会议室继续被该预约占用。",
+   "certainty": "confirmed",
+   "notes": "已签到不满足“仍未签到”条件，依据业务规则可确定不释放。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-059",
+   "title": "多条预约中部分已签到部分未签到，系统仅释放超时未签到的预约",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-06",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "存在多条已预约的会议记录",
+    "其中部分预约在会议开始后 15 分钟内已签到",
+    "其中部分预约在会议开始后 15 分钟后仍未签到"
+   ],
+   "steps": [
+    "准备预约A（会议开始 T1，未签到）与预约B（会议开始 T2，已在 15 分钟内签到）",
+    "将系统当前时间推进到 T1 + 16 分钟且 T2 + 16 分钟",
+    "触发/等待系统自动释放机制执行",
+    "分别查询预约A与预约B的状态",
+    "查询对应会议室在各自时间段的可用性"
+   ],
+   "test_data": [
+    {
+     "name": "预约A会议开始时间 T1",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "预约A签到状态",
+     "value": "未签到"
+    },
+    {
+     "name": "预约B会议开始时间 T2",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "预约B签到时间",
+     "value": "2025-06-01 10:05:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:16:00"
+    }
+   ],
+   "expected_result": "系统仅自动释放超时未签到的预约A，已签到的预约B保持有效，会议室可用性按释放结果相应变化。",
+   "certainty": "confirmed",
+   "notes": "依据业务规则可确定仅释放未签到预约。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-060",
+   "title": "预约被自动释放后会议室变为可用，其他员工可重新预约该时间段",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "存在一条已预约且未签到的会议记录",
+    "该预约已被系统自动释放"
+   ],
+   "steps": [
+    "准备一条已预约且未签到的会议记录，记录会议开始时间 T 与会议室 R",
+    "将系统当前时间推进到 T + 16 分钟，等待系统自动释放该预约",
+    "另一名员工尝试预约会议室 R 的同一时间段",
+    "查询预约结果"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "R"
+    },
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:16:00"
+    },
+    {
+     "name": "新预约时间段",
+     "value": "2025-06-01 10:00:00-11:00:00"
+    }
+   ],
+   "expected_result": "该会议室在该时间段变为可用，其他员工可以成功预约（需满足 REQ-002、REQ-003、REQ-004 等约束）。释放后预约记录是删除还是标记为已释放待确认。",
+   "certainty": "to_confirm",
+   "notes": "释放后记录处理方式需求未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-061",
+   "title": "验证自动释放触发机制与释放后可观测性（触发方式、延迟、记录处理、通知）",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-08",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "存在一条已预约且未签到的会议记录",
+    "系统自动释放机制运行中"
+   ],
+   "steps": [
+    "准备一条已预约且未签到的会议记录，记录会议开始时间 T",
+    "将系统当前时间推进到 T + 16 分钟",
+    "观察系统自动释放的触发方式（定时任务轮询或事件触发）与触发延迟",
+    "查询释放后预约记录的处理结果（删除或标记为已释放）",
+    "检查是否向预约人发送了通知"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:16:00"
+    },
+    {
+     "name": "签到记录",
+     "value": "无"
+    }
+   ],
+   "expected_result": "待确认：自动释放的触发机制（定时任务轮询还是事件触发）、触发延迟容忍度、释放后预约记录是删除还是标记为已释放、以及是否需要通知预约人均未在需求中定义，无法确定核心结论。",
+   "certainty": "to_confirm",
+   "notes": "需求开放问题未定义触发机制与释放后记录处理方式。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-062",
+   "title": "会议开始后15分钟内签到，随后超过15分钟，预约不被释放",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "存在一条已预约的会议记录",
+    "预约人在会议开始后 15 分钟内完成了签到"
+   ],
+   "steps": [
+    "准备一条已预约的会议记录，记录会议开始时间 T",
+    "在 T + 10 分钟时执行签到操作",
+    "将系统当前时间推进到 T + 30 分钟",
+    "触发/等待系统自动释放机制执行",
+    "查询该预约状态与会议室可用性"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "签到时间",
+     "value": "2025-06-01 10:10:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:30:00"
+    }
+   ],
+   "expected_result": "系统不释放该预约，预约保持有效，会议室继续被占用。",
+   "certainty": "confirmed",
+   "notes": "验证签到后即使超过15分钟也不释放，覆盖“仍未签到”条件的持续性。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-063",
+   "title": "会议开始后15分钟整之后（如15分01秒）仍未签到，预约被释放",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "存在一条已预约且未签到的会议记录"
+   ],
+   "steps": [
+    "准备一条已预约且未签到的会议记录，记录会议开始时间 T",
+    "将系统当前时间设置为 T + 15 分钟 1 秒",
+    "触发/等待系统自动释放机制执行",
+    "查询该预约状态与会议室可用性"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:15:01"
+    },
+    {
+     "name": "签到记录",
+     "value": "无"
+    }
+   ],
+   "expected_result": "系统自动释放该预约，会议室变为可用。",
+   "certainty": "confirmed",
+   "notes": "覆盖刚超过15分钟触发点的边界，与C2（恰好15分钟）互补。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-064",
+   "title": "会议开始后15分钟内签到后取消签到（若支持），超过15分钟仍视为未签到并释放",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "存在一条已预约的会议记录",
+    "系统支持签到后取消签到操作（需求未明确，待确认）"
+   ],
+   "steps": [
+    "准备一条已预约的会议记录，记录会议开始时间 T",
+    "在 T + 5 分钟时执行签到",
+    "在 T + 10 分钟时取消签到",
+    "将系统当前时间推进到 T + 16 分钟",
+    "触发/等待系统自动释放机制执行",
+    "查询该预约状态"
+   ],
+   "test_data": [
+    {
+     "name": "会议开始时间 T",
+     "value": "2025-06-01 10:00:00"
+    },
+    {
+     "name": "签到时间",
+     "value": "2025-06-01 10:05:00"
+    },
+    {
+     "name": "取消签到时间",
+     "value": "2025-06-01 10:10:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-01 10:16:00"
+    }
+   ],
+   "expected_result": "待确认：若取消签到后视为未签到，则系统应释放该预约；若签到不可取消，则预约保持有效。需求未定义签到取消行为。",
+   "certainty": "to_confirm",
+   "notes": "覆盖签到状态变更的异常场景，需求未明确签到取消逻辑。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-065",
+   "title": "员工无未开始预约时创建第一个预约成功",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前未开始预约数量为 0"
+   ],
+   "steps": [
+    "以该员工身份登录系统",
+    "提交一个合法的未来预约请求（会议室、日期、开始时间、结束时间均合法）",
+    "查询该员工的未开始预约数量"
+   ],
+   "test_data": [
+    {
+     "name": "员工当前未开始预约数量",
+     "value": "0"
+    },
+    {
+     "name": "预约会议室",
+     "value": "A101"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-07-01"
+    },
+    {
+     "name": "预约开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "预约结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统检查员工未开始预约数量为 0，未超过 3 个，允许创建新预约，预约创建成功，创建后未开始预约数量变为 1",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-066",
+   "title": "员工已有 2 个未开始预约时创建第 3 个预约成功（上边界内）",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前未开始预约数量为 2"
+   ],
+   "steps": [
+    "以该员工身份登录系统",
+    "提交一个合法的未来预约请求",
+    "查询该员工的未开始预约数量"
+   ],
+   "test_data": [
+    {
+     "name": "员工当前未开始预约数量",
+     "value": "2"
+    },
+    {
+     "name": "预约会议室",
+     "value": "A101"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-07-01"
+    },
+    {
+     "name": "预约开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "预约结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统检查员工未开始预约数量为 2，未超过 3 个，允许创建新预约，预约创建成功，创建后未开始预约数量变为 3",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-067",
+   "title": "员工已有 3 个未开始预约时创建第 4 个预约被拒绝（超出上边界）",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前未开始预约数量为 3（已达上限）"
+   ],
+   "steps": [
+    "以该员工身份登录系统",
+    "提交一个合法的未来预约请求",
+    "查询该员工的未开始预约数量"
+   ],
+   "test_data": [
+    {
+     "name": "员工当前未开始预约数量",
+     "value": "3"
+    },
+    {
+     "name": "预约会议室",
+     "value": "A101"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-07-01"
+    },
+    {
+     "name": "预约开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "预约结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统检查员工未开始预约数量为 3，已达到上限，拒绝创建新预约并给出提示（提示文案待确认），未开始预约数量保持为 3",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝创建）由需求确定；提示文案未规定，标注待确认",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-068",
+   "title": "员工已有 3 个未开始预约时创建新预约的拒绝反馈形式验证",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前未开始预约数量为 3"
+   ],
+   "steps": [
+    "以该员工身份登录系统",
+    "提交一个合法的未来预约请求",
+    "观察系统返回结果（错误码、提示文案、表单数据是否保留）"
+   ],
+   "test_data": [
+    {
+     "name": "员工当前未开始预约数量",
+     "value": "3"
+    },
+    {
+     "name": "预约会议室",
+     "value": "A101"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-07-01"
+    },
+    {
+     "name": "预约开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "预约结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "待确认：系统拒绝新预约后返回的具体结果形式（错误码、提示文案、是否保留表单数据等）未在需求中明确规定；核心结论（拒绝创建）可由需求确定",
+   "certainty": "to_confirm",
+   "notes": "需求 error_handling 仅为推断，未明确系统返回结果",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-069",
+   "title": "取消一个未开始预约后立即创建新预约验证名额释放",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-05",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前未开始预约数量为 3",
+    "其中一个未开始预约满足取消条件"
+   ],
+   "steps": [
+    "以该员工身份登录系统",
+    "取消其中一个未开始的预约",
+    "立即提交一个新的合法未来预约请求",
+    "查询该员工的未开始预约数量"
+   ],
+   "test_data": [
+    {
+     "name": "员工当前未开始预约数量",
+     "value": "3"
+    },
+    {
+     "name": "被取消预约的会议室",
+     "value": "A101"
+    },
+    {
+     "name": "被取消预约的日期",
+     "value": "2025-07-01"
+    },
+    {
+     "name": "被取消预约的开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "被取消预约的结束时间",
+     "value": "11:00"
+    },
+    {
+     "name": "新预约会议室",
+     "value": "B202"
+    },
+    {
+     "name": "新预约日期",
+     "value": "2025-07-02"
+    },
+    {
+     "name": "新预约开始时间",
+     "value": "14:00"
+    },
+    {
+     "name": "新预约结束时间",
+     "value": "15:00"
+    }
+   ],
+   "expected_result": "待确认：取消预约后名额是否立即释放、取消操作完成后未开始预约数量是否立即减为 2 并允许创建新预约，需求未明确规定",
+   "certainty": "to_confirm",
+   "notes": "REQ-007 open_questions：取消预约后是否立即释放名额？",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-070",
+   "title": "未签到预约被自动释放后创建新预约验证名额统计",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-006"
+   ],
+   "scenario_id": "SC-007-06",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前未开始预约数量为 3",
+    "其中一个预约已开始 15 分钟且未签到"
+   ],
+   "steps": [
+    "等待该预约开始 15 分钟且未签到，触发系统自动释放",
+    "提交一个新的合法未来预约请求",
+    "查询该员工的未开始预约数量"
+   ],
+   "test_data": [
+    {
+     "name": "员工当前未开始预约数量",
+     "value": "3"
+    },
+    {
+     "name": "未签到预约的开始时间",
+     "value": "2025-07-01 10:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-07-01 10:15"
+    },
+    {
+     "name": "新预约会议室",
+     "value": "B202"
+    },
+    {
+     "name": "新预约日期",
+     "value": "2025-07-02"
+    },
+    {
+     "name": "新预约开始时间",
+     "value": "14:00"
+    },
+    {
+     "name": "新预约结束时间",
+     "value": "15:00"
+    }
+   ],
+   "expected_result": "待确认：自动释放的预约是否从“未开始预约”名额统计中移除、释放后是否允许创建新预约，需求未明确规定",
+   "certainty": "to_confirm",
+   "notes": "REQ-007 未说明名额统计是否包含已释放的预约；REQ-006 规定未签到预约自动释放",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-071",
+   "title": "已开始但未结束的预约是否计入未开始预约名额统计",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-07",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前有 3 个预约：2 个未开始、1 个已开始但未结束"
+   ],
+   "steps": [
+    "以该员工身份登录系统",
+    "提交一个合法的未来预约请求",
+    "观察系统是否允许创建并查询未开始预约数量"
+   ],
+   "test_data": [
+    {
+     "name": "未开始预约数量",
+     "value": "2"
+    },
+    {
+     "name": "已开始但未结束预约数量",
+     "value": "1"
+    },
+    {
+     "name": "新预约会议室",
+     "value": "B202"
+    },
+    {
+     "name": "新预约日期",
+     "value": "2025-07-02"
+    },
+    {
+     "name": "新预约开始时间",
+     "value": "14:00"
+    },
+    {
+     "name": "新预约结束时间",
+     "value": "15:00"
+    }
+   ],
+   "expected_result": "待确认：已开始但未结束的预约是否计入“未开始预约”名额统计，从而决定新预约被允许还是被拒绝，需求未明确规定",
+   "certainty": "to_confirm",
+   "notes": "REQ-007 open_questions：'未开始的预约'是否包括已开始但未结束的预约？",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-072",
+   "title": "员工未开始预约数量为 0（最小合法取值）时创建预约成功",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-08",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工账号存在且可正常登录",
+    "员工当前未开始预约数量为 0"
+   ],
+   "steps": [
+    "以该员工身份登录系统",
+    "提交一个合法的未来预约请求",
+    "查询该员工的未开始预约数量"
+   ],
+   "test_data": [
+    {
+     "name": "员工当前未开始预约数量",
+     "value": "0"
+    },
+    {
+     "name": "预约会议室",
+     "value": "A101"
+    },
+    {
+     "name": "预约日期",
+     "value": "2025-07-01"
+    },
+    {
+     "name": "预约开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "预约结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "系统检查员工未开始预约数量为 0，未超过 3 个，允许创建新预约，预约创建成功，创建后未开始预约数量变为 1",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-073",
+   "title": "管理员已登录并对合法预约提交有效调整内容，系统更新预约信息",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "管理员已登录系统",
+    "系统中存在一条合法且未开始的预约记录"
+   ],
+   "steps": [
+    "管理员进入预约管理页面并选中该合法预约记录",
+    "管理员填写非空的调整内容（如将会议室由A101调整为B202）",
+    "管理员提交调整操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RSV-1001，会议室=A101，时间=2025-06-10 10:00-11:00，状态=未开始"
+    },
+    {
+     "name": "调整内容",
+     "value": "会议室由A101调整为B202"
+    }
+   ],
+   "expected_result": "系统根据管理员的调整更新该预约信息，调整成功，预约记录的会议室变更为B202。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-074",
+   "title": "管理员未登录时尝试调整预约，系统拒绝操作",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-02",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "管理员未登录系统（或会话已失效）",
+    "系统中存在一条合法预约记录"
+   ],
+   "steps": [
+    "在未登录状态下访问预约调整接口/页面",
+    "提交对该预约记录的调整内容",
+    "观察系统响应"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RSV-1002，会议室=A101，时间=2025-06-11 09:00-10:00"
+    },
+    {
+     "name": "调整内容",
+     "value": "时间调整为2025-06-11 14:00-15:00"
+    }
+   ],
+   "expected_result": "系统拒绝该调整操作，预约信息保持不变（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "前置条件为inferred，但核心结论（拒绝）可由需求前置条件确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-075",
+   "title": "管理员已登录但未提供预约记录，系统拒绝调整",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-03",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统"
+   ],
+   "steps": [
+    "管理员进入预约调整页面",
+    "不选择任何预约记录（预约记录参数为空）",
+    "填写调整内容并提交调整操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "空（未选择任何预约）"
+    },
+    {
+     "name": "调整内容",
+     "value": "会议室调整为B202"
+    }
+   ],
+   "expected_result": "系统拒绝该调整操作，不更新任何预约信息（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "预约记录为必填输入，空值应被拒绝，核心结论可确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-076",
+   "title": "管理员已登录并选择预约但未提供调整内容，系统拒绝调整",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统",
+    "系统中存在一条合法预约记录"
+   ],
+   "steps": [
+    "管理员进入预约调整页面并选中该预约记录",
+    "不填写任何调整内容（调整内容为空）",
+    "提交调整操作"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RSV-1004，会议室=A101，时间=2025-06-12 10:00-11:00"
+    },
+    {
+     "name": "调整内容",
+     "value": "空（未提供任何调整内容）"
+    }
+   ],
+   "expected_result": "系统拒绝该调整操作，预约信息保持不变（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "调整内容为必填输入，空值应被拒绝，核心结论可确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-077",
+   "title": "管理员调整预约后与同会议室已有预约时间冲突，验证系统行为",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-05",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统",
+    "存在合法预约记录A",
+    "同一会议室在目标时间段已存在有效预约B"
+   ],
+   "steps": [
+    "管理员选中预约记录A",
+    "将A的时间调整为与预约B冲突的时间段",
+    "提交调整操作",
+    "观察系统是否拒绝或允许该调整"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录A",
+     "value": "预约ID=RSV-1005，会议室=A101，时间=2025-06-13 10:00-11:00"
+    },
+    {
+     "name": "已有预约B",
+     "value": "预约ID=RSV-1006，会议室=A101，时间=2025-06-13 14:00-15:00"
+    },
+    {
+     "name": "调整内容",
+     "value": "将A时间调整为2025-06-13 14:30-15:30（与B冲突）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确管理员调整预约时是否需遵循冲突约束，无法确定系统是拒绝调整还是强制覆盖。",
+   "certainty": "to_confirm",
+   "notes": "需求open_questions未明确调整是否遵循冲突规则。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-078",
+   "title": "管理员将预约调整到超出未来14天范围，验证系统行为",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-06",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录"
+   ],
+   "steps": [
+    "管理员选中该预约记录",
+    "将预约日期调整为未来第15天",
+    "提交调整操作",
+    "观察系统是否拒绝或允许该调整"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RSV-1007，会议室=A101，时间=2025-06-14 10:00-11:00"
+    },
+    {
+     "name": "调整内容",
+     "value": "日期调整为2025-06-29（未来第15天）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确管理员调整预约时是否受14天范围约束，无法确定系统是拒绝调整还是允许超出范围。",
+   "certainty": "to_confirm",
+   "notes": "需求open_questions未明确调整是否遵循14天范围规则。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-079",
+   "title": "管理员将预约时长调整为超出30分钟至4小时范围，验证系统行为",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-07",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录"
+   ],
+   "steps": [
+    "管理员选中该预约记录",
+    "将预约时长调整为5小时",
+    "提交调整操作",
+    "观察系统是否拒绝或允许该调整"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RSV-1008，会议室=A101，时间=2025-06-15 10:00-11:00"
+    },
+    {
+     "name": "调整内容",
+     "value": "时长调整为5小时（10:00-15:00）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确管理员调整预约时是否受时长约束，无法确定系统是拒绝调整还是允许超长时长。",
+   "certainty": "to_confirm",
+   "notes": "需求open_questions未明确调整是否遵循时长规则。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-080",
+   "title": "管理员调整预约同时违反冲突约束与14天范围约束，验证多条件组合下系统行为",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统",
+    "存在合法预约记录A",
+    "同一会议室在目标时间段已存在有效预约B"
+   ],
+   "steps": [
+    "管理员选中预约记录A",
+    "将A的时间调整为与B冲突且日期超出未来14天的时间段",
+    "提交调整操作",
+    "观察系统响应"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录A",
+     "value": "预约ID=RSV-1009，会议室=A101，时间=2025-06-16 10:00-11:00"
+    },
+    {
+     "name": "已有预约B",
+     "value": "预约ID=RSV-1010，会议室=A101，时间=2025-07-01 14:00-15:00"
+    },
+    {
+     "name": "调整内容",
+     "value": "将A时间调整为2025-07-01 14:30-15:30（同时冲突且超出14天）"
+    }
+   ],
+   "expected_result": "待确认：需求未明确管理员调整预约时是否需遵循冲突与14天等既有规则，无法确定系统是拒绝调整、部分拒绝还是强制覆盖。",
+   "certainty": "to_confirm",
+   "notes": "需求open_questions未明确调整是否遵循既有规则。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-081",
+   "title": "管理员成功调整预约后是否通知员工，验证系统是否触发通知",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-09",
+   "type": "business_rule",
+   "priority": "low",
+   "preconditions": [
+    "管理员已登录系统",
+    "存在一条合法预约记录"
+   ],
+   "steps": [
+    "管理员选中该预约记录",
+    "提交有效的调整内容并调整成功",
+    "观察系统是否向员工发送通知"
+   ],
+   "test_data": [
+    {
+     "name": "预约记录",
+     "value": "预约ID=RSV-1011，会议室=A101，时间=2025-06-17 10:00-11:00，员工=EMP-001"
+    },
+    {
+     "name": "调整内容",
+     "value": "时间调整为2025-06-17 14:00-15:00"
+    }
+   ],
+   "expected_result": "待确认：需求未明确调整成功后是否需要通知员工，无法确定系统是否发送通知。",
+   "certainty": "to_confirm",
+   "notes": "需求open_questions未明确调整后是否通知员工。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": {
+  "total_requirements": 8,
+  "covered_requirements": 8,
+  "fully_covered_requirements": 8,
+  "uncovered_requirements": [],
+  "partial_requirements": [],
+  "coverage_rate": 100.0,
+  "type_coverage_rate": 100.0,
+  "total_cases": 81,
+  "valid_cases": 81,
+  "duplicate_cases": 0,
+  "to_confirm_cases": 39,
+  "type_distribution": {
+   "normal": 10,
+   "boundary": 18,
+   "exception": 24,
+   "business_rule": 19,
+   "combination": 10
+  },
+  "source_distribution": {
+   "generated": 72,
+   "review": 9
+  },
+  "items": [
+   {
+    "requirement_id": "REQ-001",
+    "title": "员工可以预约会议室，预约时需选择会议室、",
+    "case_ids": [
+     "TC-001",
+     "TC-002",
+     "TC-003",
+     "TC-004",
+     "TC-005",
+     "TC-006",
+     "TC-007",
+     "TC-008",
+     "TC-009",
+     "TC-010",
+     "TC-011",
+     "TC-023",
+     "TC-043"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-002",
+    "title": "单次预约时长为 30 分钟至 4 小时，",
+    "case_ids": [
+     "TC-012",
+     "TC-013",
+     "TC-014",
+     "TC-015",
+     "TC-016",
+     "TC-017",
+     "TC-018",
+     "TC-019",
+     "TC-020",
+     "TC-021",
+     "TC-022"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-003",
+    "title": "同一会议室在同一时间段内不能被重复预约。",
+    "case_ids": [
+     "TC-023",
+     "TC-024",
+     "TC-025",
+     "TC-026",
+     "TC-027",
+     "TC-028",
+     "TC-029",
+     "TC-030",
+     "TC-031",
+     "TC-032",
+     "TC-033",
+     "TC-034",
+     "TC-035"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-004",
+    "title": "只能预约未来 14 天内的会议室。",
+    "case_ids": [
+     "TC-036",
+     "TC-037",
+     "TC-038",
+     "TC-039",
+     "TC-040",
+     "TC-041",
+     "TC-042",
+     "TC-043"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-005",
+    "title": "员工可以取消自己的预约，会议开始前 1 ",
+    "case_ids": [
+     "TC-044",
+     "TC-045",
+     "TC-046",
+     "TC-047",
+     "TC-048",
+     "TC-049",
+     "TC-050",
+     "TC-051",
+     "TC-052",
+     "TC-053"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-006",
+    "title": "会议开始 15 分钟后仍未签到的预约将自",
+    "case_ids": [
+     "TC-054",
+     "TC-055",
+     "TC-056",
+     "TC-057",
+     "TC-058",
+     "TC-059",
+     "TC-060",
+     "TC-061",
+     "TC-062",
+     "TC-063",
+     "TC-064",
+     "TC-070"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-007",
+    "title": "每名员工同时最多持有 3 个未开始的预约",
+    "case_ids": [
+     "TC-065",
+     "TC-066",
+     "TC-067",
+     "TC-068",
+     "TC-069",
+     "TC-070",
+     "TC-071",
+     "TC-072"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-008",
+    "title": "管理员可以对预约进行适当调整。",
+    "case_ids": [
+     "TC-073",
+     "TC-074",
+     "TC-075",
+     "TC-076",
+     "TC-077",
+     "TC-078",
+     "TC-079",
+     "TC-080",
+     "TC-081"
+    ],
+    "covered_types": [
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   }
+  ]
+ },
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "analysis": 16.63,
+  "quality_check": 20.33,
+  "generation": 100.34
+ },
+ "total_seconds": 137.3,
+ "llm_calls": [
+  {
+   "stage": "analysis",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1542,
+   "completion_tokens": 2824,
+   "latency_ms": 16629,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "quality",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3058,
+   "completion_tokens": 2724,
+   "latency_ms": 20323,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1621,
+   "completion_tokens": 1797,
+   "latency_ms": 10132,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1473,
+   "completion_tokens": 1523,
+   "latency_ms": 20066,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1821,
+   "completion_tokens": 1971,
+   "latency_ms": 11240,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1591,
+   "completion_tokens": 1991,
+   "latency_ms": 25496,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1876,
+   "completion_tokens": 1754,
+   "latency_ms": 30750,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1568,
+   "completion_tokens": 1587,
+   "latency_ms": 9828,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1631,
+   "completion_tokens": 1832,
+   "latency_ms": 13693,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3071,
+   "completion_tokens": 2186,
+   "latency_ms": 12219,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1535,
+   "completion_tokens": 1784,
+   "latency_ms": 25427,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2696,
+   "completion_tokens": 1765,
+   "latency_ms": 17791,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2922,
+   "completion_tokens": 1654,
+   "latency_ms": 8296,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3076,
+   "completion_tokens": 2408,
+   "latency_ms": 11643,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3116,
+   "completion_tokens": 1810,
+   "latency_ms": 16703,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3620,
+   "completion_tokens": 477,
+   "latency_ms": 2872,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2663,
+   "completion_tokens": 2107,
+   "latency_ms": 10739,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3007,
+   "completion_tokens": 579,
+   "latency_ms": 3702,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2919,
+   "completion_tokens": 2034,
+   "latency_ms": 11563,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3848,
+   "completion_tokens": 1056,
+   "latency_ms": 10017,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3120,
+   "completion_tokens": 492,
+   "latency_ms": 20575,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3063,
+   "completion_tokens": 169,
+   "latency_ms": 29478,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2796,
+   "completion_tokens": 2282,
+   "latency_ms": 35842,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3307,
+   "completion_tokens": 194,
+   "latency_ms": 7486,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3417,
+   "completion_tokens": 231,
+   "latency_ms": 22546,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3529,
+   "completion_tokens": 1170,
+   "latency_ms": 8528,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

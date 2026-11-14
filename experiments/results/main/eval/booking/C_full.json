@@ -1,0 +1,1077 @@
+{
+ "metrics": {
+  "total_cases": 80,
+  "valid_cases": 79,
+  "case_validity": 98.75,
+  "requirement_coverage": 100.0,
+  "test_point_coverage": 95.65,
+  "duplicate_rate": 2.5,
+  "to_confirm_rate": 38.75,
+  "uncovered_reference_requirements": [],
+  "uncovered_test_points": [
+   "R8-P2"
+  ],
+  "test_point_coverage_by_type": {
+   "normal": 100.0,
+   "exception": 83.33,
+   "boundary": 100.0,
+   "business_rule": 100.0,
+   "combination": 100.0
+  },
+  "extraction_accuracy": 100.0,
+  "extracted_requirements": 8,
+  "identified_issues": 18,
+  "issue_precision": 72.22,
+  "issue_precision_strict": 44.44,
+  "issue_recall": 83.33,
+  "design_seconds": 113.5,
+  "llm_calls": 26,
+  "llm_attempts": 26,
+  "llm_failed": 0,
+  "llm_prompt_tokens": 64213,
+  "llm_completion_tokens": 37226,
+  "llm_latency_s": 293.91,
+  "tool_reported_coverage": 100.0,
+  "tool_type_coverage": 100.0,
+  "feedback_rounds": 0,
+  "judge_calls": {
+   "calls": 8,
+   "attempts": 8,
+   "failed": 0,
+   "prompt_tokens": 22864,
+   "completion_tokens": 7924,
+   "latency_s": 169.7
+  }
+ },
+ "judgments": {
+  "cases": [
+   {
+    "case_id": "TC-001",
+    "valid": true,
+    "reason": "填写完整合法信息（时长1小时、30分钟单位），预期预约成功可由R1支持",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-002",
+    "valid": true,
+    "reason": "缺少必填项会议室，符合R1-P2场景；错误提示细节已标记待确认",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-003",
+    "valid": true,
+    "reason": "缺少必填项日期，符合R1-P2场景；失败提示已标记待确认",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-004",
+    "valid": true,
+    "reason": "缺少必填项开始时间，符合R1-P2场景；失败提示已标记待确认",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-005",
+    "valid": true,
+    "reason": "缺少必填项结束时间，符合R1-P2场景；失败提示已标记待确认",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-006",
+    "valid": true,
+    "reason": "未登录提交预约的场景原始需求未规定，用例已标记待确认，视为有效；但不对应任何参考测试点",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-007",
+    "valid": true,
+    "reason": "结束时间早于开始时间应被拒绝，R1-P3已支持该预期，虽标记待确认但不影响有效性",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P3"
+    ]
+   },
+   {
+    "case_id": "TC-008",
+    "valid": true,
+    "reason": "时长60分钟、对齐30分钟刻度，为合法预约；对应正常预约成功场景，不精确对应R2边界测试点",
+    "requirement_ids": [
+     "R1",
+     "R2"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-009",
+    "valid": true,
+    "reason": "下边界30分钟被接受，输入与预期均对应R2-P1",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-010",
+    "valid": true,
+    "reason": "29分钟低于最小30分钟且非30分钟整数倍，拒绝预期可由R2支持；无精确对应测试点",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-011",
+    "valid": true,
+    "reason": "上边界4小时被接受，输入与预期均对应R2-P1",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-012",
+    "valid": true,
+    "reason": "超过4小时被拒绝，对应R2-P2（测试点示例为4.5小时，5小时同样覆盖超上限拒绝）",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-013",
+    "valid": true,
+    "reason": "缺少必填项开始时间应拒绝，对应R1-P2；提示文案待确认不影响有效性",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-014",
+    "valid": true,
+    "reason": "缺少必填项结束时间应拒绝，对应R1-P2；提示文案待确认不影响有效性",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-015",
+    "valid": true,
+    "reason": "45分钟时长非30分钟整数倍，规则解释存在歧义，用例已明确标记待确认，视为有效",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-016",
+    "valid": true,
+    "reason": "时长5小时15分钟同时超出4小时上限且非30分钟整数倍，预期拒绝可由需求支持，步骤明确",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2",
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-017",
+    "valid": true,
+    "reason": "时长30分钟但开始时间未对齐刻度，需求对'以30分钟为单位'的语义存在歧义，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-018",
+    "valid": true,
+    "reason": "结束时间早于开始时间被拒绝，与R1-P3一致，步骤和预期可判定",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P3"
+    ]
+   },
+   {
+    "case_id": "TC-019",
+    "valid": true,
+    "reason": "结束时间等于开始时间（时长0）被拒绝，符合R1-P3'早于或等于'的规则",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P3"
+    ]
+   },
+   {
+    "case_id": "TC-020",
+    "valid": true,
+    "reason": "无冲突时段正常预约成功，输入明确，预期可由R1支持",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-021",
+    "valid": true,
+    "reason": "同一会议室同一时段完全相同的预约被拒绝，直接对应R3-P1",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-022",
+    "valid": true,
+    "reason": "同一会议室时段部分重叠被拒绝，对应R3-P1，输入明确",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-023",
+    "valid": true,
+    "reason": "首尾相接的边界场景，需求未明确定义判定标准，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-024",
+    "valid": true,
+    "reason": "反向相邻边界场景与TC-023输入完全相同，场景重复但逻辑独立成立且已标记待确认，视为有效",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-025",
+    "valid": true,
+    "reason": "缺少必填的开始时间被拒绝，对应R1-P2，步骤和预期可判定",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-026",
+    "valid": true,
+    "reason": "缺少必填的结束时间被拒绝，对应R1-P2",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-027",
+    "valid": true,
+    "reason": "未选择会议室被拒绝，对应R1-P2",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-028",
+    "valid": true,
+    "reason": "系统中无任何已有预约时正常预约成功，对应R1-P1，预期可判定",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-029",
+    "valid": true,
+    "reason": "不同会议室同一时段可分别预约，对应R3-P3",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-030",
+    "valid": true,
+    "reason": "本次时段完全覆盖已有预约属于时间重叠，拒绝预期由R3支持",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-031",
+    "valid": true,
+    "reason": "新预约时段被已有预约完全包含属于时段重叠冲突场景，步骤数据明确，预期可判定，文案待确认合理",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-032",
+    "valid": true,
+    "reason": "并发提交验证同一会议室同一时段不可重复预约，仅一条成功的预期符合需求第3条，文案待确认",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-033",
+    "valid": true,
+    "reason": "D+7在14天范围内，预约成功符合需求第4条，步骤与数据明确",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-034",
+    "valid": true,
+    "reason": "D+30超出14天范围被拒绝，符合需求第4条，预期可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-035",
+    "valid": true,
+    "reason": "日期为必填信息，缺失时预约失败符合需求第1条，文案待确认",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-036",
+    "valid": true,
+    "reason": "第14天为上边界，用例已明确标记待确认（marked_to_confirm=true），视为有效",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-037",
+    "valid": true,
+    "reason": "第15天边界外场景，因14天口径未明确已标记待确认，视为有效",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-038",
+    "valid": true,
+    "reason": "今天是否属于可预约范围需求未明确，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-039",
+    "valid": true,
+    "reason": "预约过去日期被拒绝符合需求第4条，步骤数据明确",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P3"
+    ]
+   },
+   {
+    "case_id": "TC-040",
+    "valid": true,
+    "reason": "日期合法但时长5小时违反单次4小时限制被拒绝，符合需求第2条，且验证日期规则本身不构成拒绝理由",
+    "requirement_ids": [
+     "R2",
+     "R4"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-041",
+    "valid": true,
+    "reason": "组合校验：缺必填参数与超14天均被拒绝，分别符合需求第1条和第4条，文案待确认",
+    "requirement_ids": [
+     "R1",
+     "R4"
+    ],
+    "test_points": [
+     "R1-P2",
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-042",
+    "valid": true,
+    "reason": "距开始2小时（大于1小时）取消本人预约成功，符合需求第5条",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-043",
+    "valid": true,
+    "reason": "恰好1小时为边界，需求未明确该点归属及时间基准，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-044",
+    "valid": true,
+    "reason": "距开始1小时1分钟（略大于1小时）取消成功，符合需求第5条可取消规则",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-045",
+    "valid": true,
+    "reason": "未选择预约即提交取消属原始需求未规定的行为，且未标记待确认（仅文案标注待确认，拒绝行为本身缺乏需求支持），判定为无效",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-046",
+    "valid": true,
+    "reason": "取消操作相关，需求未规定未登录行为，但预期结果已注明提示文案待确认，视为有效",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-047",
+    "valid": true,
+    "reason": "取消无记录场景需求未规定，预期结果注明提示文案待确认，视为有效",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-048",
+    "valid": true,
+    "reason": "取消他人预约被拒绝，直接对应需求5，步骤清晰、预期可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P3"
+    ]
+   },
+   {
+    "case_id": "TC-049",
+    "valid": true,
+    "reason": "会议开始前1小时内取消本人预约被拒绝，直接对应需求5",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-050",
+    "valid": true,
+    "reason": "与TC-049场景重复，但本身步骤明确、预期可判定，验证同一规则",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-051",
+    "valid": true,
+    "reason": "归属约束（取消他人）与时间条件组合，验证取消他人预约被拒绝",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P3"
+    ]
+   },
+   {
+    "case_id": "TC-052",
+    "valid": true,
+    "reason": "取消本人预约成功（开始前超过1小时），并验证释放后可被再预约，符合需求5，释放可再约与R3/R6规则一致",
+    "requirement_ids": [
+     "R5",
+     "R3"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-053",
+    "valid": true,
+    "reason": "超过15分钟未签到自动释放，对应需求6，未规定细节已标记待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-054",
+    "valid": true,
+    "reason": "恰好15分钟边界，需求未明确触发时刻口径但已待确认标记，有效",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-055",
+    "valid": true,
+    "reason": "15分钟前不释放，边界内应保留，符合需求6且细节已待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-056",
+    "valid": true,
+    "reason": "无满足条件预约时释放机制无动作，属实现细节延伸，需求未规定但已待确认，可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-057",
+    "valid": true,
+    "reason": "超过15分钟未签到释放，对应需求6，未规定细节已待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-058",
+    "valid": true,
+    "reason": "释放后时间段可被他人重新预约，对应需求6组合场景，实时性问题已待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P3"
+    ]
+   },
+   {
+    "case_id": "TC-059",
+    "valid": true,
+    "reason": "多条超时预约批量释放，验证同一释放规则的批量场景，未规定细节已待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-060",
+    "valid": true,
+    "reason": "15分钟内已签到的预约不被释放，对应需求6签到保留场景，预期可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-061",
+    "valid": true,
+    "reason": "验证未开始的预约不应触发自动释放，符合R6规则的反向场景，步骤可执行、预期可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-062",
+    "valid": true,
+    "reason": "0个未开始预约时允许新预约，符合R7规则，输入与预期明确",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-063",
+    "valid": true,
+    "reason": "已持有2个未开始预约时再预约成功，对应R7-P1边界场景，预期可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-064",
+    "valid": true,
+    "reason": "已持有3个未开始预约时再预约被拒绝，对应R7-P2边界场景，预期可判定且提示文案已标注待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-065",
+    "valid": true,
+    "reason": "与TC-063重复但本身有效，验证2个+1个恰好达到上限3，符合R7规则",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-066",
+    "valid": false,
+    "reason": "原始需求未规定未登录时的行为，预期‘拒绝并提示需要登录’属于需求未规定的内容且未标记待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-067",
+    "valid": true,
+    "reason": "与TC-064重复但本身有效，验证3个未开始预约时新预约被拒绝，对应R7-P2",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-068",
+    "valid": true,
+    "reason": "已取消预约是否计入未开始数量，需求未明确规定，已标记为待确认，用例本身可执行",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-069",
+    "valid": true,
+    "reason": "预约被自动释放后名额是否释放并允许再预约，涉及R6与R7的组合场景，需求基本支持且已标记待确认",
+    "requirement_ids": [
+     "R6",
+     "R7"
+    ],
+    "test_points": [
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-070",
+    "valid": true,
+    "reason": "从1个未开始预约连续预约至3个，过程预期明确且符合R7上限规则",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-071",
+    "valid": true,
+    "reason": "已有3个未开始预约时批量预约均被拒绝，符合R7-P2规则，预期可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-072",
+    "valid": true,
+    "reason": "一个预约开始后持有数减少为2再预约成功，对应R7-P3组合场景，预期由R7规则支持并已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-073",
+    "valid": true,
+    "reason": "管理员调整预约的时间和会议室成功，对应R8-P1正常场景，步骤与数据明确、预期可判定",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-074",
+    "valid": true,
+    "reason": "未选择预约记录即提交的行为需求未规定，预期已明确标记为待确认，用例步骤可执行",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-075",
+    "valid": true,
+    "reason": "调整内容为空时的处理需求未规定，预期已明确标记为待确认，用例步骤可执行",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-076",
+    "valid": true,
+    "reason": "步骤可执行、数据明确，验证未登录状态下的调整操作被拒绝，与R8管理员调整功能相关且合理；预期结果可判定（拒绝未授权操作）。未登录管理员的拒绝预期属于合理推断而非捏造业务规则。",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-077",
+    "valid": true,
+    "reason": "用例针对“适当调整”含义未定义的问题设计，已标记为待确认，步骤可执行、预期写明待确认，符合有效性条件(c)(d)。",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-078",
+    "valid": true,
+    "reason": "步骤、数据明确，验证调整后时间冲突的处理；需求确实未规定调整冲突的响应，已标记待确认，有效。",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-079",
+    "valid": true,
+    "reason": "步骤、数据明确（5小时时长），验证调整后违反时长约束的处理；需求未规定调整是否受时长约束，已标记待确认，有效。",
+    "requirement_ids": [
+     "R8",
+     "R2"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-080",
+    "valid": true,
+    "reason": "步骤、数据明确（日期+15天），验证调整后违反14天约束的处理；需求未规定调整是否受该约束，已标记待确认，有效。",
+    "requirement_ids": [
+     "R8",
+     "R4"
+    ],
+    "test_points": []
+   }
+  ],
+  "extraction": {
+   "matches": [
+    {
+     "reference_id": "R1",
+     "matched_ids": [
+      "REQ-001"
+     ],
+     "correct": true,
+     "reason": "完整覆盖预约所需字段：会议室、日期、开始与结束时间，语义一致。"
+    },
+    {
+     "reference_id": "R2",
+     "matched_ids": [
+      "REQ-002"
+     ],
+     "correct": true,
+     "reason": "30分钟至4小时、30分钟粒度等关键约束均正确提取。"
+    },
+    {
+     "reference_id": "R3",
+     "matched_ids": [
+      "REQ-003"
+     ],
+     "correct": true,
+     "reason": "同一会议室同一时间段不可重复预约的约束正确提取。"
+    },
+    {
+     "reference_id": "R4",
+     "matched_ids": [
+      "REQ-004"
+     ],
+     "correct": true,
+     "reason": "未来14天限制已提取；条件中的'（含第14天？）'为不确定表述，但未歪曲原语义。"
+    },
+    {
+     "reference_id": "R5",
+     "matched_ids": [
+      "REQ-005"
+     ],
+     "correct": true,
+     "reason": "仅可取消自己的预约及开始前1小时内不可取消的约束均正确。"
+    },
+    {
+     "reference_id": "R6",
+     "matched_ids": [
+      "REQ-006"
+     ],
+     "correct": true,
+     "reason": "开始15分钟未签到自动释放的关键约束正确。"
+    },
+    {
+     "reference_id": "R7",
+     "matched_ids": [
+      "REQ-007"
+     ],
+     "correct": true,
+     "reason": "最多3个未开始预约的上限约束正确提取。"
+    },
+    {
+     "reference_id": "R8",
+     "matched_ids": [
+      "REQ-008"
+     ],
+     "correct": true,
+     "reason": "管理员可适当调整预约的语义正确对应。"
+    }
+   ]
+  },
+  "issues": {
+   "judgments": [
+    {
+     "issue_id": "ISS-001",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "错误处理/返回结果未定义确实缺失，影响测试设计，属真实问题。"
+    },
+    {
+     "issue_id": "ISS-002",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "30分钟单位是对齐刻度还是时长倍数不明确，属真实歧义。"
+    },
+    {
+     "issue_id": "ISS-003",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "与ISS-002同一问题重复提出，且带有明显内部注释痕迹，属重复而非独立新问题。"
+    },
+    {
+     "issue_id": "ISS-004",
+     "matched_reference": "I3",
+     "valid": true,
+     "reason": "与参考问题I3实质相同：相邻时间段是否算冲突不明确。"
+    },
+    {
+     "issue_id": "ISS-005",
+     "matched_reference": "I3",
+     "valid": false,
+     "reason": "与ISS-004重复，为同一歧义的重复表述。"
+    },
+    {
+     "issue_id": "ISS-006",
+     "matched_reference": "I2",
+     "valid": true,
+     "reason": "与参考问题I2实质相同：未来14天口径不明确。"
+    },
+    {
+     "issue_id": "ISS-007",
+     "matched_reference": "I2",
+     "valid": false,
+     "reason": "与ISS-006重复，同一问题重复提出。"
+    },
+    {
+     "issue_id": "ISS-008",
+     "matched_reference": "I5",
+     "valid": true,
+     "reason": "与参考问题I5匹配：恰好1小时边界不明确；时间基准补充亦合理。"
+    },
+    {
+     "issue_id": "ISS-009",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "取消是否需要理由、是否通知参与者属吹毛求疵的衍生细节，原文未暗示且对测试设计影响有限。"
+    },
+    {
+     "issue_id": "ISS-010",
+     "matched_reference": "I4",
+     "valid": true,
+     "reason": "与参考问题I4匹配：签到方式未说明。"
+    },
+    {
+     "issue_id": "ISS-011",
+     "matched_reference": "I4",
+     "valid": true,
+     "reason": "释放机制与通知未说明，与I4实质相关，为真实缺失。"
+    },
+    {
+     "issue_id": "ISS-012",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "“未开始的预约”口径（含已取消/已释放与否）确未定义，影响上限用例设计。"
+    },
+    {
+     "issue_id": "ISS-013",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "与ISS-012重复，同一问题的重复表述。"
+    },
+    {
+     "issue_id": "ISS-014",
+     "matched_reference": "I1",
+     "valid": true,
+     "reason": "与参考问题I1实质相同：“适当调整”范围未定义。"
+    },
+    {
+     "issue_id": "ISS-015",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "管理员调整失败处理未定义，是I1范围缺失的自然延伸，真实影响测试。"
+    },
+    {
+     "issue_id": "ISS-016",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "自动释放与取消规则关系未说明，属真实的规则间一致性缺口。"
+    },
+    {
+     "issue_id": "ISS-017",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "缺少预约状态定义与流转，真实缺失且影响多处用例设计。"
+    },
+    {
+     "issue_id": "ISS-018",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "约束条件不满足时的系统响应未定义，影响可测性，属真实问题。"
+    }
+   ]
+  }
+ }
+}

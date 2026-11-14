@@ -1,0 +1,760 @@
+{
+ "metrics": {
+  "total_cases": 62,
+  "valid_cases": 53,
+  "case_validity": 85.48,
+  "requirement_coverage": 100.0,
+  "test_point_coverage": 100.0,
+  "duplicate_rate": 0.0,
+  "to_confirm_rate": 33.87,
+  "uncovered_reference_requirements": [],
+  "uncovered_test_points": [],
+  "test_point_coverage_by_type": {
+   "normal": 100.0,
+   "exception": 100.0,
+   "boundary": 100.0,
+   "business_rule": 100.0
+  },
+  "extraction_accuracy": 100.0,
+  "extracted_requirements": 8,
+  "design_seconds": 106.4,
+  "llm_calls": 25,
+  "llm_attempts": 25,
+  "llm_failed": 0,
+  "llm_prompt_tokens": 58143,
+  "llm_completion_tokens": 29578,
+  "llm_latency_s": 306.8,
+  "tool_reported_coverage": 100.0,
+  "tool_type_coverage": 100.0,
+  "feedback_rounds": 0,
+  "judge_calls": {
+   "calls": 6,
+   "attempts": 6,
+   "failed": 0,
+   "prompt_tokens": 16455,
+   "completion_tokens": 6744,
+   "latency_s": 152.38
+  }
+ },
+ "judgments": {
+  "cases": [
+   {
+    "case_id": "TC-001",
+    "valid": true,
+    "reason": "验证已登录注册用户借阅成功且期限30天，符合需求，可执行可判定",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-002",
+    "valid": false,
+    "reason": "需求未规定图书参数为空时的行为，预期'借阅被拒绝'属于凭空捏造的业务规则，且仅提示文案待确认，未将行为本身标记待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-003",
+    "valid": false,
+    "reason": "需求未规定图书参数缺失时的行为，预期'借阅被拒绝'属于未规定的具体规则，仅提示文案待确认，行为本身未标记待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-004",
+    "valid": false,
+    "reason": "需求仅规定'未登录用户借阅被拒绝'（R1-P2），未规定未注册用户借阅的行为，预期被拒绝属未规定规则且未标记待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-005",
+    "valid": true,
+    "reason": "验证未登录用户借阅被拒绝，对应R1-P2，步骤明确、预期可判定",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-006",
+    "valid": true,
+    "reason": "验证借阅期限30天，对应R1-P1，起算点已标记待确认",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-007",
+    "valid": true,
+    "reason": "验证在借5本时再借被拒绝，对应R2-P2，已标注待确认部分为提示文案",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-008",
+    "valid": true,
+    "reason": "验证库存0时借阅被拒绝且可预约，对应R3-P1和R3-P2，可执行可判定",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1",
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-009",
+    "valid": true,
+    "reason": "验证存在未缴清罚款时借阅被拒绝，对应R6-P1，需求明确支持",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-010",
+    "valid": true,
+    "reason": "验证在借0本时借阅成功，对应R2-P3，前置条件明确（无罚款、库存>0）",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-011",
+    "valid": true,
+    "reason": "验证在借3本时再借成功，属于R2上限规则的正常场景，但具体测试点列表中无对应编号（R2-P1为4本、R2-P3为0本），仅覆盖需求R2",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-012",
+    "valid": true,
+    "reason": "验证在借4本时再借1本达到上限成功，对应R2-P1边界",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-013",
+    "valid": true,
+    "reason": "验证在借5本时再借被拒绝，对应R2-P2，提示文案已标注待确认",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-014",
+    "valid": true,
+    "reason": "验证在借5本借第6本被拒绝，对应R2-P2，步骤明确预期可判定",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-015",
+    "valid": true,
+    "reason": "验证达到上限后拒绝借阅的具体行为，核心拒绝行为对应R2-P2，具体提示已明确标记待确认",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-016",
+    "valid": true,
+    "reason": "验证归还释放额度后借阅至上限，步骤明确、预期可判定，与R2/R4一致",
+    "requirement_ids": [
+     "R2",
+     "R4"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-017",
+    "valid": true,
+    "reason": "库存0可预约，直接对应R3-P2，步骤与预期清晰",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-018",
+    "valid": true,
+    "reason": "库存0借阅被拒对应R3-P1，提示文案已注明待确认，预期可判定",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-019",
+    "valid": true,
+    "reason": "未登录预约被拒为需求未规定行为，但已标记待确认，视为有效",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-020",
+    "valid": true,
+    "reason": "空图书参数的输入校验为需求未规定行为，已标记待确认，视为有效",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-021",
+    "valid": true,
+    "reason": "组合验证库存0借阅被拒与预约成功，均对应R3，预期可判定",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1",
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-022",
+    "valid": true,
+    "reason": "库存1借阅对应R3-P3边界，预期说明依赖其他约束并已标记待确认，视为有效",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-023",
+    "valid": true,
+    "reason": "预约不改变库存及预约后借阅仍被拒为需求未明确规定，已标记待确认，视为有效；借阅被拒部分对应R3-P1",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-024",
+    "valid": true,
+    "reason": "归还成功且库存加1，直接对应R4-P1，数据与预期明确",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-025",
+    "valid": false,
+    "reason": "未登录归还被拒并非原始需求规定的行为，仅提示文案标注待确认，拒绝行为本身无需求支持且未标记整体待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-026",
+    "valid": true,
+    "reason": "归还未借阅图书被拒，直接对应R4-P2，步骤与预期明确",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-027",
+    "valid": true,
+    "reason": "验证归还后库存精确加1，对应R4-P1，步骤与预期明确可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-028",
+    "valid": true,
+    "reason": "库存0归还后变为1，符合R4归还后库存加1的规则，可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-029",
+    "valid": false,
+    "reason": "归还时图书参数为空被拒属于需求未规定的输入校验行为，仅文案标注待确认，拒绝行为本身缺乏需求支持且未整体标记待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-030",
+    "valid": false,
+    "reason": "同TC-029，空图书参数归还被拒为需求未规定行为，仅提示文案待确认，拒绝规则无需求依据且未整体标记待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-031",
+    "valid": true,
+    "reason": "已归还图书再次归还相当于归还不存在于本人借阅记录的图书，属于R4可推导的异常场景；重复归还的具体行为需求未规定，用例已标记待确认",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-032",
+    "valid": true,
+    "reason": "逾期归还产生罚款且罚款按逾期天数计算，预期可由需求支持，步骤与数据明确",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-033",
+    "valid": true,
+    "reason": "应还日期当天归还不产生罚款，对应需求R5的边界，预期结果可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-034",
+    "valid": true,
+    "reason": "逾期1天归还产生罚款，为需求R5的起始边界；具体每日罚款金额需求未规定，用例已标记待确认",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P3"
+    ]
+   },
+   {
+    "case_id": "TC-035",
+    "valid": true,
+    "reason": "归还未借阅的图书被拒绝，验证R4异常场景，预期可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-036",
+    "valid": true,
+    "reason": "借阅期内归还无罚款，与R5一致（未逾期不罚款），预期可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-037",
+    "valid": true,
+    "reason": "验证罚款金额随逾期天数递增，对应R5按逾期天数计算的规则；具体计算方式待确认已标注",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-038",
+    "valid": true,
+    "reason": "逾期归还得新罚款（R5）且有未缴罚款不能借阅（R6），均由需求支持；罚款缴纳细节已标待确认",
+    "requirement_ids": [
+     "R5",
+     "R6"
+    ],
+    "test_points": [
+     "R5-P1",
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-039",
+    "valid": true,
+    "reason": "逾期归还完成且库存加1，验证R4与R5的组合行为，预期可判定，罚款细节已在预期中标注待确认",
+    "requirement_ids": [
+     "R4",
+     "R5"
+    ],
+    "test_points": [
+     "R4-P1",
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-040",
+    "valid": true,
+    "reason": "无未缴罚款时正常借阅成功，期限30天，对应R6-P2及R1借阅期限，预期可判定",
+    "requirement_ids": [
+     "R6",
+     "R1"
+    ],
+    "test_points": [
+     "R6-P2",
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-041",
+    "valid": true,
+    "reason": "存在未缴清罚款借阅被拒绝，直接对应R6-P1，预期可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-042",
+    "valid": true,
+    "reason": "罚款缴清后恢复借阅，对应R6-P2；缴清后是否立即恢复需求未明确，用例已标记待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-043",
+    "valid": true,
+    "reason": "有罚款且库存为0借阅被拒绝，两个拒绝条件并存仍可由R6（及R3）推导，预期可判定",
+    "requirement_ids": [
+     "R6",
+     "R3"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-044",
+    "valid": true,
+    "reason": "有罚款且在借达上限借阅被拒绝，可由R6（及R2）推导，预期可判定",
+    "requirement_ids": [
+     "R6",
+     "R2"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-045",
+    "valid": true,
+    "reason": "存在任意未缴清罚款（含极小金额0.01元）即拒绝借阅，符合R6的规则，预期可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-046",
+    "valid": true,
+    "reason": "未登录借阅的处理在需求中已有规定（R1-P2），用例步骤与数据明确，且已标记待确认，视为有效；但预期未明确断言拒绝，不能认定覆盖 R1-P2",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-047",
+    "valid": true,
+    "reason": "借阅期内未逾期未续借过的首次续借成功并延长15天，完全对应 R7-P1，步骤与数据明确、预期可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-048",
+    "valid": true,
+    "reason": "与 TC-047 场景相同（续借次数0时首次续借成功且次数变1），符合 R7-P1；续借次数上限1可由需求‘续借一次’支持",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-049",
+    "valid": true,
+    "reason": "已续借一次后再次续借被拒绝，对应 R7-P2 边界场景，步骤数据明确、预期可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-050",
+    "valid": true,
+    "reason": "图书参数为空的异常输入属需求未规定行为，已标记待确认（提示文案待确认），步骤可执行，视为有效",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-051",
+    "valid": false,
+    "reason": "前置条件自相矛盾：同时声明‘当前处于借阅期内’和‘该图书已逾期’，影响用例可执行性与判定的严谨性",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-052",
+    "valid": true,
+    "reason": "未借阅图书发起续借属需求未规定行为，已标记待确认，步骤与数据明确，视为有效",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-053",
+    "valid": true,
+    "reason": "验证续借延长15天，支持 R7-P1；到期时间计算方式已明确标注待确认，视为有效",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-054",
+    "valid": true,
+    "reason": "已逾期且已续借一次的图书再续借被拒绝，输入同时违反两项规则，预期拒绝可由 R7 支持，对应 R7-P2 与 R7-P3",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2",
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-055",
+    "valid": true,
+    "reason": "被预约图书归还变为可借后通知预约用户，对应 R8-P1；通知方式与时限已标注待确认，预期核心可判定",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-056",
+    "valid": false,
+    "reason": "需求仅规定图书可借时通知预约用户，未规定‘未预约用户不收通知’该否定行为，用例未标记待确认，属超出需求的捏造预期",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-057",
+    "valid": false,
+    "reason": "‘图书未变为可借时不发送通知’及‘预约保持等待状态’均非原始需求规定的行为，用例未标记待确认，属捏造预期",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-058",
+    "valid": true,
+    "reason": "状态由不可借迁移为可借时触发通知，对应 R8-P1；‘尽快’时限已标注待确认，核心预期可判定",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-059",
+    "valid": true,
+    "reason": "多用户预约同一图书的通知属需求未明确的多用户场景，预期已写明顺序规则待确认，核心通知行为可由 R8 支持，视为有效；多用户场景不在参考测试点内",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-060",
+    "valid": true,
+    "reason": "库存0变1的边界下预约用户收到可借通知，对应 R8-P1，步骤数据明确、预期可判定",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-061",
+    "valid": true,
+    "reason": "验证R8通知及时性，步骤明确，预期结果已标注'待确认'，视为有效",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-062",
+    "valid": true,
+    "reason": "验证R8通知发送，步骤明确，通知方式未规定已标注'待确认'，视为有效",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   }
+  ],
+  "extraction": {
+   "matches": [
+    {
+     "reference_id": "R1",
+     "matched_ids": [
+      "REQ-001"
+     ],
+     "correct": true,
+     "reason": "REQ-001 对应 R1，注册、登录、借阅期限 30 天均正确提取（conditions 中重复项不影响语义）。"
+    },
+    {
+     "reference_id": "R2",
+     "matched_ids": [
+      "REQ-002"
+     ],
+     "correct": true,
+     "reason": "REQ-002 对应 R2，同时在借上限 5 本的数值与约束正确。"
+    },
+    {
+     "reference_id": "R3",
+     "matched_ids": [
+      "REQ-003"
+     ],
+     "correct": true,
+     "reason": "REQ-003 对应 R3，库存为 0 禁止借阅且可预约的约束正确。"
+    },
+    {
+     "reference_id": "R4",
+     "matched_ids": [
+      "REQ-004"
+     ],
+     "correct": true,
+     "reason": "REQ-004 对应 R4，归还已借图书且库存加 1 正确提取。"
+    },
+    {
+     "reference_id": "R5",
+     "matched_ids": [
+      "REQ-005"
+     ],
+     "correct": true,
+     "reason": "REQ-005 对应 R5，逾期罚款按逾期天数计算正确。"
+    },
+    {
+     "reference_id": "R6",
+     "matched_ids": [
+      "REQ-006"
+     ],
+     "correct": true,
+     "reason": "REQ-006 对应 R6，未缴清罚款用户不能借阅的约束正确。"
+    },
+    {
+     "reference_id": "R7",
+     "matched_ids": [
+      "REQ-007"
+     ],
+     "correct": true,
+     "reason": "REQ-007 对应 R7，借阅期内续借一次、续借 15 天、逾期不可续借均正确（存在重复条件不影响语义）。"
+    },
+    {
+     "reference_id": "R8",
+     "matched_ids": [
+      "REQ-008"
+     ],
+     "correct": true,
+     "reason": "REQ-008 对应 R8，图书可借时尽快通知预约用户正确提取。"
+    }
+   ]
+  },
+  "issues": null
+ }
+}

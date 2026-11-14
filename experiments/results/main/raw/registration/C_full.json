@@ -1,0 +1,5523 @@
+{
+ "options": {
+  "use_structuring": true,
+  "use_quality_check": true,
+  "use_review": true,
+  "use_coverage_feedback": true,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": {
+  "system_name": "用户注册与登录系统",
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "title": "手机号注册",
+    "type": "functional",
+    "description": "新用户使用手机号注册，手机号必须为 11 位数字且未被注册过。",
+    "priority": "high",
+    "actors": [
+     "新用户"
+    ],
+    "preconditions": [
+     {
+      "content": "用户为未注册的新用户",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "手机号",
+      "data_type": "string",
+      "description": "用户注册使用的手机号",
+      "min_value": null,
+      "max_value": null,
+      "min_length": 11,
+      "max_length": 11,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "手机号必须为 11 位数字",
+      "certainty": "explicit"
+     },
+     {
+      "content": "手机号必须未被注册过",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "手机号长度为 11 位",
+      "certainty": "explicit"
+     },
+     {
+      "content": "手机号只能由数字组成",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "手机号合法且未被注册时，允许用户继续注册流程",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "1. 新用户使用手机号注册，手机号必须为 11 位数字且未被注册过。",
+    "depends_on": [],
+    "certainty": "explicit",
+    "open_questions": [
+     "手机号是否允许以 0 开头？",
+     "手机号是否必须为中国大陆号码（如以 1 开头）？",
+     "手机号已被注册时系统应如何提示？"
+    ]
+   },
+   {
+    "id": "REQ-002",
+    "title": "设置注册密码",
+    "type": "functional",
+    "description": "注册时需要设置密码，密码长度为 8-20 位，必须同时包含字母和数字。",
+    "priority": "high",
+    "actors": [
+     "新用户"
+    ],
+    "preconditions": [
+     {
+      "content": "用户正在进行注册流程",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "密码",
+      "data_type": "string",
+      "description": "注册时设置的登录密码",
+      "min_value": null,
+      "max_value": null,
+      "min_length": 8,
+      "max_length": 20,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "密码必须同时包含字母和数字",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "密码长度为 8-20 位",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "密码符合长度和字符组成要求时，允许设置成功",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "2. 注册时需要设置密码，密码长度为 8-20 位，必须同时包含字母和数字。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "字母是否区分大小写？",
+     "是否允许包含特殊字符？",
+     "密码不符合要求时系统应如何提示？"
+    ]
+   },
+   {
+    "id": "REQ-003",
+    "title": "短信验证码校验",
+    "type": "functional",
+    "description": "注册时需要输入短信验证码，验证码 5 分钟内有效。",
+    "priority": "high",
+    "actors": [
+     "新用户"
+    ],
+    "preconditions": [
+     {
+      "content": "用户正在进行注册流程",
+      "certainty": "explicit"
+     },
+     {
+      "content": "系统已向用户手机号发送短信验证码",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "短信验证码",
+      "data_type": "string",
+      "description": "用户收到的短信验证码",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "验证码在 5 分钟内有效",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "验证码有效期为 5 分钟",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "在 5 分钟内输入正确验证码时，验证通过",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "3. 注册时需要输入短信验证码，验证码 5 分钟内有效。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "验证码的位数和字符组成是什么？",
+     "验证码过期后系统应如何提示？",
+     "验证码错误时系统应如何提示？",
+     "验证码是否可以重复使用？"
+    ]
+   },
+   {
+    "id": "REQ-004",
+    "title": "用户名规则",
+    "type": "functional",
+    "description": "用户名长度为 2-16 个字符，不能包含特殊字符。",
+    "priority": "medium",
+    "actors": [
+     "新用户"
+    ],
+    "preconditions": [
+     {
+      "content": "用户正在进行注册流程",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "用户名",
+      "data_type": "string",
+      "description": "用户设置的用户名",
+      "min_value": null,
+      "max_value": null,
+      "min_length": 2,
+      "max_length": 16,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "用户名不能包含特殊字符",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "用户名长度为 2-16 个字符",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "用户名符合长度且不含特殊字符时，允许使用",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "4. 用户名长度为 2-16 个字符，不能包含特殊字符。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "“特殊字符”具体指哪些字符？",
+     "用户名是否允许中文？",
+     "用户名是否必须唯一？",
+     "用户名不符合要求时系统应如何提示？"
+    ]
+   },
+   {
+    "id": "REQ-005",
+    "title": "手机号密码登录",
+    "type": "functional",
+    "description": "用户使用手机号和密码登录，登录成功后跳转到首页。",
+    "priority": "high",
+    "actors": [
+     "用户"
+    ],
+    "preconditions": [
+     {
+      "content": "用户已注册",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "手机号",
+      "data_type": "string",
+      "description": "用户注册时使用的手机号",
+      "min_value": null,
+      "max_value": null,
+      "min_length": 11,
+      "max_length": 11,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "密码",
+      "data_type": "string",
+      "description": "用户登录密码",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "用户使用手机号和密码进行登录",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [],
+    "expected_behavior": [
+     {
+      "content": "登录成功后跳转到首页",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "5. 用户使用手机号和密码登录，登录成功后跳转到首页。",
+    "depends_on": [
+     "REQ-001",
+     "REQ-002"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "登录失败时系统应如何提示？",
+     "首页的具体地址或页面名称是什么？",
+     "登录成功后是否需要生成会话或令牌？"
+    ]
+   },
+   {
+    "id": "REQ-006",
+    "title": "连续输错密码锁定",
+    "type": "business_rule",
+    "description": "连续输错密码 5 次后账号锁定 30 分钟。",
+    "priority": "high",
+    "actors": [
+     "用户",
+     "系统"
+    ],
+    "preconditions": [
+     {
+      "content": "用户正在进行登录",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "连续输错密码 5 次后账号锁定 30 分钟",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "连续输错密码次数阈值为 5 次",
+      "certainty": "explicit"
+     },
+     {
+      "content": "账号锁定时长为 30 分钟",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "连续输错密码达到 5 次时，账号被锁定 30 分钟",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "6. 连续输错密码 5 次后账号锁定 30 分钟。",
+    "depends_on": [
+     "REQ-005"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "“连续”是否指中间没有成功登录？",
+     "锁定期间用户尝试登录时系统应如何提示？",
+     "锁定时间从第 5 次失败开始计算还是从最后一次失败开始计算？",
+     "锁定是否自动解除？"
+    ]
+   },
+   {
+    "id": "REQ-007",
+    "title": "验证码重置密码",
+    "type": "functional",
+    "description": "用户可以通过手机验证码重置密码，新密码不能与旧密码相同。",
+    "priority": "high",
+    "actors": [
+     "用户"
+    ],
+    "preconditions": [
+     {
+      "content": "用户已注册",
+      "certainty": "inferred"
+     },
+     {
+      "content": "用户能够接收手机验证码",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "手机验证码",
+      "data_type": "string",
+      "description": "用户收到的用于重置密码的短信验证码",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     },
+     {
+      "name": "新密码",
+      "data_type": "string",
+      "description": "用户设置的新密码",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "新密码不能与旧密码相同",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [],
+    "expected_behavior": [
+     {
+      "content": "验证码正确且新密码与旧密码不同时，密码重置成功",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "7. 用户可以通过手机验证码重置密码，新密码不能与旧密码相同。",
+    "depends_on": [
+     "REQ-003"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "重置密码时新密码是否必须满足注册密码的复杂度要求？",
+     "验证码错误或过期时系统应如何提示？",
+     "新密码与旧密码相同时系统应如何提示？",
+     "重置密码是否需要验证手机号已注册？"
+    ]
+   },
+   {
+    "id": "REQ-008",
+    "title": "密码安全存储",
+    "type": "non_functional",
+    "description": "系统应对用户密码进行安全存储。",
+    "priority": "high",
+    "actors": [
+     "系统"
+    ],
+    "preconditions": [],
+    "inputs": [],
+    "business_rules": [],
+    "constraints": [
+     {
+      "content": "系统应对用户密码进行安全存储",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "用户密码以安全方式存储，不以明文保存",
+      "certainty": "inferred"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "8. 系统应对用户密码进行安全存储。",
+    "depends_on": [
+     "REQ-002",
+     "REQ-007"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "“安全存储”的具体标准是什么（如加密算法、加盐、哈希算法）？",
+     "是否遵循特定的安全合规标准？"
+    ]
+   }
+  ],
+  "glossary": [
+   "手机号：用户注册和登录使用的 11 位数字号码",
+   "短信验证码：通过短信发送到用户手机的一次性验证码",
+   "用户名：用户在系统中设置的显示名称",
+   "账号锁定：因连续输错密码而暂时禁止登录的状态"
+  ]
+ },
+ "source_verified": {
+  "REQ-001": true,
+  "REQ-002": true,
+  "REQ-003": true,
+  "REQ-004": true,
+  "REQ-005": true,
+  "REQ-006": true,
+  "REQ-007": true,
+  "REQ-008": true
+ },
+ "issues": [
+  {
+   "id": "ISS-001",
+   "requirement_id": "REQ-001",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "手机号注册需求未说明手机号已被注册时的处理方式，无法确定预期结果。",
+   "evidence": "REQ-001 error_handling 为空；open_questions 含“手机号已被注册时系统应如何提示？”",
+   "clarification_questions": [
+    "手机号已被注册时，系统应返回什么错误码或提示文案？",
+    "该场景下是否允许用户继续注册流程？",
+    "手机号是否允许以 0 开头？",
+    "手机号是否必须为中国大陆号码（如以 1 开头）？",
+    "手机号已被注册时系统应如何提示？"
+   ],
+   "suggestion": "补充手机号已注册时的错误处理与提示信息。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-002",
+   "requirement_id": "REQ-001",
+   "type": "ambiguity",
+   "severity": "medium",
+   "description": "手机号仅要求“11 位数字”，未明确号段规则（如是否必须以 1 开头、是否允许 0 开头），导致合法手机号边界不明确。",
+   "evidence": "REQ-001 constraints：“手机号只能由数字组成”；open_questions：“手机号是否允许以 0 开头？”“手机号是否必须为中国大陆号码（如以 1 开头）？”",
+   "clarification_questions": [
+    "手机号是否必须为中国大陆号码（以 1 开头）？",
+    "是否允许以 0 开头的 11 位数字？"
+   ],
+   "suggestion": "明确手机号号段校验规则。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-003",
+   "requirement_id": "REQ-002",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "密码规则未说明字母是否区分大小写、是否允许特殊字符，且未说明密码不符合要求时的错误处理。",
+   "evidence": "REQ-002 open_questions：“字母是否区分大小写？”“是否允许包含特殊字符？”“密码不符合要求时系统应如何提示？”；error_handling 为空",
+   "clarification_questions": [
+    "密码中的字母是否区分大小写？",
+    "密码是否允许包含特殊字符？",
+    "密码不符合长度或组成要求时，系统应返回什么提示？",
+    "密码不符合要求时系统应如何提示？"
+   ],
+   "suggestion": "补充密码字符集规则及校验失败提示。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-004",
+   "requirement_id": "REQ-003",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "短信验证码未说明位数、字符组成、是否可重复使用，以及过期或错误时的处理方式，无法设计验证码校验用例。",
+   "evidence": "REQ-003 open_questions：“验证码的位数和字符组成是什么？”“验证码过期后系统应如何提示？”“验证码错误时系统应如何提示？”“验证码是否可以重复使用？”；error_handling 为空",
+   "clarification_questions": [
+    "短信验证码的位数和字符组成是什么？",
+    "验证码过期或错误时，系统应返回什么提示？",
+    "验证码验证成功后是否立即失效、不可重复使用？",
+    "验证码过期后系统应如何提示？",
+    "验证码是否可以重复使用？"
+   ],
+   "suggestion": "补充验证码格式、有效期边界及错误处理规则。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-005",
+   "requirement_id": "REQ-003",
+   "type": "inconsistency",
+   "severity": "medium",
+   "description": "REQ-003 的验证码有效期与 REQ-007 重置密码所用验证码的关系未说明，两个流程是否共用同一验证码及有效期规则不明确，存在逻辑冲突风险。",
+   "evidence": "REQ-003：“验证码 5 分钟内有效”；REQ-007：“用户可以通过手机验证码重置密码”，未说明其验证码有效期与 REQ-003 是否一致",
+   "clarification_questions": [
+    "重置密码使用的验证码是否与注册验证码遵循相同的 5 分钟有效期？",
+    "注册与重置密码是否使用同一套验证码生成与校验规则？"
+   ],
+   "suggestion": "明确注册与重置密码验证码的有效期及复用关系。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-006",
+   "requirement_id": "REQ-004",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "“特殊字符”未定义具体范围，且未说明是否允许中文、是否要求唯一，导致用户名合法性无法判定。",
+   "evidence": "REQ-004 business_rules：“用户名不能包含特殊字符”；open_questions：“‘特殊字符’具体指哪些字符？”“用户名是否允许中文？”“用户名是否必须唯一？”",
+   "clarification_questions": [
+    "“特殊字符”具体指哪些字符集合？",
+    "用户名是否允许中文或其他非 ASCII 字符？",
+    "用户名是否必须全局唯一？"
+   ],
+   "suggestion": "明确用户名字符集与唯一性要求。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-007",
+   "requirement_id": "REQ-004",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "需求存在待确认或缺失的信息：“特殊字符”具体指哪些字符？；用户名是否允许中文？；用户名是否必须唯一？；用户名不符合要求时系统应如何提示？",
+   "evidence": "4. 用户名长度为 2-16 个字符，不能包含特殊字符。",
+   "clarification_questions": [
+    "“特殊字符”具体指哪些字符？",
+    "用户名是否允许中文？",
+    "用户名是否必须唯一？",
+    "用户名不符合要求时系统应如何提示？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  },
+  {
+   "id": "ISS-008",
+   "requirement_id": "REQ-005",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "登录需求未说明登录失败时的处理与提示，也未说明首页的具体地址或页面标识，无法确定预期结果。",
+   "evidence": "REQ-005 error_handling 为空；open_questions：“登录失败时系统应如何提示？”“首页的具体地址或页面名称是什么？”",
+   "clarification_questions": [
+    "登录失败（手机号不存在或密码错误）时，系统应返回什么提示？",
+    "登录成功后跳转的首页地址或页面名称是什么？",
+    "登录成功后是否需要生成会话或令牌？",
+    "登录失败时系统应如何提示？",
+    "首页的具体地址或页面名称是什么？"
+   ],
+   "suggestion": "补充登录失败处理及首页跳转目标。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-009",
+   "requirement_id": "REQ-005",
+   "type": "inconsistency",
+   "severity": "medium",
+   "description": "REQ-005 登录依赖 REQ-002 的密码规则，但未说明登录时是否执行与注册相同的密码格式校验；若登录对密码格式做校验，将与“仅校验凭据是否正确”的登录语义冲突。",
+   "evidence": "REQ-005 depends_on 含 REQ-002；REQ-005 inputs 中密码未标注 min_length/max_length，而 REQ-002 密码为 8-20 位",
+   "clarification_questions": [
+    "登录时是否需要对密码做格式校验，还是仅校验手机号与密码是否匹配？",
+    "登录密码输入框是否限制长度？"
+   ],
+   "suggestion": "明确登录时密码是否执行格式校验。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-010",
+   "requirement_id": "REQ-006",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "“连续输错密码 5 次”中“连续”的口径未定义，锁定起算时间也未说明，导致锁定触发条件与解除时间不可判定。",
+   "evidence": "REQ-006 open_questions：“‘连续’是否指中间没有成功登录？”“锁定时间从第 5 次失败开始计算还是从最后一次失败开始计算？”",
+   "clarification_questions": [
+    "“连续”是否指期间没有成功登录？若中间成功登录，失败计数是否清零？",
+    "锁定 30 分钟从第 5 次失败时刻开始计算，还是从最后一次失败时刻开始计算？",
+    "锁定期间用户尝试登录时，系统应返回什么提示？"
+   ],
+   "suggestion": "明确失败计数重置规则与锁定起算时间。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-011",
+   "requirement_id": "REQ-006",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "需求存在待确认或缺失的信息：“连续”是否指中间没有成功登录？；锁定期间用户尝试登录时系统应如何提示？；锁定时间从第 5 次失败开始计算还是从最后一次失败开始计算？；锁定是否自动解除？",
+   "evidence": "6. 连续输错密码 5 次后账号锁定 30 分钟。",
+   "clarification_questions": [
+    "“连续”是否指中间没有成功登录？",
+    "锁定期间用户尝试登录时系统应如何提示？",
+    "锁定时间从第 5 次失败开始计算还是从最后一次失败开始计算？",
+    "锁定是否自动解除？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  },
+  {
+   "id": "ISS-012",
+   "requirement_id": "REQ-007",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "重置密码需求未说明新密码是否需满足注册密码复杂度、验证码错误或过期时的处理，以及新密码与旧密码相同时的提示。",
+   "evidence": "REQ-007 error_handling 为空；open_questions：“重置密码时新密码是否必须满足注册密码的复杂度要求？”“验证码错误或过期时系统应如何提示？”“新密码与旧密码相同时系统应如何提示？”",
+   "clarification_questions": [
+    "重置密码时新密码是否必须满足 REQ-002 的复杂度要求？",
+    "验证码错误或过期时，系统应返回什么提示？",
+    "新密码与旧密码相同时，系统应返回什么提示？",
+    "重置密码是否需要验证手机号已注册？"
+   ],
+   "suggestion": "补充重置密码的复杂度约束与错误处理。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-013",
+   "requirement_id": "REQ-008",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "“安全存储”为模糊表述，未说明加密算法、加盐或哈希标准，无法验证密码存储是否安全。",
+   "evidence": "REQ-008 description：“系统应对用户密码进行安全存储”；open_questions：“‘安全存储’的具体标准是什么（如加密算法、加盐、哈希算法）？”",
+   "clarification_questions": [
+    "密码安全存储应采用哪种算法（如 bcrypt、PBKDF2、Argon2）？",
+    "是否要求加盐？盐值如何生成和存储？",
+    "是否有需要遵循的安全合规标准？"
+   ],
+   "suggestion": "将“安全存储”细化为可验证的算法与加盐要求。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-014",
+   "requirement_id": "REQ-008",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "需求存在待确认或缺失的信息：“安全存储”的具体标准是什么（如加密算法、加盐、哈希算法）？；是否遵循特定的安全合规标准？",
+   "evidence": "8. 系统应对用户密码进行安全存储。",
+   "clarification_questions": [
+    "“安全存储”的具体标准是什么（如加密算法、加盐、哈希算法）？",
+    "是否遵循特定的安全合规标准？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  },
+  {
+   "id": "ISS-015",
+   "requirement_id": null,
+   "type": "untestability",
+   "severity": "low",
+   "description": "7 条带约束的需求未说明条件不满足时系统的返回结果或提示信息：REQ-001、REQ-002、REQ-003、REQ-004、REQ-005、REQ-006、REQ-007",
+   "evidence": "",
+   "clarification_questions": [
+    "当条件不满足时，系统应统一如何反馈（错误提示文案、错误码、是否允许重试）？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "SC-001-01",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "新用户使用合法且未被注册的 11 位数字手机号注册，全部条件满足，应允许继续注册流程。",
+   "description": "新用户使用合法且未被注册的 11 位数字手机号注册，全部条件满足，应允许继续注册流程。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号为 11 位数字（如 13800138000）",
+    "该手机号未被注册过"
+   ],
+   "expected_outcome": "系统接受该手机号，允许用户继续注册流程。",
+   "basis": "expected_behavior：手机号合法且未被注册时，允许用户继续注册流程；business_rules：手机号必须为 11 位数字且未被注册过。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-02",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "手机号长度为 10 位（低于下限），应被拒绝。",
+   "description": "手机号长度为 10 位（低于下限），应被拒绝。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号为 10 位数字（如 1380013800）"
+   ],
+   "expected_outcome": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "basis": "constraints：手机号长度为 11 位；business_rules：手机号必须为 11 位数字。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-03",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "手机号长度为 11 位（下边界，恰好满足长度约束），应被接受。",
+   "description": "手机号长度为 11 位（下边界，恰好满足长度约束），应被接受。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号为 11 位数字（如 13800138000）",
+    "该手机号未被注册过"
+   ],
+   "expected_outcome": "系统接受该手机号，允许用户继续注册流程。",
+   "basis": "constraints：手机号长度为 11 位；expected_behavior：手机号合法且未被注册时，允许用户继续注册流程。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-04",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "手机号长度为 12 位（高于上限），应被拒绝。",
+   "description": "手机号长度为 12 位（高于上限），应被拒绝。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号为 12 位数字（如 138001380001）"
+   ],
+   "expected_outcome": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "basis": "constraints：手机号长度为 11 位；business_rules：手机号必须为 11 位数字。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-05",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "手机号为空或未提供，属于无效等价类，应被拒绝。",
+   "description": "手机号为空或未提供，属于无效等价类，应被拒绝。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号为空或未提供"
+   ],
+   "expected_outcome": "系统拒绝该注册请求，不允许继续注册流程（提示文案待确认）。",
+   "basis": "inputs：手机号 required=true；business_rules：手机号必须为 11 位数字。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-06",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "手机号包含非数字字符（如字母或符号），不满足“只能由数字组成”的约束，应被拒绝。",
+   "description": "手机号包含非数字字符（如字母或符号），不满足“只能由数字组成”的约束，应被拒绝。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号包含非数字字符（如 1380013800a）"
+   ],
+   "expected_outcome": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "basis": "constraints：手机号只能由数字组成；business_rules：手机号必须为 11 位数字。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-07",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "手机号格式合法（11 位数字）但已被注册过，不满足“未被注册过”的业务规则，应被拒绝。",
+   "description": "手机号格式合法（11 位数字）但已被注册过，不满足“未被注册过”的业务规则，应被拒绝。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号为 11 位数字",
+    "该手机号已被注册过"
+   ],
+   "expected_outcome": "待确认：系统应拒绝该注册请求，但需求未说明手机号已被注册时的具体处理方式与提示内容。",
+   "basis": "business_rules：手机号必须未被注册过；open_questions：手机号已被注册时系统应如何提示？",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-08",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "手机号长度不足 11 位且包含非数字字符，同时违反长度与字符类型两条约束，应被拒绝。",
+   "description": "手机号长度不足 11 位且包含非数字字符，同时违反长度与字符类型两条约束，应被拒绝。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号长度不足 11 位且包含非数字字符（如 13800abc）"
+   ],
+   "expected_outcome": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "basis": "constraints：手机号长度为 11 位且只能由数字组成；business_rules：手机号必须为 11 位数字。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-09",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "手机号以 0 开头且为 11 位数字，号段规则未明确，合法边界不清晰。",
+   "description": "手机号以 0 开头且为 11 位数字，号段规则未明确，合法边界不清晰。",
+   "conditions": [
+    "用户为未注册的新用户",
+    "手机号为 11 位数字且以 0 开头（如 01234567890）",
+    "该手机号未被注册过"
+   ],
+   "expected_outcome": "待确认：需求仅要求 11 位数字，未明确是否允许以 0 开头，无法确定该号码是否应被接受。",
+   "basis": "open_questions：手机号是否允许以 0 开头？；constraints：手机号长度为 11 位且只能由数字组成。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-01",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "注册流程中设置符合长度与字符组成要求的密码，验证设置成功。",
+   "description": "注册流程中设置符合长度与字符组成要求的密码，验证设置成功。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 8 位且同时包含字母和数字（如 abcd1234）"
+   ],
+   "expected_outcome": "密码符合长度 8-20 位且同时包含字母和数字的要求，允许设置成功。",
+   "basis": "expected_behavior：密码符合长度和字符组成要求时，允许设置成功；constraints：密码长度为 8-20 位；business_rules：密码必须同时包含字母和数字。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-02",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "密码长度为 7 位（低于下限）时的边界行为。",
+   "description": "密码长度为 7 位（低于下限）时的边界行为。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 7 位且同时包含字母和数字（如 abc1234）"
+   ],
+   "expected_outcome": "密码长度低于 8 位下限，不符合长度约束，设置被拒绝。",
+   "basis": "constraints：密码长度为 8-20 位；expected_behavior 仅对符合长度和字符组成要求的密码允许设置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-03",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "密码长度为 8 位（下边界）时的边界行为。",
+   "description": "密码长度为 8 位（下边界）时的边界行为。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 8 位且同时包含字母和数字（如 abcd1234）"
+   ],
+   "expected_outcome": "密码长度处于 8-20 位下边界且同时包含字母和数字，允许设置成功。",
+   "basis": "constraints：密码长度为 8-20 位；business_rules：密码必须同时包含字母和数字；expected_behavior：符合要求时允许设置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-04",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "密码长度为 20 位（上边界）时的边界行为。",
+   "description": "密码长度为 20 位（上边界）时的边界行为。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 20 位且同时包含字母和数字（如 abcd1234abcd1234abcd）"
+   ],
+   "expected_outcome": "密码长度处于 8-20 位上边界且同时包含字母和数字，允许设置成功。",
+   "basis": "constraints：密码长度为 8-20 位；business_rules：密码必须同时包含字母和数字；expected_behavior：符合要求时允许设置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-05",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "密码长度为 21 位（超出上限）时的边界行为。",
+   "description": "密码长度为 21 位（超出上限）时的边界行为。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 21 位且同时包含字母和数字（如 abcd1234abcd1234abcd1）"
+   ],
+   "expected_outcome": "密码长度超过 20 位上限，不符合长度约束，设置被拒绝。",
+   "basis": "constraints：密码长度为 8-20 位；expected_behavior 仅对符合长度和字符组成要求的密码允许设置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-06",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "密码为空或未提供时的异常处理。",
+   "description": "密码为空或未提供时的异常处理。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码输入为空或未提供"
+   ],
+   "expected_outcome": "密码为必填项且为空，不符合长度和字符组成要求，设置被拒绝。",
+   "basis": "inputs：密码 required=true；constraints：密码长度为 8-20 位；expected_behavior 仅对符合要求的密码允许设置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-07",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "密码仅包含字母、不含数字时违反字符组成业务规则。",
+   "description": "密码仅包含字母、不含数字时违反字符组成业务规则。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 8 位且仅包含字母（如 abcdefgh）"
+   ],
+   "expected_outcome": "密码未同时包含字母和数字，违反字符组成业务规则，设置被拒绝。",
+   "basis": "business_rules：密码必须同时包含字母和数字；expected_behavior 仅对符合字符组成要求的密码允许设置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-08",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "密码仅包含数字、不含字母时违反字符组成业务规则。",
+   "description": "密码仅包含数字、不含字母时违反字符组成业务规则。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 8 位且仅包含数字（如 12345678）"
+   ],
+   "expected_outcome": "密码未同时包含字母和数字，违反字符组成业务规则，设置被拒绝。",
+   "basis": "business_rules：密码必须同时包含字母和数字；expected_behavior 仅对符合字符组成要求的密码允许设置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-09",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "密码长度符合 8-20 位但字符组成不满足（仅数字）的组合条件。",
+   "description": "密码长度符合 8-20 位但字符组成不满足（仅数字）的组合条件。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 10 位且仅包含数字（如 1234567890）"
+   ],
+   "expected_outcome": "密码长度符合约束但未同时包含字母和数字，不满足字符组成要求，设置被拒绝。",
+   "basis": "constraints：密码长度为 8-20 位；business_rules：密码必须同时包含字母和数字；expected_behavior 要求同时满足长度和字符组成。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-10",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "密码字符组成符合（含字母和数字）但长度超出 20 位的组合条件。",
+   "description": "密码字符组成符合（含字母和数字）但长度超出 20 位的组合条件。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 21 位且同时包含字母和数字（如 abcd1234abcd1234abcd1）"
+   ],
+   "expected_outcome": "密码字符组成符合要求但长度超过 20 位，不满足长度约束，设置被拒绝。",
+   "basis": "constraints：密码长度为 8-20 位；business_rules：密码必须同时包含字母和数字；expected_behavior 要求同时满足长度和字符组成。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-11",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "scenario",
+   "title": "前置条件不满足：用户未处于注册流程时设置密码。",
+   "description": "前置条件不满足：用户未处于注册流程时设置密码。",
+   "conditions": [
+    "用户未处于注册流程",
+    "密码为 8 位且同时包含字母和数字（如 abcd1234）"
+   ],
+   "expected_outcome": "待确认：需求未规定非注册流程下设置密码的处理方式，无法确定操作是否被拒绝及状态变化。",
+   "basis": "preconditions：用户正在进行注册流程；需求未描述前置条件不满足时的系统行为。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-12",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "error_guessing",
+   "title": "密码包含特殊字符时是否符合字符组成要求。",
+   "description": "密码包含特殊字符时是否符合字符组成要求。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 8 位且包含字母、数字及特殊字符（如 abcd123!）"
+   ],
+   "expected_outcome": "待确认：需求未说明是否允许包含特殊字符，无法确定该密码是否被接受。",
+   "basis": "open_questions：是否允许包含特殊字符？business_rules 仅要求同时包含字母和数字，未明确特殊字符的处理。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-13",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "error_guessing",
+   "title": "密码字母大小写是否影响字符组成校验。",
+   "description": "密码字母大小写是否影响字符组成校验。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "密码为 8 位且包含大写字母和数字（如 ABCD1234）"
+   ],
+   "expected_outcome": "待确认：需求未说明字母是否区分大小写，无法确定仅含大写字母和数字的密码是否满足“包含字母”的要求。",
+   "basis": "open_questions：字母是否区分大小写？business_rules 仅要求包含字母和数字，未明确大小写处理。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-01",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "注册流程中，用户在收到短信验证码后 5 分钟内输入正确验证码，验证通过。",
+   "description": "注册流程中，用户在收到短信验证码后 5 分钟内输入正确验证码，验证通过。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码",
+    "用户在验证码发送后 5 分钟内输入了正确的短信验证码"
+   ],
+   "expected_outcome": "验证通过，注册流程可继续。",
+   "basis": "expected_behavior：在 5 分钟内输入正确验证码时，验证通过；business_rules：验证码在 5 分钟内有效。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-02",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "验证码在 5 分钟有效期边界（恰好 5 分钟）时提交，验证系统行为。",
+   "description": "验证码在 5 分钟有效期边界（恰好 5 分钟）时提交，验证系统行为。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码",
+    "用户在验证码发送后恰好 5 分钟时输入正确的短信验证码"
+   ],
+   "expected_outcome": "待确认：需求仅规定验证码 5 分钟内有效，未明确“恰好 5 分钟”时验证通过还是失效，需确认边界判定规则。",
+   "basis": "constraints：验证码有效期为 5 分钟；business_rules：验证码在 5 分钟内有效。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-03",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "验证码超过 5 分钟有效期后提交，验证系统行为。",
+   "description": "验证码超过 5 分钟有效期后提交，验证系统行为。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码",
+    "用户在验证码发送后超过 5 分钟输入正确的短信验证码"
+   ],
+   "expected_outcome": "验证不通过，注册流程被拒绝（提示文案待确认）。",
+   "basis": "business_rules：验证码在 5 分钟内有效；constraints：验证码有效期为 5 分钟。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-04",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "注册时未输入短信验证码（为空/未提供）即提交。",
+   "description": "注册时未输入短信验证码（为空/未提供）即提交。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码",
+    "用户未输入短信验证码（为空）即提交注册"
+   ],
+   "expected_outcome": "验证不通过，注册流程被拒绝（提示文案待确认）。",
+   "basis": "inputs：短信验证码 required=true；expected_behavior：在 5 分钟内输入正确验证码时验证通过（未输入不满足）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-05",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "用户不在注册流程中（前置条件 C1 不满足）时提交短信验证码。",
+   "description": "用户不在注册流程中（前置条件 C1 不满足）时提交短信验证码。",
+   "conditions": [
+    "用户未处于注册流程中",
+    "系统已向用户手机号发送短信验证码",
+    "用户输入了正确的短信验证码"
+   ],
+   "expected_outcome": "待确认：需求未规定非注册流程下提交验证码的处理方式，需确认是否拒绝及提示内容。",
+   "basis": "preconditions：用户正在进行注册流程（explicit）；决策表规则2：仅不满足 C1 应被拒绝或给出相应提示。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-06",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "系统未向用户手机号发送短信验证码（前置条件 C2 不满足）时用户提交验证码。",
+   "description": "系统未向用户手机号发送短信验证码（前置条件 C2 不满足）时用户提交验证码。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "系统未向用户手机号发送短信验证码",
+    "用户输入了任意短信验证码"
+   ],
+   "expected_outcome": "待确认：需求未规定未发送验证码时提交的处理方式，需确认是否拒绝及提示内容。",
+   "basis": "preconditions：系统已向用户手机号发送短信验证码（inferred）；决策表规则3：仅不满足 C2 应被拒绝或给出相应提示。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-07",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "验证码在 5 分钟有效期内已被成功使用一次后，再次使用同一验证码提交。",
+   "description": "验证码在 5 分钟有效期内已被成功使用一次后，再次使用同一验证码提交。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码",
+    "该验证码在 5 分钟内已被成功验证使用过一次",
+    "用户再次提交同一验证码"
+   ],
+   "expected_outcome": "待确认：需求未说明验证码是否可重复使用，需确认重复使用时验证通过还是被拒绝。",
+   "basis": "open_questions：验证码是否可以重复使用；business_rules：验证码在 5 分钟内有效。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-08",
+   "requirement_ids": [
+    "REQ-003",
+    "REQ-007"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "注册流程与重置密码流程（REQ-007）同时存在时，验证码有效期与共用规则是否一致。",
+   "description": "注册流程与重置密码流程（REQ-007）同时存在时，验证码有效期与共用规则是否一致。",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户同时存在重置密码流程（REQ-007）",
+    "系统已向用户手机号发送短信验证码",
+    "用户在 5 分钟内输入正确验证码"
+   ],
+   "expected_outcome": "待确认：REQ-003 与 REQ-007 的验证码是否共用及有效期规则是否一致未说明，需确认两流程验证码的独立性与有效期。",
+   "basis": "inconsistency：REQ-003 的验证码有效期与 REQ-007 重置密码所用验证码的关系未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-01",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "注册流程中提交长度合法且不含特殊字符的用户名，验证允许使用",
+   "description": "注册流程中提交长度合法且不含特殊字符的用户名，验证允许使用",
+   "conditions": [
+    "用户正在进行注册流程（REQ-001 手机号注册流程中）",
+    "用户名长度为 2-16 个字符（如 8 个字符）",
+    "用户名仅由普通字符组成，不含特殊字符"
+   ],
+   "expected_outcome": "用户名符合长度且不含特殊字符，系统允许使用该用户名，注册流程可继续",
+   "basis": "expected_behavior：用户名符合长度且不含特殊字符时，允许使用；constraints：用户名长度为 2-16 个字符；business_rules：用户名不能包含特殊字符",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-02",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "用户名长度为下边界 2 个字符，验证允许使用",
+   "description": "用户名长度为下边界 2 个字符，验证允许使用",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户名长度恰好为 2 个字符",
+    "用户名不含特殊字符"
+   ],
+   "expected_outcome": "用户名长度处于允许范围下边界，系统允许使用",
+   "basis": "constraints：用户名长度为 2-16 个字符；expected_behavior：用户名符合长度且不含特殊字符时，允许使用",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-03",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "用户名长度为上边界 16 个字符，验证允许使用",
+   "description": "用户名长度为上边界 16 个字符，验证允许使用",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户名长度恰好为 16 个字符",
+    "用户名不含特殊字符"
+   ],
+   "expected_outcome": "用户名长度处于允许范围上边界，系统允许使用",
+   "basis": "constraints：用户名长度为 2-16 个字符；expected_behavior：用户名符合长度且不含特殊字符时，允许使用",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-04",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "用户名长度为 1 个字符，低于下限，验证被拒绝",
+   "description": "用户名长度为 1 个字符，低于下限，验证被拒绝",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户名长度为 1 个字符",
+    "用户名不含特殊字符"
+   ],
+   "expected_outcome": "用户名长度低于下限 2，系统拒绝该用户名，注册流程不能继续（提示文案待确认）",
+   "basis": "constraints：用户名长度为 2-16 个字符；error_handling 未规定提示文案",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-05",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "用户名长度为 17 个字符，超出上限，验证被拒绝",
+   "description": "用户名长度为 17 个字符，超出上限，验证被拒绝",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户名长度为 17 个字符",
+    "用户名不含特殊字符"
+   ],
+   "expected_outcome": "用户名长度超出上限 16，系统拒绝该用户名，注册流程不能继续（提示文案待确认）",
+   "basis": "constraints：用户名长度为 2-16 个字符；error_handling 未规定提示文案",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-06",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "用户名为空或未提供，验证被拒绝",
+   "description": "用户名为空或未提供，验证被拒绝",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户名输入为空或未提供"
+   ],
+   "expected_outcome": "用户名未提供，系统拒绝提交，注册流程不能继续（提示文案待确认）",
+   "basis": "inputs：用户名 required=true；constraints：用户名长度为 2-16 个字符（空值不满足长度要求）",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-07",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "用户名长度合法但包含特殊字符，验证被拒绝",
+   "description": "用户名长度合法但包含特殊字符，验证被拒绝",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户名长度为 2-16 个字符",
+    "用户名包含特殊字符（如 @、#、! 等）"
+   ],
+   "expected_outcome": "用户名包含特殊字符，系统拒绝该用户名，注册流程不能继续（提示文案待确认）",
+   "basis": "business_rules：用户名不能包含特殊字符；expected_behavior 仅允许不含特殊字符的用户名",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-08",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "用户名包含中文，验证系统行为（需求未明确是否允许中文）",
+   "description": "用户名包含中文，验证系统行为（需求未明确是否允许中文）",
+   "conditions": [
+    "用户正在进行注册流程",
+    "用户名由中文字符组成，长度在 2-16 个字符之间"
+   ],
+   "expected_outcome": "待确认：需求未明确用户名是否允许中文，无法确定系统应允许还是拒绝该用户名",
+   "basis": "open_questions：用户名是否允许中文？；需求未对中文字符是否属于特殊字符或是否允许作出规定",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-09",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "用户名长度合法且不含特殊字符，但当前不在注册流程中，验证系统行为",
+   "description": "用户名长度合法且不含特殊字符，但当前不在注册流程中，验证系统行为",
+   "conditions": [
+    "用户不在注册流程中（前置条件不满足）",
+    "用户名长度为 2-16 个字符",
+    "用户名不含特殊字符"
+   ],
+   "expected_outcome": "待确认：需求未规定非注册流程下提交用户名的处理方式，无法确定系统应拒绝还是允许",
+   "basis": "preconditions：用户正在进行注册流程（inferred）；需求未规定前置条件不满足时的系统行为",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-01",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "已注册用户使用正确的11位手机号和正确密码登录",
+   "description": "已注册用户使用正确的11位手机号和正确密码登录",
+   "conditions": [
+    "用户已注册（前置条件，inferred）",
+    "手机号为注册时使用的11位数字手机号",
+    "密码为与该手机号匹配的正确密码"
+   ],
+   "expected_outcome": "登录成功，并跳转到首页。（首页具体地址/页面名称待确认）",
+   "basis": "REQ-005 业务规则“用户使用手机号和密码进行登录”；预期行为“登录成功后跳转到首页”。决策表规则1：全部条件满足→执行成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-02",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "手机号长度为10位（低于下限）时登录",
+   "description": "手机号长度为10位（低于下限）时登录",
+   "conditions": [
+    "用户已注册",
+    "手机号输入10位数字（低于min_length=11）",
+    "密码为正确密码"
+   ],
+   "expected_outcome": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "basis": "REQ-005 输入约束：手机号 min_length=11、max_length=11，10位低于下限，属于无效输入。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-03",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "手机号长度为11位（下边界，有效）时登录",
+   "description": "手机号长度为11位（下边界，有效）时登录",
+   "conditions": [
+    "用户已注册",
+    "手机号输入11位数字（等于min_length=max_length=11）",
+    "密码为正确密码"
+   ],
+   "expected_outcome": "登录成功，并跳转到首页。（首页具体地址/页面名称待确认）",
+   "basis": "REQ-005 输入约束：手机号长度必须为11位，11位为有效下边界。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-04",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "手机号长度为12位（高于上限）时登录",
+   "description": "手机号长度为12位（高于上限）时登录",
+   "conditions": [
+    "用户已注册",
+    "手机号输入12位数字（高于max_length=11）",
+    "密码为正确密码"
+   ],
+   "expected_outcome": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "basis": "REQ-005 输入约束：手机号 max_length=11，12位超过上限，属于无效输入。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-05",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "手机号为空/未提供时登录",
+   "description": "手机号为空/未提供时登录",
+   "conditions": [
+    "用户已注册",
+    "手机号输入为空或未提供",
+    "密码为正确密码"
+   ],
+   "expected_outcome": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "basis": "REQ-005 输入约束：手机号 required=true，为空属于无效等价类。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-06",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "密码为空/未提供时登录",
+   "description": "密码为空/未提供时登录",
+   "conditions": [
+    "用户已注册",
+    "手机号为注册时使用的11位手机号",
+    "密码输入为空或未提供"
+   ],
+   "expected_outcome": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "basis": "REQ-005 输入约束：密码 required=true，为空属于无效等价类。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-07",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "未注册手机号尝试登录",
+   "description": "未注册手机号尝试登录",
+   "conditions": [
+    "该手机号未在系统中注册（不满足前置条件“用户已注册”）",
+    "手机号为11位数字",
+    "密码为任意值"
+   ],
+   "expected_outcome": "待确认：登录失败的具体处理方式与提示未在需求中规定，无法确定是拒绝登录还是其他处理。",
+   "basis": "REQ-005 前置条件“用户已注册”（inferred）；决策表规则2：仅不满足C1（用户已注册）→应被拒绝或给出相应提示。但需求未明确失败处理，故核心结论待确认。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-08",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "已注册用户使用错误密码登录",
+   "description": "已注册用户使用错误密码登录",
+   "conditions": [
+    "用户已注册",
+    "手机号为注册时使用的11位手机号",
+    "密码为错误密码（与注册密码不匹配）"
+   ],
+   "expected_outcome": "待确认：登录失败的具体处理方式与提示未在需求中规定，无法确定是拒绝登录还是其他处理。",
+   "basis": "REQ-005 业务规则“用户使用手机号和密码进行登录”；决策表规则3：仅不满足C2（凭据正确）→应被拒绝或给出相应提示。但需求未明确失败处理，故核心结论待确认。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-09",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "error_guessing",
+   "title": "使用符合注册密码规则但非该账号正确密码的密码登录",
+   "description": "使用符合注册密码规则但非该账号正确密码的密码登录",
+   "conditions": [
+    "用户已注册",
+    "手机号为注册时使用的11位手机号",
+    "密码为符合REQ-002格式（8-20位且含字母和数字）但不是该账号正确密码的字符串"
+   ],
+   "expected_outcome": "待确认：登录时是否执行与注册相同的密码格式校验、以及格式合法但凭据错误时的处理，需求未明确，无法确定核心结论。",
+   "basis": "REQ-005 依赖 REQ-002 的密码规则，但未说明登录时是否执行相同密码格式校验；已识别不一致问题：若登录对密码格式做校验，将与“仅校验凭据是否正确”的登录语义冲突。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-10",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "手机号格式合法且密码格式合法但凭据不匹配的组合登录",
+   "description": "手机号格式合法且密码格式合法但凭据不匹配的组合登录",
+   "conditions": [
+    "用户已注册",
+    "手机号为11位数字（满足长度约束）",
+    "密码为8-20位且同时包含字母和数字（满足REQ-002格式），但不是该账号的正确密码"
+   ],
+   "expected_outcome": "待确认：登录失败的具体处理与提示未在需求中规定，且登录是否校验密码格式存在歧义，无法确定核心结论。",
+   "basis": "REQ-005 业务规则与 REQ-002 密码规则组合；决策表规则3（凭据不正确）与已识别不一致问题共同作用，需求未明确失败处理。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-01",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "用户正在进行登录，连续输错密码达到 5 次，触发账号锁定",
+   "description": "用户正在进行登录，连续输错密码达到 5 次，触发账号锁定",
+   "conditions": [
+    "用户正在进行登录（满足前置条件）",
+    "用户使用手机号和密码登录（REQ-005）",
+    "连续输错密码次数达到 5 次"
+   ],
+   "expected_outcome": "连续输错密码达到 5 次时，账号被锁定 30 分钟（锁定起算时间待确认：从第 5 次失败开始计算还是从最后一次失败开始计算）",
+   "basis": "REQ-006 业务规则：连续输错密码 5 次后账号锁定 30 分钟；约束：连续输错密码次数阈值为 5 次，账号锁定时长为 30 分钟",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-02",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "连续输错密码 4 次（阈值下边界），尚未达到锁定阈值",
+   "description": "连续输错密码 4 次（阈值下边界），尚未达到锁定阈值",
+   "conditions": [
+    "用户正在进行登录",
+    "连续输错密码次数为 4 次"
+   ],
+   "expected_outcome": "账号未被锁定，用户仍可继续尝试登录（提示文案待确认）",
+   "basis": "REQ-006 约束：连续输错密码次数阈值为 5 次，未达到 5 次不触发锁定",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-006-03",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "连续输错密码恰好 5 次（阈值上边界），触发锁定",
+   "description": "连续输错密码恰好 5 次（阈值上边界），触发锁定",
+   "conditions": [
+    "用户正在进行登录",
+    "连续输错密码次数恰好为 5 次"
+   ],
+   "expected_outcome": "账号被锁定 30 分钟（锁定起算时间待确认：从第 5 次失败开始计算还是从最后一次失败开始计算）",
+   "basis": "REQ-006 业务规则：连续输错密码 5 次后账号锁定 30 分钟；约束：阈值为 5 次",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-04",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "不满足前置条件：用户未处于登录流程中，无法触发连续输错密码计数",
+   "description": "不满足前置条件：用户未处于登录流程中，无法触发连续输错密码计数",
+   "conditions": [
+    "用户未正在进行登录（不满足前置条件）",
+    "不存在有效的登录尝试会话"
+   ],
+   "expected_outcome": "系统不执行连续输错密码锁定逻辑，应被拒绝或给出相应提示（具体提示待确认）",
+   "basis": "REQ-006 前置条件：用户正在进行登录；决策表规则2：仅不满足前置条件时应被拒绝或给出相应提示",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-05",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "账号已因连续输错密码 5 次被锁定，在 30 分钟锁定期内用户再次尝试登录",
+   "description": "账号已因连续输错密码 5 次被锁定，在 30 分钟锁定期内用户再次尝试登录",
+   "conditions": [
+    "账号已触发锁定（连续输错密码达到 5 次）",
+    "距锁定触发时间不足 30 分钟",
+    "用户尝试登录"
+   ],
+   "expected_outcome": "登录被拒绝，账号仍处于锁定状态（锁定期间用户尝试登录时系统应如何提示待确认；锁定是否自动解除待确认）",
+   "basis": "REQ-006 业务规则：账号锁定 30 分钟；开放问题：锁定期间用户尝试登录时系统应如何提示、锁定是否自动解除",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-06",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "账号锁定 30 分钟期满后，用户尝试登录",
+   "description": "账号锁定 30 分钟期满后，用户尝试登录",
+   "conditions": [
+    "账号曾因连续输错密码 5 次被锁定",
+    "距锁定触发时间已达到或超过 30 分钟",
+    "用户使用正确密码尝试登录"
+   ],
+   "expected_outcome": "账号锁定自动解除，用户可正常登录（锁定是否自动解除待确认；锁定起算时间待确认）",
+   "basis": "REQ-006 约束：账号锁定时长为 30 分钟；开放问题：锁定是否自动解除、锁定时间起算点",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-07",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "连续输错密码过程中出现一次成功登录，之后再次输错密码，验证“连续”口径",
+   "description": "连续输错密码过程中出现一次成功登录，之后再次输错密码，验证“连续”口径",
+   "conditions": [
+    "用户正在进行登录",
+    "先输错密码 3 次",
+    "第 4 次输入正确密码并登录成功（REQ-005）",
+    "退出后再次输错密码 2 次"
+   ],
+   "expected_outcome": "待确认：成功登录后连续输错密码计数是否重置；若重置则累计未达 5 次不锁定，若不重置则累计达到 5 次触发锁定（“连续”是否指中间没有成功登录待确认）",
+   "basis": "REQ-006 业务规则：连续输错密码 5 次后锁定；开放问题：“连续”是否指中间没有成功登录",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-08",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "连续输错密码达到 5 次触发锁定后，继续输错密码，验证锁定状态与计数行为",
+   "description": "连续输错密码达到 5 次触发锁定后，继续输错密码，验证锁定状态与计数行为",
+   "conditions": [
+    "用户正在进行登录",
+    "连续输错密码已达到 5 次并触发锁定",
+    "用户在锁定期内继续尝试输错密码"
+   ],
+   "expected_outcome": "账号保持锁定状态，登录被拒绝（锁定期间提示待确认；锁定是否自动解除待确认；锁定起算时间待确认）",
+   "basis": "REQ-006 业务规则：连续输错密码 5 次后账号锁定 30 分钟；开放问题：锁定期间提示、锁定是否自动解除、锁定起算时间",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-01",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "已注册用户使用有效手机验证码重置密码，新密码与旧密码不同，验证正常流程成功。",
+   "description": "已注册用户使用有效手机验证码重置密码，新密码与旧密码不同，验证正常流程成功。",
+   "conditions": [
+    "用户已注册",
+    "用户能够接收手机验证码",
+    "手机验证码正确且在有效期内",
+    "新密码与旧密码不同"
+   ],
+   "expected_outcome": "密码重置成功，用户可使用新密码登录。",
+   "basis": "REQ-007 expected_behavior：验证码正确且新密码与旧密码不同时，密码重置成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-02",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "手机验证码为空或未提供时提交重置密码请求。",
+   "description": "手机验证码为空或未提供时提交重置密码请求。",
+   "conditions": [
+    "用户已注册",
+    "手机验证码为空/未提供",
+    "新密码与旧密码不同"
+   ],
+   "expected_outcome": "待确认：验证码为空时系统应拒绝重置密码请求，但需求未规定具体提示文案与错误码。",
+   "basis": "REQ-007 inputs 中手机验证码 required=true；error_handling 未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-03",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "新密码为空或未提供时提交重置密码请求。",
+   "description": "新密码为空或未提供时提交重置密码请求。",
+   "conditions": [
+    "用户已注册",
+    "手机验证码正确且在有效期内",
+    "新密码为空/未提供"
+   ],
+   "expected_outcome": "待确认：新密码为空时系统应拒绝重置密码请求，但需求未规定具体提示文案与错误码。",
+   "basis": "REQ-007 inputs 中新密码 required=true；error_handling 未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-04",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "新密码与旧密码相同时提交重置密码请求。",
+   "description": "新密码与旧密码相同时提交重置密码请求。",
+   "conditions": [
+    "用户已注册",
+    "手机验证码正确且在有效期内",
+    "新密码与旧密码相同"
+   ],
+   "expected_outcome": "待确认：新密码与旧密码相同时系统应拒绝重置密码，但需求未规定具体提示文案与错误码。",
+   "basis": "REQ-007 business_rules：新密码不能与旧密码相同；open_questions 中提及该提示未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-05",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "未注册用户尝试通过手机验证码重置密码。",
+   "description": "未注册用户尝试通过手机验证码重置密码。",
+   "conditions": [
+    "用户未注册",
+    "手机验证码正确且在有效期内",
+    "新密码与旧密码不同"
+   ],
+   "expected_outcome": "待确认：未注册用户无法接收验证码，系统应拒绝重置密码请求，但需求未规定具体提示文案与错误码。",
+   "basis": "REQ-007 preconditions：用户已注册（inferred）；open_questions 中提及重置密码是否需要验证手机号已注册。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-06",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "用户无法接收手机验证码（如手机丢失、信号问题）时尝试重置密码。",
+   "description": "用户无法接收手机验证码（如手机丢失、信号问题）时尝试重置密码。",
+   "conditions": [
+    "用户已注册",
+    "用户无法接收手机验证码",
+    "新密码与旧密码不同"
+   ],
+   "expected_outcome": "待确认：用户无法接收验证码时无法完成重置，系统应拒绝或提示，但需求未规定具体处理方式。",
+   "basis": "REQ-007 preconditions：用户能够接收手机验证码（inferred）；error_handling 未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-07",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "验证码错误且新密码与旧密码相同，两个条件同时不满足。",
+   "description": "验证码错误且新密码与旧密码相同，两个条件同时不满足。",
+   "conditions": [
+    "用户已注册",
+    "手机验证码错误",
+    "新密码与旧密码相同"
+   ],
+   "expected_outcome": "待确认：验证码错误且新密码与旧密码相同时系统应拒绝重置密码，但需求未规定具体提示文案与错误码。",
+   "basis": "REQ-007 business_rules 与 expected_behavior 的组合；error_handling 未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-08",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "验证码正确且新密码与旧密码不同，但新密码不满足注册密码复杂度要求（如长度不足8位或未同时包含字母和数字）。",
+   "description": "验证码正确且新密码与旧密码不同，但新密码不满足注册密码复杂度要求（如长度不足8位或未同时包含字母和数字）。",
+   "conditions": [
+    "用户已注册",
+    "手机验证码正确且在有效期内",
+    "新密码与旧密码不同",
+    "新密码不满足注册密码复杂度要求"
+   ],
+   "expected_outcome": "待确认：新密码不满足注册密码复杂度要求时系统应拒绝重置密码，但需求未规定重置密码是否必须满足注册密码复杂度要求。",
+   "basis": "REQ-007 open_questions：重置密码时新密码是否必须满足注册密码的复杂度要求？；REQ-002 注册密码复杂度要求。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-01",
+   "requirement_ids": [
+    "REQ-008",
+    "REQ-002"
+   ],
+   "type": "normal",
+   "design_method": "scenario",
+   "title": "用户按 REQ-002 规则设置合规密码完成注册后，检查系统存储的密码记录是否为非明文形式。",
+   "description": "用户按 REQ-002 规则设置合规密码完成注册后，检查系统存储的密码记录是否为非明文形式。",
+   "conditions": [
+    "用户使用未被注册的 11 位手机号注册（REQ-001）",
+    "设置符合 REQ-002 的密码（8-20 位，同时包含字母和数字）",
+    "注册成功，系统将密码写入存储"
+   ],
+   "expected_outcome": "待确认：系统对用户密码进行安全存储，存储介质中不出现该密码的明文；但“安全存储”的具体标准（加密算法、是否加盐、哈希算法）未在需求中定义，无法判定实际存储方式是否满足安全要求。",
+   "basis": "REQ-008 约束“系统应对用户密码进行安全存储”（explicit）；expected_behavior“用户密码以安全方式存储，不以明文保存”（inferred）；open_questions 指出“安全存储”标准未定义。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-02",
+   "requirement_ids": [
+    "REQ-008",
+    "REQ-007"
+   ],
+   "type": "normal",
+   "design_method": "state_transition",
+   "title": "用户通过手机验证码重置密码（REQ-007）后，检查新密码在存储中的保存形式是否同样为非明文。",
+   "description": "用户通过手机验证码重置密码（REQ-007）后，检查新密码在存储中的保存形式是否同样为非明文。",
+   "conditions": [
+    "用户已注册且账号处于正常状态",
+    "通过手机验证码重置密码，新密码符合 REQ-002 且与旧密码不同",
+    "重置成功，系统更新密码存储"
+   ],
+   "expected_outcome": "待确认：重置后的新密码同样以安全方式存储、不以明文保存；但“安全存储”的具体标准未定义，无法验证更新后的存储是否合规。",
+   "basis": "REQ-008 约束“系统应对用户密码进行安全存储”（explicit）；REQ-007 规定密码重置流程；open_questions 指出安全存储标准缺失。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-03",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "对同一密码在存储中的可读性进行等价类验证：直接读取存储记录，判断是否可还原出原始明文。",
+   "description": "对同一密码在存储中的可读性进行等价类验证：直接读取存储记录，判断是否可还原出原始明文。",
+   "conditions": [
+    "系统中存在已注册用户，其密码为已知明文值",
+    "直接访问密码存储记录（数据库/文件）"
+   ],
+   "expected_outcome": "待确认：存储记录中不应直接呈现该已知明文密码；但需求未规定可接受的存储形式（哈希、加盐哈希、加密等），无法判定何种存储形式才算“安全存储”。",
+   "basis": "REQ-008 约束“系统应对用户密码进行安全存储”（explicit）；expected_behavior“不以明文保存”（inferred）；open_questions 指出加密/加盐/哈希标准未明确。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-04",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "验证“不以明文保存”这一业务约束在注册与重置两条写入路径上是否一致执行。",
+   "description": "验证“不以明文保存”这一业务约束在注册与重置两条写入路径上是否一致执行。",
+   "conditions": [
+    "路径一：新用户注册写入密码",
+    "路径二：用户重置密码写入新密码",
+    "分别检查两条路径写入的存储内容"
+   ],
+   "expected_outcome": "待确认：两条写入路径均应满足“不以明文保存”的约束；但需求未定义统一的存储标准，无法判定两条路径是否采用了符合安全要求的存储方式，也无法判定是否一致。",
+   "basis": "REQ-008 约束“系统应对用户密码进行安全存储”（explicit）；expected_behavior“不以明文保存”（inferred）；open_questions 指出安全合规标准未明确。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-05",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "检查系统是否存在以明文形式记录密码的异常路径（如日志、调试输出、异常堆栈）。",
+   "description": "检查系统是否存在以明文形式记录密码的异常路径（如日志、调试输出、异常堆栈）。",
+   "conditions": [
+    "用户执行注册或登录操作",
+    "检查系统日志、调试输出、异常信息中是否包含密码明文"
+   ],
+   "expected_outcome": "待确认：系统不应在任何日志或输出中以明文形式暴露密码；但需求仅要求“安全存储”，未明确禁止日志明文输出，该预期行为需需求方确认。",
+   "basis": "REQ-008 约束“系统应对用户密码进行安全存储”（explicit）；expected_behavior“不以明文保存”（inferred）；需求未提及日志/输出中的密码处理。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-06",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "combination",
+   "design_method": "scenario",
+   "title": "多条件组合：不同密码复杂度（符合 REQ-002 的合规密码与不合规密码被拒绝后）在存储中的处理是否均满足安全存储要求。",
+   "description": "多条件组合：不同密码复杂度（符合 REQ-002 的合规密码与不合规密码被拒绝后）在存储中的处理是否均满足安全存储要求。",
+   "conditions": [
+    "条件一：提交符合 REQ-002 的密码并注册成功",
+    "条件二：提交不符合 REQ-002 的密码被系统拒绝",
+    "分别检查两种情况下系统是否产生任何密码存储记录"
+   ],
+   "expected_outcome": "待确认：注册成功的密码应以安全方式存储；被拒绝的密码不应被持久化存储。但“安全存储”标准未定义，且需求未明确说明被拒绝密码的存储处理，需需求方确认。",
+   "basis": "REQ-008 约束“系统应对用户密码进行安全存储”（explicit）；REQ-002 规定密码复杂度；open_questions 指出安全存储标准缺失。",
+   "certainty": "to_confirm"
+  }
+ ],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "新用户使用合法且未被注册的11位数字手机号注册成功",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户为未注册的新用户",
+    "手机号13800138000未被注册过"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入13800138000",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    }
+   ],
+   "expected_result": "系统接受该手机号，允许用户继续注册流程。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "手机号长度为10位（低于下限）应被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户为未注册的新用户"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入1380013800",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "1380013800"
+    }
+   ],
+   "expected_result": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "手机号长度为11位（下边界）应被接受",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户为未注册的新用户",
+    "手机号13800138000未被注册过"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入13800138000",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    }
+   ],
+   "expected_result": "系统接受该手机号，允许用户继续注册流程。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "手机号长度为12位（高于上限）应被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户为未注册的新用户"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入138001380001",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "138001380001"
+    }
+   ],
+   "expected_result": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "手机号为空或未提供应被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户为未注册的新用户"
+   ],
+   "steps": [
+    "进入注册页面",
+    "手机号输入框留空",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": ""
+    }
+   ],
+   "expected_result": "系统拒绝该注册请求，不允许继续注册流程（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "手机号包含非数字字符应被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户为未注册的新用户"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入1380013800a",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "1380013800a"
+    }
+   ],
+   "expected_result": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "手机号格式合法但已被注册过应被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户为未注册的新用户",
+    "手机号13800138000已被注册过"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入13800138000",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    }
+   ],
+   "expected_result": "待确认：系统应拒绝该注册请求，但需求未说明手机号已被注册时的具体处理方式与提示内容。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 中未明确手机号已被注册时的提示方式。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "手机号长度不足11位且包含非数字字符应被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "用户为未注册的新用户"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入13800abc",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800abc"
+    }
+   ],
+   "expected_result": "系统拒绝该手机号，不允许继续注册流程（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "手机号以0开头的11位数字是否合法待确认",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-09",
+   "type": "boundary",
+   "priority": "low",
+   "preconditions": [
+    "用户为未注册的新用户",
+    "手机号01234567890未被注册过"
+   ],
+   "steps": [
+    "进入注册页面",
+    "在手机号输入框中输入01234567890",
+    "提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "01234567890"
+    }
+   ],
+   "expected_result": "待确认：需求仅要求11位数字，未明确是否允许以0开头，无法确定该号码是否应被接受。",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 中未明确是否允许以0开头。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "注册流程中设置符合长度与字符组成要求的密码，验证设置成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abcd1234",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcd1234"
+    }
+   ],
+   "expected_result": "密码长度为 8 位且同时包含字母和数字，符合长度 8-20 位与字符组成要求，允许设置成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "密码长度为 7 位（低于下限）时设置被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abc1234",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abc1234"
+    }
+   ],
+   "expected_result": "密码长度为 7 位，低于 8 位下限，不符合长度约束，设置被拒绝。",
+   "certainty": "confirmed",
+   "notes": "提示文案待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "密码长度为 8 位（下边界）时设置成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abcd1234",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcd1234"
+    }
+   ],
+   "expected_result": "密码长度为 8 位，处于 8-20 位下边界且同时包含字母和数字，允许设置成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "密码长度为 20 位（上边界）时设置成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abcd1234abcd1234abcd",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcd1234abcd1234abcd"
+    }
+   ],
+   "expected_result": "密码长度为 20 位，处于 8-20 位上边界且同时包含字母和数字，允许设置成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "密码长度为 21 位（超出上限）时设置被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-05",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abcd1234abcd1234abcd1",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcd1234abcd1234abcd1"
+    }
+   ],
+   "expected_result": "密码长度为 21 位，超过 20 位上限，不符合长度约束，设置被拒绝。",
+   "certainty": "confirmed",
+   "notes": "提示文案待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "密码为空或未提供时设置被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "密码输入框保持为空",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": ""
+    }
+   ],
+   "expected_result": "密码为必填项且为空，不符合长度和字符组成要求，设置被拒绝。",
+   "certainty": "confirmed",
+   "notes": "提示文案待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-016",
+   "title": "密码仅包含字母、不含数字时设置被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abcdefgh",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcdefgh"
+    }
+   ],
+   "expected_result": "密码未同时包含字母和数字，违反字符组成业务规则，设置被拒绝。",
+   "certainty": "confirmed",
+   "notes": "提示文案待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-017",
+   "title": "密码仅包含数字、不含字母时设置被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-08",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 12345678",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "12345678"
+    }
+   ],
+   "expected_result": "密码未同时包含字母和数字，违反字符组成业务规则，设置被拒绝。",
+   "certainty": "confirmed",
+   "notes": "提示文案待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-018",
+   "title": "密码长度符合但仅含数字时设置被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-09",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 1234567890",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "1234567890"
+    }
+   ],
+   "expected_result": "密码长度为 10 位符合约束，但未同时包含字母和数字，不满足字符组成要求，设置被拒绝。",
+   "certainty": "confirmed",
+   "notes": "提示文案待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-019",
+   "title": "密码字符组成符合但长度超出 20 位时设置被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-10",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abcd1234abcd1234abcd1",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcd1234abcd1234abcd1"
+    }
+   ],
+   "expected_result": "密码同时包含字母和数字符合字符组成要求，但长度为 21 位超过 20 位，不满足长度约束，设置被拒绝。",
+   "certainty": "confirmed",
+   "notes": "提示文案待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-020",
+   "title": "用户未处于注册流程时设置密码的处理",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-11",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户未处于注册流程"
+   ],
+   "steps": [
+    "在非注册流程状态下尝试设置密码 abcd1234",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcd1234"
+    }
+   ],
+   "expected_result": "待确认：需求未规定非注册流程下设置密码的处理方式，无法确定操作是否被拒绝及状态变化。",
+   "certainty": "to_confirm",
+   "notes": "需求仅规定前置条件为用户正在进行注册流程，未描述前置条件不满足时的系统行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-021",
+   "title": "密码包含特殊字符时是否符合字符组成要求",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-12",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 abcd123!",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "abcd123!"
+    }
+   ],
+   "expected_result": "待确认：需求未说明是否允许包含特殊字符，无法确定该密码是否被接受。",
+   "certainty": "to_confirm",
+   "notes": "open_questions：是否允许包含特殊字符？",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-022",
+   "title": "密码字母大小写是否影响字符组成校验",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-13",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的密码设置环节",
+    "在密码输入框中输入密码 ABCD1234",
+    "提交密码设置请求"
+   ],
+   "test_data": [
+    {
+     "name": "密码",
+     "value": "ABCD1234"
+    }
+   ],
+   "expected_result": "待确认：需求未说明字母是否区分大小写，无法确定仅含大写字母和数字的密码是否满足“包含字母”的要求。",
+   "certainty": "to_confirm",
+   "notes": "open_questions：字母是否区分大小写？",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-023",
+   "title": "注册流程中5分钟内输入正确短信验证码验证通过",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户在验证码发送后5分钟内输入收到的正确短信验证码",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "123456"
+    },
+    {
+     "name": "验证码发送后经过时间",
+     "value": "3分钟"
+    }
+   ],
+   "expected_result": "验证通过，注册流程可继续。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-024",
+   "title": "验证码恰好5分钟边界时提交的验证行为",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-02",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户在验证码发送后恰好5分钟时输入收到的正确短信验证码",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "123456"
+    },
+    {
+     "name": "验证码发送后经过时间",
+     "value": "5分钟整"
+    }
+   ],
+   "expected_result": "待确认：需求仅规定验证码5分钟内有效，未明确“恰好5分钟”时验证通过还是失效，需确认边界判定规则。",
+   "certainty": "to_confirm",
+   "notes": "边界判定口径需人工确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-025",
+   "title": "验证码超过5分钟有效期后提交验证不通过",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户在验证码发送后超过5分钟输入收到的正确短信验证码",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "123456"
+    },
+    {
+     "name": "验证码发送后经过时间",
+     "value": "5分1秒"
+    }
+   ],
+   "expected_result": "验证不通过，注册流程被拒绝（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论由需求确定，仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-026",
+   "title": "注册时未输入短信验证码即提交验证不通过",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户不输入任何短信验证码（保持为空）",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": ""
+    }
+   ],
+   "expected_result": "验证不通过，注册流程被拒绝（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "短信验证码为必填，未输入不满足验证通过条件。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-027",
+   "title": "非注册流程中提交短信验证码的处理",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户未处于注册流程中",
+    "系统已向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户不在注册流程中",
+    "用户输入收到的正确短信验证码",
+    "用户提交验证码"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户状态",
+     "value": "非注册流程"
+    }
+   ],
+   "expected_result": "待确认：需求未规定非注册流程下提交验证码的处理方式，需确认是否拒绝及提示内容。",
+   "certainty": "to_confirm",
+   "notes": "前置条件C1不满足时的处理方式未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-028",
+   "title": "系统未发送验证码时用户提交验证码的处理",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "系统未向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户输入任意短信验证码",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "123456"
+    },
+    {
+     "name": "系统发送状态",
+     "value": "未发送验证码"
+    }
+   ],
+   "expected_result": "待确认：需求未规定未发送验证码时提交的处理方式，需确认是否拒绝及提示内容。",
+   "certainty": "to_confirm",
+   "notes": "前置条件C2不满足时的处理方式未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-029",
+   "title": "同一验证码在有效期内重复使用的处理",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-07",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码",
+    "该验证码在5分钟内已被成功验证使用过一次"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户再次输入此前已成功使用过的同一短信验证码",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "123456"
+    },
+    {
+     "name": "验证码使用次数",
+     "value": "已使用1次"
+    },
+    {
+     "name": "距首次使用时间",
+     "value": "2分钟"
+    }
+   ],
+   "expected_result": "待确认：需求未说明验证码是否可重复使用，需确认重复使用时验证通过还是被拒绝。",
+   "certainty": "to_confirm",
+   "notes": "验证码可重复使用性为开放问题。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-030",
+   "title": "注册流程与重置密码流程验证码共用及有效期一致性",
+   "requirement_ids": [
+    "REQ-003",
+    "REQ-007"
+   ],
+   "scenario_id": "SC-003-08",
+   "type": "combination",
+   "priority": "low",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "用户同时存在重置密码流程（REQ-007）",
+    "系统已向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户在5分钟内输入收到的正确短信验证码",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "123456"
+    },
+    {
+     "name": "验证码发送后经过时间",
+     "value": "3分钟"
+    },
+    {
+     "name": "并行流程",
+     "value": "重置密码流程（REQ-007）"
+    }
+   ],
+   "expected_result": "待确认：REQ-003与REQ-007的验证码是否共用及有效期规则是否一致未说明，需确认两流程验证码的独立性与有效期。",
+   "certainty": "to_confirm",
+   "notes": "跨需求验证码共用规则未定义。",
+   "source": "generated",
+   "status": "needs_review",
+   "duplicate_of": null,
+   "review_notes": [
+    "REQ-007 未在给定需求中定义，用例引用了不存在的需求编号，跨需求验证码共用规则无法从需求得到支持。",
+    "用例步骤与 C1 完全相同，仅增加并行流程描述，未实际验证注册与重置密码流程验证码的独立性或有效期一致性，无法产生可判定的预期结果。"
+   ],
+   "round": 0
+  },
+  {
+   "id": "TC-031",
+   "title": "注册流程中5分钟内输入错误短信验证码验证不通过",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程",
+    "系统已向用户手机号发送短信验证码"
+   ],
+   "steps": [
+    "用户进入注册页面并停留在短信验证码输入环节",
+    "用户在验证码发送后5分钟内输入错误的短信验证码",
+    "用户提交注册请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "短信验证码",
+     "value": "000000"
+    },
+    {
+     "name": "验证码发送后经过时间",
+     "value": "3分钟"
+    }
+   ],
+   "expected_result": "验证不通过，注册流程被拒绝（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "需求规定5分钟内输入正确验证码才验证通过，错误验证码不满足通过条件；错误提示文案为开放问题。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-032",
+   "title": "注册流程中提交长度合法且不含特殊字符的用户名，验证允许使用",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程（REQ-001 手机号注册流程中）"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入 8 个字符且不含特殊字符的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "userabcd"
+    }
+   ],
+   "expected_result": "用户名符合长度（2-16 个字符）且不含特殊字符，系统允许使用该用户名，注册流程可继续",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-033",
+   "title": "用户名长度为下边界 2 个字符，验证允许使用",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入恰好 2 个字符且不含特殊字符的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "ab"
+    }
+   ],
+   "expected_result": "用户名长度处于允许范围下边界（2 个字符），系统允许使用",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-034",
+   "title": "用户名长度为上边界 16 个字符，验证允许使用",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入恰好 16 个字符且不含特殊字符的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "abcdefghijklmnop"
+    }
+   ],
+   "expected_result": "用户名长度处于允许范围上边界（16 个字符），系统允许使用",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-035",
+   "title": "用户名长度为 1 个字符，低于下限，验证被拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入 1 个字符且不含特殊字符的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "a"
+    }
+   ],
+   "expected_result": "用户名长度低于下限 2，系统拒绝该用户名，注册流程不能继续（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "需求未规定具体提示文案",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-036",
+   "title": "用户名长度为 17 个字符，超出上限，验证被拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-05",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入 17 个字符且不含特殊字符的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "abcdefghijklmnopq"
+    }
+   ],
+   "expected_result": "用户名长度超出上限 16，系统拒绝该用户名，注册流程不能继续（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "需求未规定具体提示文案",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-037",
+   "title": "用户名为空或未提供，验证被拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "用户名输入框保持为空，不输入任何内容",
+    "提交注册信息"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": ""
+    }
+   ],
+   "expected_result": "用户名未提供，系统拒绝提交，注册流程不能继续（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "需求未规定具体提示文案",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-038",
+   "title": "用户名长度合法但包含特殊字符，验证被拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入长度在 2-16 个字符之间但包含特殊字符的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "user@abc"
+    }
+   ],
+   "expected_result": "用户名包含特殊字符，系统拒绝该用户名，注册流程不能继续（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "需求未明确“特殊字符”具体范围及提示文案",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-039",
+   "title": "用户名包含中文，验证系统行为（需求未明确是否允许中文）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-08",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入由中文字符组成、长度在 2-16 个字符之间的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "用户名测试"
+    }
+   ],
+   "expected_result": "待确认：需求未明确用户名是否允许中文，无法确定系统应允许还是拒绝该用户名",
+   "certainty": "to_confirm",
+   "notes": "对应 open_questions：用户名是否允许中文？",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-040",
+   "title": "用户名长度合法且不含特殊字符，但当前不在注册流程中，验证系统行为",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-09",
+   "type": "combination",
+   "priority": "low",
+   "preconditions": [
+    "用户不在注册流程中（前置条件不满足）"
+   ],
+   "steps": [
+    "在非注册流程场景下提交长度在 2-16 个字符之间且不含特殊字符的用户名",
+    "观察系统对该用户名的处理结果"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "userabcd"
+    }
+   ],
+   "expected_result": "待确认：需求未规定非注册流程下提交用户名的处理方式，无法确定系统应拒绝还是允许",
+   "certainty": "to_confirm",
+   "notes": "对应 preconditions：用户正在进行注册流程（inferred）",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-041",
+   "title": "用户名长度合法但包含空格，验证是否被拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入长度在 2-16 个字符之间但包含空格的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "user abc"
+    }
+   ],
+   "expected_result": "待确认：需求未明确空格是否属于“特殊字符”，无法确定系统应允许还是拒绝该用户名",
+   "certainty": "to_confirm",
+   "notes": "对应 open_questions：“特殊字符”具体指哪些字符？空格属于常见边界字符，与 C7 的 @ 符号不同类",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-042",
+   "title": "用户名长度合法但包含下划线，验证是否被拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行注册流程"
+   ],
+   "steps": [
+    "进入注册流程的用户名设置页面",
+    "在用户名输入框中输入长度在 2-16 个字符之间但包含下划线的用户名",
+    "提交该用户名"
+   ],
+   "test_data": [
+    {
+     "name": "用户名",
+     "value": "user_abc"
+    }
+   ],
+   "expected_result": "待确认：需求未明确下划线是否属于“特殊字符”，无法确定系统应允许还是拒绝该用户名",
+   "certainty": "to_confirm",
+   "notes": "对应 open_questions：“特殊字符”具体指哪些字符？下划线是常见允许字符，需与 @ 等符号区分验证",
+   "source": "review",
+   "status": "duplicate",
+   "duplicate_of": "TC-041",
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-043",
+   "title": "已注册用户使用正确的11位手机号和正确密码登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入注册时使用的11位手机号",
+    "在密码输入框输入与该手机号匹配的正确密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录成功，并跳转到首页。（首页具体地址/页面名称待确认）",
+   "certainty": "confirmed",
+   "notes": "首页具体地址或页面名称未在需求中规定，仅提示细节待确认，核心结论（登录成功并跳转首页）由需求明确支持。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-044",
+   "title": "手机号长度为10位（低于下限）时登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入10位数字手机号",
+    "在密码输入框输入正确密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "1380013800"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "手机号长度约束为11位，10位低于下限属无效输入，核心结论（拒绝登录）可由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-045",
+   "title": "手机号长度为11位（下边界，有效）时登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入11位数字手机号",
+    "在密码输入框输入正确密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录成功，并跳转到首页。（首页具体地址/页面名称待确认）",
+   "certainty": "confirmed",
+   "notes": "11位为手机号长度的有效边界值，核心结论（登录成功并跳转首页）由需求明确支持。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-046",
+   "title": "手机号长度为12位（高于上限）时登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入12位数字手机号",
+    "在密码输入框输入正确密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "138001380001"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "手机号长度约束为11位，12位超过上限属无效输入，核心结论（拒绝登录）可由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-047",
+   "title": "手机号为空/未提供时登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "手机号输入框保持为空",
+    "在密码输入框输入正确密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": ""
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "手机号为必填项，为空属无效输入，核心结论（拒绝登录）可由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-048",
+   "title": "密码为空/未提供时登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入注册时使用的11位手机号",
+    "密码输入框保持为空",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": ""
+    }
+   ],
+   "expected_result": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "密码为必填项，为空属无效输入，核心结论（拒绝登录）可由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-049",
+   "title": "未注册手机号尝试登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-07",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "该手机号未在系统中注册"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入未注册的11位数字手机号",
+    "在密码输入框输入任意密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13900139000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "待确认：登录失败的具体处理方式与提示未在需求中规定，无法确定是拒绝登录还是其他处理。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确未注册手机号登录失败的处理方式，核心结论无法确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-050",
+   "title": "已注册用户使用错误密码登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-08",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入注册时使用的11位手机号",
+    "在密码输入框输入与注册密码不匹配的错误密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Wrong1234"
+    }
+   ],
+   "expected_result": "待确认：登录失败的具体处理方式与提示未在需求中规定，无法确定是拒绝登录还是其他处理。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确密码错误时登录失败的处理方式，核心结论无法确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-051",
+   "title": "使用符合注册密码规则但非该账号正确密码的密码登录",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-002"
+   ],
+   "scenario_id": "SC-005-09",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入注册时使用的11位手机号",
+    "在密码输入框输入符合REQ-002格式（8-20位且含字母和数字）但不是该账号正确密码的字符串",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Valid1234"
+    }
+   ],
+   "expected_result": "待确认：登录时是否执行与注册相同的密码格式校验、以及格式合法但凭据错误时的处理，需求未明确，无法确定核心结论。",
+   "certainty": "to_confirm",
+   "notes": "需求未说明登录时是否执行密码格式校验，且未明确凭据错误时的处理，核心结论无法确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-052",
+   "title": "手机号格式合法且密码格式合法但凭据不匹配的组合登录",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-002"
+   ],
+   "scenario_id": "SC-005-10",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "系统中存在该手机号对应的账号且密码为已知正确密码"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入11位数字手机号",
+    "在密码输入框输入8-20位且同时包含字母和数字但不是该账号正确密码的字符串",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234x"
+    }
+   ],
+   "expected_result": "待确认：登录失败的具体处理与提示未在需求中规定，且登录是否校验密码格式存在歧义，无法确定核心结论。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确失败处理，且登录是否校验密码格式存在歧义，核心结论无法确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-053",
+   "title": "手机号包含非数字字符时登录",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册"
+   ],
+   "steps": [
+    "打开登录页面",
+    "在手机号输入框输入包含字母或符号的11位字符串",
+    "在密码输入框输入正确密码",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "1380013800a"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录被拒绝，不跳转首页。（具体提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "手机号应为注册时使用的手机号，非数字字符不构成有效手机号，核心结论（拒绝登录）可由需求确定。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-054",
+   "title": "连续输错密码达到5次触发账号锁定",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "scenario_id": "SC-006-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行登录",
+    "用户使用手机号和密码登录（REQ-005）",
+    "账号当前未被锁定"
+   ],
+   "steps": [
+    "用户进入登录页面",
+    "用户输入正确的手机号",
+    "用户连续5次输入错误的密码并提交登录请求",
+    "观察第5次失败后的账号状态"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "WrongPwd@123"
+    },
+    {
+     "name": "连续输错次数",
+     "value": "5"
+    }
+   ],
+   "expected_result": "连续输错密码达到5次时，账号被锁定30分钟（锁定起算时间待确认：从第5次失败开始计算还是从最后一次失败开始计算）",
+   "certainty": "to_confirm",
+   "notes": "锁定起算点为需求开放问题，核心结论（触发锁定）明确，但锁定起算时间无法确定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-055",
+   "title": "连续输错密码4次未达到锁定阈值",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行登录",
+    "账号当前未被锁定"
+   ],
+   "steps": [
+    "用户进入登录页面",
+    "用户输入正确的手机号",
+    "用户连续4次输入错误的密码并提交登录请求",
+    "观察第4次失败后的账号状态"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "WrongPwd@123"
+    },
+    {
+     "name": "连续输错次数",
+     "value": "4"
+    }
+   ],
+   "expected_result": "账号未被锁定，用户仍可继续尝试登录（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "阈值下边界，未达到5次不触发锁定，核心结论由需求确定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-056",
+   "title": "连续输错密码恰好5次触发锁定",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户正在进行登录",
+    "账号当前未被锁定"
+   ],
+   "steps": [
+    "用户进入登录页面",
+    "用户输入正确的手机号",
+    "用户连续5次输入错误的密码并提交登录请求",
+    "观察第5次失败后的账号状态"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "WrongPwd@123"
+    },
+    {
+     "name": "连续输错次数",
+     "value": "5"
+    }
+   ],
+   "expected_result": "账号被锁定30分钟（锁定起算时间待确认：从第5次失败开始计算还是从最后一次失败开始计算）",
+   "certainty": "to_confirm",
+   "notes": "阈值上边界，触发锁定明确，但锁定起算时间无法确定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-057",
+   "title": "用户未处于登录流程中无法触发连续输错密码计数",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户未正在进行登录",
+    "不存在有效的登录尝试会话"
+   ],
+   "steps": [
+    "在无有效登录会话的情况下尝试触发密码校验计数",
+    "观察系统是否执行连续输错密码锁定逻辑"
+   ],
+   "test_data": [
+    {
+     "name": "登录会话状态",
+     "value": "无有效登录会话"
+    }
+   ],
+   "expected_result": "系统不执行连续输错密码锁定逻辑，应被拒绝或给出相应提示（具体提示待确认）",
+   "certainty": "to_confirm",
+   "notes": "不满足前置条件，系统具体行为需求未明确规定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-058",
+   "title": "账号锁定期内再次尝试登录被拒绝",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-05",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "账号已因连续输错密码达到5次被锁定",
+    "距锁定触发时间不足30分钟"
+   ],
+   "steps": [
+    "用户在锁定期内进入登录页面",
+    "用户输入正确的手机号和正确的密码",
+    "提交登录请求",
+    "观察登录结果与账号锁定状态"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "正确密码",
+     "value": "CorrectPwd@123"
+    },
+    {
+     "name": "距锁定触发时间",
+     "value": "10分钟"
+    }
+   ],
+   "expected_result": "登录被拒绝，账号仍处于锁定状态（锁定期间用户尝试登录时系统应如何提示待确认；锁定是否自动解除待确认）",
+   "certainty": "to_confirm",
+   "notes": "锁定期间提示与是否自动解除为需求开放问题",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-059",
+   "title": "账号锁定30分钟期满后尝试登录",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-06",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "账号曾因连续输错密码达到5次被锁定",
+    "距锁定触发时间已达到或超过30分钟"
+   ],
+   "steps": [
+    "用户在锁定满30分钟后进入登录页面",
+    "用户输入正确的手机号和正确的密码",
+    "提交登录请求",
+    "观察登录结果与账号锁定状态"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "正确密码",
+     "value": "CorrectPwd@123"
+    },
+    {
+     "name": "距锁定触发时间",
+     "value": "30分钟"
+    }
+   ],
+   "expected_result": "账号锁定自动解除，用户可正常登录（锁定是否自动解除待确认；锁定起算时间待确认）",
+   "certainty": "to_confirm",
+   "notes": "锁定是否自动解除及起算点为需求开放问题",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-060",
+   "title": "连续输错过程中出现成功登录后再次输错密码验证连续口径",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "scenario_id": "SC-006-07",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行登录",
+    "账号当前未被锁定"
+   ],
+   "steps": [
+    "用户输入正确的手机号",
+    "用户连续3次输入错误的密码并提交登录请求",
+    "用户第4次输入正确的密码并登录成功（REQ-005）",
+    "用户退出登录后再次输入错误的密码2次并提交登录请求",
+    "观察账号是否被锁定"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "WrongPwd@123"
+    },
+    {
+     "name": "正确密码",
+     "value": "CorrectPwd@123"
+    },
+    {
+     "name": "成功登录前输错次数",
+     "value": "3"
+    },
+    {
+     "name": "成功登录后输错次数",
+     "value": "2"
+    }
+   ],
+   "expected_result": "待确认：成功登录后连续输错密码计数是否重置；若重置则累计未达5次不锁定，若不重置则累计达到5次触发锁定（“连续”是否指中间没有成功登录待确认）",
+   "certainty": "to_confirm",
+   "notes": "“连续”口径为需求开放问题，核心结论无法确定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-061",
+   "title": "触发锁定后继续输错密码验证锁定状态与计数行为",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行登录",
+    "连续输错密码已达到5次并触发锁定"
+   ],
+   "steps": [
+    "用户在锁定期内继续输入错误的密码并提交登录请求",
+    "观察账号锁定状态与登录结果"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "WrongPwd@123"
+    },
+    {
+     "name": "锁定期内继续输错次数",
+     "value": "1"
+    }
+   ],
+   "expected_result": "账号保持锁定状态，登录被拒绝（锁定期间提示待确认；锁定是否自动解除待确认；锁定起算时间待确认）",
+   "certainty": "to_confirm",
+   "notes": "锁定期间提示、是否自动解除及起算点为需求开放问题",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-062",
+   "title": "连续输错密码达到5次后第6次输错验证锁定与计数",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "用户正在进行登录",
+    "账号当前未被锁定"
+   ],
+   "steps": [
+    "用户输入正确的手机号",
+    "用户连续6次输入错误的密码并提交登录请求",
+    "观察第6次失败后的账号状态与锁定行为"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "WrongPwd@123"
+    },
+    {
+     "name": "连续输错次数",
+     "value": "6"
+    }
+   ],
+   "expected_result": "账号保持锁定状态，登录被拒绝（锁定起算时间与锁定期间提示待确认）",
+   "certainty": "to_confirm",
+   "notes": "验证超过阈值后锁定状态是否持续，覆盖阈值上边界之外的行为",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-063",
+   "title": "锁定30分钟后再次连续输错密码验证计数是否重置",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "账号曾因连续输错密码达到5次被锁定",
+    "距锁定触发时间已达到或超过30分钟"
+   ],
+   "steps": [
+    "用户在锁定满30分钟后输入正确的手机号和错误的密码并提交登录请求",
+    "观察账号是否重新开始计数以及是否再次触发锁定"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "WrongPwd@123"
+    },
+    {
+     "name": "距锁定触发时间",
+     "value": "30分钟"
+    }
+   ],
+   "expected_result": "待确认：锁定解除后连续输错密码计数是否重置；若重置则本次失败不触发锁定，若不重置则可能立即再次触发锁定",
+   "certainty": "to_confirm",
+   "notes": "覆盖锁定解除后计数重置这一需求开放问题，与 C6（正确密码登录）输入不同",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-064",
+   "title": "已注册用户使用有效验证码且新密码与旧密码不同时重置密码成功",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码",
+    "用户已获取有效的手机验证码"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入手机号并获取手机验证码",
+    "输入正确的手机验证码",
+    "输入与旧密码不同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "123456"
+    },
+    {
+     "name": "新密码",
+     "value": "NewPass123"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "密码重置成功，用户可使用新密码登录。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-065",
+   "title": "手机验证码为空时提交重置密码请求",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-02",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "不输入手机验证码（留空）",
+    "输入与旧密码不同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": ""
+    },
+    {
+     "name": "新密码",
+     "value": "NewPass123"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未规定验证码为空时的具体提示文案与错误码。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-066",
+   "title": "新密码为空时提交重置密码请求",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-03",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码",
+    "用户已获取有效的手机验证码"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入正确的手机验证码",
+    "不输入新密码（留空）",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "123456"
+    },
+    {
+     "name": "新密码",
+     "value": ""
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未规定新密码为空时的具体提示文案与错误码。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-067",
+   "title": "新密码与旧密码相同时提交重置密码请求",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-04",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码",
+    "用户已获取有效的手机验证码"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入正确的手机验证码",
+    "输入与旧密码相同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "123456"
+    },
+    {
+     "name": "新密码",
+     "value": "OldPass456"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求明确新密码不能与旧密码相同，但未规定具体提示文案与错误码。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-068",
+   "title": "未注册用户尝试通过手机验证码重置密码",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户未注册",
+    "用户能够接收手机验证码"
+   ],
+   "steps": [
+    "未注册用户进入重置密码页面",
+    "输入手机号并尝试获取手机验证码",
+    "输入手机验证码",
+    "输入与旧密码不同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "123456"
+    },
+    {
+     "name": "新密码",
+     "value": "NewPass123"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确规定重置密码是否需验证手机号已注册。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-069",
+   "title": "用户无法接收手机验证码时尝试重置密码",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "用户无法接收手机验证码（如手机丢失、信号问题）"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入手机号并尝试获取手机验证码",
+    "因无法接收验证码，未输入或输入无效验证码",
+    "输入与旧密码不同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "000000"
+    },
+    {
+     "name": "新密码",
+     "value": "NewPass123"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未规定用户无法接收验证码时的具体处理方式。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-070",
+   "title": "验证码错误且新密码与旧密码相同时提交重置密码请求",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-07",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入错误的手机验证码",
+    "输入与旧密码相同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "999999"
+    },
+    {
+     "name": "新密码",
+     "value": "OldPass456"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未规定验证码错误且新密码与旧密码相同时的具体提示文案与错误码。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-071",
+   "title": "验证码正确且新密码与旧密码不同但新密码不满足注册密码复杂度要求时提交重置密码请求",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码",
+    "用户已获取有效的手机验证码"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入正确的手机验证码",
+    "输入与旧密码不同但不满足注册密码复杂度要求的新密码（如长度不足8位或未同时包含字母和数字）",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "123456"
+    },
+    {
+     "name": "新密码",
+     "value": "abc"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未规定重置密码时新密码是否必须满足注册密码的复杂度要求。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-072",
+   "title": "使用错误验证码且新密码与旧密码不同时提交重置密码请求",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入错误的手机验证码",
+    "输入与旧密码不同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "999999"
+    },
+    {
+     "name": "新密码",
+     "value": "NewPass123"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求要求验证码正确才可重置，验证码错误属于核心异常路径，现有用例仅覆盖验证码错误与新密码相同的组合场景。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-073",
+   "title": "使用已过期的验证码且新密码与旧密码不同时提交重置密码请求",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已注册",
+    "用户能够接收手机验证码",
+    "用户持有的验证码已过期"
+   ],
+   "steps": [
+    "用户进入重置密码页面",
+    "输入已过期的手机验证码",
+    "输入与旧密码不同的新密码",
+    "提交重置密码请求"
+   ],
+   "test_data": [
+    {
+     "name": "手机验证码",
+     "value": "已过期的验证码"
+    },
+    {
+     "name": "新密码",
+     "value": "NewPass123"
+    },
+    {
+     "name": "旧密码",
+     "value": "OldPass456"
+    }
+   ],
+   "expected_result": "系统拒绝重置密码请求，密码保持不变（提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求要求验证码正确才可重置，验证码过期属于核心异常路径，现有用例未覆盖。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-074",
+   "title": "用户按REQ-002规则设置合规密码完成注册后，检查系统存储的密码记录是否为非明文形式",
+   "requirement_ids": [
+    "REQ-008",
+    "REQ-002"
+   ],
+   "scenario_id": "SC-008-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "系统已部署并可访问用户注册功能",
+    "用户使用未被注册的11位手机号注册（REQ-001）",
+    "用户设置的密码符合REQ-002规则（8-20位，同时包含字母和数字）"
+   ],
+   "steps": [
+    "使用未被注册的11位手机号发起注册请求",
+    "提交符合REQ-002规则的密码完成注册",
+    "注册成功后，直接读取系统密码存储介质中的对应用户密码记录",
+    "比对存储记录内容与用户提交的原始明文密码"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "注册密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "密码长度",
+     "value": "8位"
+    },
+    {
+     "name": "密码组成",
+     "value": "字母+数字"
+    }
+   ],
+   "expected_result": "注册成功；存储介质中不出现该密码的明文“Abcd1234”。但“安全存储”的具体标准（加密算法、是否加盐、哈希算法）未在需求中定义，无法判定实际存储方式是否满足安全要求（存储形式待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求仅明确“安全存储”约束，open_questions指出加密算法、加盐、哈希算法标准未定义。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-075",
+   "title": "用户通过手机验证码重置密码（REQ-007）后，检查新密码在存储中的保存形式是否同样为非明文",
+   "requirement_ids": [
+    "REQ-008",
+    "REQ-007"
+   ],
+   "scenario_id": "SC-008-02",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册且账号处于正常状态",
+    "用户可通过手机验证码完成身份验证（REQ-007）",
+    "新密码符合REQ-002规则且与旧密码不同"
+   ],
+   "steps": [
+    "用户发起密码重置请求并通过手机验证码验证身份",
+    "提交符合REQ-002规则的新密码完成重置",
+    "重置成功后，直接读取系统密码存储介质中的对应用户密码记录",
+    "比对存储记录内容与新密码明文"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138001"
+    },
+    {
+     "name": "旧密码",
+     "value": "Old12345"
+    },
+    {
+     "name": "新密码",
+     "value": "New67890"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    }
+   ],
+   "expected_result": "密码重置成功；存储介质中不出现新密码的明文“New67890”。但“安全存储”的具体标准未定义，无法验证更新后的存储是否合规（存储形式待确认）。",
+   "certainty": "to_confirm",
+   "notes": "REQ-007规定密码重置流程，REQ-008要求安全存储，但安全存储标准缺失。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-076",
+   "title": "对同一密码在存储中的可读性进行等价类验证：直接读取存储记录，判断是否可还原出原始明文",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-03",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "系统中存在已注册用户，其密码为已知明文值",
+    "测试人员具备直接访问密码存储记录（数据库/文件）的权限"
+   ],
+   "steps": [
+    "确认已注册用户的已知明文密码值",
+    "直接访问并读取该用户在密码存储介质中的记录",
+    "判断存储记录中是否直接呈现该已知明文密码",
+    "尝试从存储记录还原原始明文密码"
+   ],
+   "test_data": [
+    {
+     "name": "已注册用户手机号",
+     "value": "13800138002"
+    },
+    {
+     "name": "已知明文密码",
+     "value": "Test1234"
+    },
+    {
+     "name": "存储访问方式",
+     "value": "直接读取数据库用户表密码字段"
+    }
+   ],
+   "expected_result": "存储记录中不应直接呈现该已知明文密码“Test1234”。但需求未规定可接受的存储形式（哈希、加盐哈希、加密等），无法判定何种存储形式才算“安全存储”（存储形式待确认）。",
+   "certainty": "to_confirm",
+   "notes": "expected_behavior为inferred，open_questions指出加密/加盐/哈希标准未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-077",
+   "title": "验证“不以明文保存”这一业务约束在注册与重置两条写入路径上是否一致执行",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-04",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "系统注册功能与密码重置功能均可正常使用",
+    "测试人员具备直接访问密码存储记录的权限"
+   ],
+   "steps": [
+    "路径一：新用户注册并写入密码，读取存储记录",
+    "路径二：已有用户重置密码并写入新密码，读取存储记录",
+    "分别检查两条路径写入的存储内容是否包含明文密码",
+    "比对两条路径的存储处理方式是否一致"
+   ],
+   "test_data": [
+    {
+     "name": "注册路径手机号",
+     "value": "13800138003"
+    },
+    {
+     "name": "注册路径密码",
+     "value": "Reg12345"
+    },
+    {
+     "name": "重置路径手机号",
+     "value": "13800138004"
+    },
+    {
+     "name": "重置路径新密码",
+     "value": "Reset6789"
+    }
+   ],
+   "expected_result": "两条写入路径均应满足“不以明文保存”的约束，存储记录中不出现“Reg12345”和“Reset6789”的明文。但需求未定义统一的存储标准，无法判定两条路径是否采用了符合安全要求的存储方式，也无法判定是否一致（存储标准与一致性待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未定义统一存储标准，无法判定两条路径是否一致。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-078",
+   "title": "检查系统是否存在以明文形式记录密码的异常路径（如日志、调试输出、异常堆栈）",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "系统日志、调试输出、异常信息可被采集和查看",
+    "用户可执行注册或登录操作"
+   ],
+   "steps": [
+    "用户执行注册操作，提交密码“Log12345”",
+    "用户执行登录操作，提交密码“Log12345”",
+    "检查系统日志、调试输出、异常堆栈中是否包含密码明文“Log12345”",
+    "检查异常场景（如登录失败）产生的输出中是否包含密码明文"
+   ],
+   "test_data": [
+    {
+     "name": "注册/登录手机号",
+     "value": "13800138005"
+    },
+    {
+     "name": "密码",
+     "value": "Log12345"
+    },
+    {
+     "name": "检查对象",
+     "value": "系统日志、调试输出、异常堆栈"
+    }
+   ],
+   "expected_result": "系统不应在任何日志或输出中以明文形式暴露密码“Log12345”。但需求仅要求“安全存储”，未明确禁止日志明文输出，该预期行为需需求方确认。",
+   "certainty": "to_confirm",
+   "notes": "需求未提及日志/输出中的密码处理，该预期行为需需求方确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-079",
+   "title": "多条件组合：不同密码复杂度（符合REQ-002的合规密码与不合规密码被拒绝后）在存储中的处理是否均满足安全存储要求",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-06",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "系统注册功能可正常使用",
+    "测试人员具备直接访问密码存储记录的权限"
+   ],
+   "steps": [
+    "条件一：提交符合REQ-002规则的密码“Combo123”并注册成功，读取存储记录",
+    "条件二：提交不符合REQ-002规则的密码“12345678”（纯数字）被系统拒绝，读取存储记录",
+    "分别检查两种情况下系统是否产生任何密码存储记录",
+    "比对两种情况下的存储处理结果"
+   ],
+   "test_data": [
+    {
+     "name": "合规密码",
+     "value": "Combo123"
+    },
+    {
+     "name": "不合规密码",
+     "value": "12345678"
+    },
+    {
+     "name": "不合规原因",
+     "value": "纯数字，不含字母，不符合REQ-002"
+    }
+   ],
+   "expected_result": "注册成功的密码“Combo123”应以安全方式存储，存储记录中不出现明文；被拒绝的密码“12345678”不应被持久化存储。但“安全存储”标准未定义，且需求未明确说明被拒绝密码的存储处理，需需求方确认。",
+   "certainty": "to_confirm",
+   "notes": "REQ-002规定密码复杂度，REQ-008要求安全存储，但安全存储标准及被拒绝密码的存储处理均未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": {
+  "total_requirements": 8,
+  "covered_requirements": 8,
+  "fully_covered_requirements": 8,
+  "uncovered_requirements": [],
+  "partial_requirements": [],
+  "coverage_rate": 100.0,
+  "type_coverage_rate": 100.0,
+  "total_cases": 79,
+  "valid_cases": 78,
+  "duplicate_cases": 1,
+  "to_confirm_cases": 41,
+  "type_distribution": {
+   "normal": 10,
+   "boundary": 20,
+   "exception": 23,
+   "business_rule": 13,
+   "combination": 12
+  },
+  "source_distribution": {
+   "generated": 71,
+   "review": 7
+  },
+  "items": [
+   {
+    "requirement_id": "REQ-001",
+    "title": "手机号注册",
+    "case_ids": [
+     "TC-001",
+     "TC-002",
+     "TC-003",
+     "TC-004",
+     "TC-005",
+     "TC-006",
+     "TC-007",
+     "TC-008",
+     "TC-009"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-002",
+    "title": "设置注册密码",
+    "case_ids": [
+     "TC-010",
+     "TC-011",
+     "TC-012",
+     "TC-013",
+     "TC-014",
+     "TC-015",
+     "TC-016",
+     "TC-017",
+     "TC-018",
+     "TC-019",
+     "TC-020",
+     "TC-021",
+     "TC-022",
+     "TC-051",
+     "TC-052",
+     "TC-074"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-003",
+    "title": "短信验证码校验",
+    "case_ids": [
+     "TC-023",
+     "TC-024",
+     "TC-025",
+     "TC-026",
+     "TC-027",
+     "TC-028",
+     "TC-029",
+     "TC-030",
+     "TC-031"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-004",
+    "title": "用户名规则",
+    "case_ids": [
+     "TC-032",
+     "TC-033",
+     "TC-034",
+     "TC-035",
+     "TC-036",
+     "TC-037",
+     "TC-038",
+     "TC-039",
+     "TC-040",
+     "TC-041"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-005",
+    "title": "手机号密码登录",
+    "case_ids": [
+     "TC-043",
+     "TC-044",
+     "TC-045",
+     "TC-046",
+     "TC-047",
+     "TC-048",
+     "TC-049",
+     "TC-050",
+     "TC-051",
+     "TC-052",
+     "TC-053",
+     "TC-054",
+     "TC-060"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-006",
+    "title": "连续输错密码锁定",
+    "case_ids": [
+     "TC-054",
+     "TC-055",
+     "TC-056",
+     "TC-057",
+     "TC-058",
+     "TC-059",
+     "TC-060",
+     "TC-061",
+     "TC-062",
+     "TC-063"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-007",
+    "title": "验证码重置密码",
+    "case_ids": [
+     "TC-030",
+     "TC-064",
+     "TC-065",
+     "TC-066",
+     "TC-067",
+     "TC-068",
+     "TC-069",
+     "TC-070",
+     "TC-071",
+     "TC-072",
+     "TC-073",
+     "TC-075"
+    ],
+    "covered_types": [
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-008",
+    "title": "密码安全存储",
+    "case_ids": [
+     "TC-074",
+     "TC-075",
+     "TC-076",
+     "TC-077",
+     "TC-078",
+     "TC-079"
+    ],
+    "covered_types": [
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal"
+    ],
+    "missing_types": [],
+    "status": "full"
+   }
+  ]
+ },
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "analysis": 15.28,
+  "quality_check": 11.47,
+  "generation": 92.67,
+  "coverage_feedback": 0.0
+ },
+ "total_seconds": 119.43,
+ "llm_calls": [
+  {
+   "stage": "analysis",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1557,
+   "completion_tokens": 2962,
+   "latency_ms": 15274,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "quality",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2984,
+   "completion_tokens": 1861,
+   "latency_ms": 11463,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1675,
+   "completion_tokens": 1356,
+   "latency_ms": 9528,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1670,
+   "completion_tokens": 1980,
+   "latency_ms": 10935,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1708,
+   "completion_tokens": 1540,
+   "latency_ms": 12567,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1603,
+   "completion_tokens": 1609,
+   "latency_ms": 9134,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1739,
+   "completion_tokens": 1848,
+   "latency_ms": 12248,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1778,
+   "completion_tokens": 1603,
+   "latency_ms": 29792,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2617,
+   "completion_tokens": 1582,
+   "latency_ms": 9549,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1672,
+   "completion_tokens": 1437,
+   "latency_ms": 23026,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1347,
+   "completion_tokens": 1426,
+   "latency_ms": 15948,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2519,
+   "completion_tokens": 1384,
+   "latency_ms": 10297,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3312,
+   "completion_tokens": 1927,
+   "latency_ms": 14897,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2797,
+   "completion_tokens": 1944,
+   "latency_ms": 9893,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2651,
+   "completion_tokens": 1677,
+   "latency_ms": 12383,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2754,
+   "completion_tokens": 1269,
+   "latency_ms": 11724,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2499,
+   "completion_tokens": 1522,
+   "latency_ms": 9239,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3237,
+   "completion_tokens": 266,
+   "latency_ms": 1554,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2865,
+   "completion_tokens": 443,
+   "latency_ms": 12179,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3245,
+   "completion_tokens": 379,
+   "latency_ms": 4705,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2952,
+   "completion_tokens": 831,
+   "latency_ms": 5401,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2595,
+   "completion_tokens": 533,
+   "latency_ms": 10912,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2541,
+   "completion_tokens": 188,
+   "latency_ms": 4419,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2845,
+   "completion_tokens": 740,
+   "latency_ms": 8872,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2407,
+   "completion_tokens": 1797,
+   "latency_ms": 24750,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2931,
+   "completion_tokens": 208,
+   "latency_ms": 19891,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

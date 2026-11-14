@@ -18,7 +18,6 @@ frontend/dist/
 # runtime data
 data/
 *.db
-experiments/results/*/raw/
 
 # os / editor
 .DS_Store

@@ -1,0 +1,1149 @@
+{
+ "options": {
+  "use_structuring": false,
+  "use_quality_check": false,
+  "use_review": false,
+  "use_coverage_feedback": false,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": null,
+ "source_verified": {},
+ "issues": [],
+ "scenarios": [],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "使用合法手机号、密码、验证码和用户名完成注册",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "短信验证码服务可用",
+    "手机号 13800138000 未被注册过"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138000",
+    "输入密码 Abcd1234",
+    "点击获取短信验证码",
+    "输入收到的 6 位验证码",
+    "输入用户名 张三",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册成功，系统创建新用户账号并提示注册成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "手机号长度不足 11 位时注册失败",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 1380013800",
+    "输入合法密码、验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "1380013800"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示手机号必须为 11 位数字",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "手机号包含非数字字符时注册失败",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 1380013800a",
+    "输入合法密码、验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "1380013800a"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示手机号必须为 11 位数字",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "使用已注册手机号注册失败",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "手机号 13800138000 已被注册"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入已注册手机号 13800138000",
+    "输入合法密码、验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示该手机号已被注册",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "密码长度为 8 位且包含字母和数字时注册成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "手机号 13800138001 未被注册过"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138001",
+    "输入密码 Abcd1234",
+    "输入验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138001"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "密码长度为 20 位且包含字母和数字时注册成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "手机号 13800138002 未被注册过"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138002",
+    "输入密码 Abcd1234567890123456",
+    "输入验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138002"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234567890123456"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "密码长度为 7 位时注册失败",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138003",
+    "输入密码 Abcd123",
+    "输入验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138003"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd123"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示密码长度必须为 8-20 位",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "密码长度为 21 位时注册失败",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138004",
+    "输入密码 Abcd12345678901234567",
+    "输入验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138004"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd12345678901234567"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示密码长度必须为 8-20 位",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "密码仅包含字母时注册失败",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138005",
+    "输入密码 Abcdefgh",
+    "输入验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138005"
+    },
+    {
+     "name": "密码",
+     "value": "Abcdefgh"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示密码必须同时包含字母和数字",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "密码仅包含数字时注册失败",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138006",
+    "输入密码 12345678",
+    "输入验证码和用户名",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138006"
+    },
+    {
+     "name": "密码",
+     "value": "12345678"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示密码必须同时包含字母和数字",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "使用 5 分钟内有效的短信验证码注册成功",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "手机号 13800138007 未被注册过",
+    "已获取短信验证码且未超过 5 分钟"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138007",
+    "输入合法密码和用户名",
+    "输入 5 分钟内收到的验证码",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138007"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "使用超过 5 分钟的短信验证码注册失败",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "手机号 13800138008 未被注册过",
+    "已获取短信验证码且已超过 5 分钟"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138008",
+    "输入合法密码和用户名",
+    "输入已超过 5 分钟的验证码",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138008"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示验证码已过期",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "使用错误短信验证码注册失败",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "手机号 13800138009 未被注册过"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138009",
+    "输入合法密码和用户名",
+    "输入错误的验证码 000000",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138009"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "000000"
+    },
+    {
+     "name": "用户名",
+     "value": "张三"
+    }
+   ],
+   "expected_result": "注册失败，提示验证码错误",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "用户名长度为 2 个字符时注册成功",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "手机号 13800138010 未被注册过"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138010",
+    "输入合法密码和验证码",
+    "输入用户名 ab",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138010"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "ab"
+    }
+   ],
+   "expected_result": "注册成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "用户名长度为 16 个字符时注册成功",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "系统可正常访问注册页面",
+    "手机号 13800138011 未被注册过"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138011",
+    "输入合法密码和验证码",
+    "输入用户名 abcdefghijklmnop",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138011"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "abcdefghijklmnop"
+    }
+   ],
+   "expected_result": "注册成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-016",
+   "title": "用户名长度为 1 个字符时注册失败",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138012",
+    "输入合法密码和验证码",
+    "输入用户名 a",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138012"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "a"
+    }
+   ],
+   "expected_result": "注册失败，提示用户名长度必须为 2-16 个字符",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-017",
+   "title": "用户名长度为 17 个字符时注册失败",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138013",
+    "输入合法密码和验证码",
+    "输入用户名 abcdefghijklmnopq",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138013"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "abcdefghijklmnopq"
+    }
+   ],
+   "expected_result": "注册失败，提示用户名长度必须为 2-16 个字符",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-018",
+   "title": "用户名包含特殊字符时注册失败",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "系统可正常访问注册页面"
+   ],
+   "steps": [
+    "打开注册页面",
+    "输入手机号 13800138014",
+    "输入合法密码和验证码",
+    "输入用户名 ab@#",
+    "点击注册按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138014"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "用户名",
+     "value": "ab@#"
+    }
+   ],
+   "expected_result": "注册失败，提示用户名不能包含特殊字符",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-019",
+   "title": "使用正确手机号和密码登录成功并跳转首页",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册且账号未被锁定"
+   ],
+   "steps": [
+    "打开登录页面",
+    "输入手机号 13800138000",
+    "输入密码 Abcd1234",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录成功，页面跳转到首页",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-020",
+   "title": "使用错误密码登录失败",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册且账号未被锁定"
+   ],
+   "steps": [
+    "打开登录页面",
+    "输入手机号 13800138000",
+    "输入错误密码 Wrong1234",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Wrong1234"
+    }
+   ],
+   "expected_result": "登录失败，提示手机号或密码错误",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-021",
+   "title": "连续输错密码 5 次后账号锁定 30 分钟",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册且账号未被锁定"
+   ],
+   "steps": [
+    "打开登录页面",
+    "连续 5 次输入手机号 13800138000 和错误密码 Wrong1234",
+    "第 6 次输入正确密码 Abcd1234 尝试登录"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "错误密码",
+     "value": "Wrong1234"
+    },
+    {
+     "name": "正确密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "第 5 次输错后账号被锁定 30 分钟，第 6 次即使密码正确也登录失败并提示账号已锁定",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-022",
+   "title": "账号锁定 30 分钟后可正常登录",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "账号因连续输错密码 5 次已被锁定",
+    "距锁定时间已超过 30 分钟"
+   ],
+   "steps": [
+    "打开登录页面",
+    "输入手机号 13800138000",
+    "输入正确密码 Abcd1234",
+    "点击登录按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "登录成功，页面跳转到首页",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-023",
+   "title": "通过手机验证码重置密码成功",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "手机号 13800138000 可接收短信验证码"
+   ],
+   "steps": [
+    "打开重置密码页面",
+    "输入手机号 13800138000",
+    "获取并输入短信验证码",
+    "输入新密码 Newpass123",
+    "确认新密码 Newpass123",
+    "点击提交按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "新密码",
+     "value": "Newpass123"
+    }
+   ],
+   "expected_result": "密码重置成功，可使用新密码登录",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-024",
+   "title": "新密码与旧密码相同时重置失败",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "旧密码为 Abcd1234"
+   ],
+   "steps": [
+    "打开重置密码页面",
+    "输入手机号 13800138000",
+    "获取并输入短信验证码",
+    "输入新密码 Abcd1234",
+    "确认新密码 Abcd1234",
+    "点击提交按钮"
+   ],
+   "test_data": [
+    {
+     "name": "手机号",
+     "value": "13800138000"
+    },
+    {
+     "name": "验证码",
+     "value": "123456"
+    },
+    {
+     "name": "新密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "重置失败，提示新密码不能与旧密码相同",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-025",
+   "title": "密码以安全方式存储",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册",
+    "可访问数据库或存储层"
+   ],
+   "steps": [
+    "查询数据库中该用户的密码存储字段",
+    "检查存储内容是否为明文密码"
+   ],
+   "test_data": [
+    {
+     "name": "用户密码",
+     "value": "Abcd1234"
+    }
+   ],
+   "expected_result": "数据库中不存储明文密码，密码以加密或哈希等安全方式存储",
+   "certainty": "to_confirm",
+   "notes": "具体加密或哈希算法未在需求中明确，需人工确认存储方案",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": null,
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "direct_generation": 19.63
+ },
+ "total_seconds": 19.63,
+ "llm_calls": [
+  {
+   "stage": "direct",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 727,
+   "completion_tokens": 4042,
+   "latency_ms": 19621,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

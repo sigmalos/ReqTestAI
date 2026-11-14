@@ -1,0 +1,373 @@
+{
+ "metrics": {
+  "total_cases": 30,
+  "valid_cases": 30,
+  "case_validity": 100.0,
+  "requirement_coverage": 100.0,
+  "test_point_coverage": 89.47,
+  "duplicate_rate": 0.0,
+  "to_confirm_rate": 26.67,
+  "uncovered_reference_requirements": [],
+  "uncovered_test_points": [
+   "R1-P3",
+   "R6-P3"
+  ],
+  "test_point_coverage_by_type": {
+   "normal": 80.0,
+   "boundary": 100.0,
+   "business_rule": 100.0,
+   "combination": 0.0,
+   "exception": 100.0
+  },
+  "design_seconds": 36.9,
+  "llm_calls": 1,
+  "llm_attempts": 1,
+  "llm_failed": 0,
+  "llm_prompt_tokens": 716,
+  "llm_completion_tokens": 6926,
+  "llm_latency_s": 36.88,
+  "feedback_rounds": 0,
+  "judge_calls": {
+   "calls": 2,
+   "attempts": 2,
+   "failed": 0,
+   "prompt_tokens": 6344,
+   "completion_tokens": 2259,
+   "latency_s": 60.87
+  }
+ },
+ "judgments": {
+  "cases": [
+   {
+    "case_id": "TC-001",
+    "valid": true,
+    "reason": "时间段内选课成功，与R1一致，步骤和预期明确可判定",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-002",
+    "valid": true,
+    "reason": "时间段结束后选课被拒绝，符合R1-P2；提示文案为对拒绝行为的合理描述",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-003",
+    "valid": true,
+    "reason": "开始边界时刻的预期（成功）需求未明确规定，但已标记待确认，视为有效",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-004",
+    "valid": true,
+    "reason": "结束边界时刻的预期（成功）需求未明确规定，但已标记待确认，视为有效",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-005",
+    "valid": true,
+    "reason": "容量-1时选课成功，符合R2-P1，数据明确",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-006",
+    "valid": true,
+    "reason": "容量满时选课被拒绝，符合R2-P2",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-007",
+    "valid": true,
+    "reason": "与TC-005内容重复但本身有效，验证容量-1边界选课成功",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-008",
+    "valid": true,
+    "reason": "选课达到12学分下限边界，选课成功可由R3支持（不少于12即12合规）",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-009",
+    "valid": true,
+    "reason": "低于12学分时被拒绝或提示，符合R3-P3；具体提示文案已标记待确认",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-010",
+    "valid": true,
+    "reason": "选课后总学分恰为25，符合R3-P1边界",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-011",
+    "valid": true,
+    "reason": "超过25学分被拒绝，符合R3-P2；提示文案为对拒绝行为的合理描述",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-012",
+    "valid": true,
+    "reason": "12-25之间正常选课，符合R3学分范围规则，预期可判定，但无完全对应的参考测试点",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-013",
+    "valid": true,
+    "reason": "时间不冲突的课程可选，符合R4-P2",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-014",
+    "valid": true,
+    "reason": "时间完全重叠被拒绝，符合R4-P1",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-015",
+    "valid": true,
+    "reason": "部分时间重叠（第2节重叠）被拒绝，符合R4-P1，输入明确",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-016",
+    "valid": true,
+    "reason": "先修条件已满足时选课成功，与需求5一致，步骤与预期明确可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-017",
+    "valid": true,
+    "reason": "未修完先修课程时选课被拒绝，符合需求5，预期结果具体且可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-018",
+    "valid": true,
+    "reason": "先修课成绩不合格属于需求未明确规定的情形，但已标记待确认，视为有效；具体测试点无完全对应",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-019",
+    "valid": true,
+    "reason": "开课后第10天（两周内）退课成功且名额释放，符合需求6",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-020",
+    "valid": true,
+    "reason": "开课超过两周（第15天）退课被拒绝，符合需求6",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-021",
+    "valid": true,
+    "reason": "第14天是否算'两周内'边界情况需求未明确规定，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-022",
+    "valid": true,
+    "reason": "9人时课程进入可能被取消状态，与需求7'可能被取消'措辞一致且已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-023",
+    "valid": true,
+    "reason": "10人时课程正常开设，对应R7-P2；需求表述为'少于10人可能取消'，预期已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-024",
+    "valid": true,
+    "reason": "任课教师查看所授课程学生名单成功，符合需求8，步骤与预期明确",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-025",
+    "valid": true,
+    "reason": "非任课教师访问被拒绝符合需求8的权限语义，具体拒绝提示需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P2"
+    ]
+   },
+   {
+    "case_id": "TC-026",
+    "valid": true,
+    "reason": "多条件满足时选课成功，覆盖R1时间段、R4不冲突、R5先修满足，预期人数与学分变化可判定",
+    "requirement_ids": [
+     "R1",
+     "R4",
+     "R5"
+    ],
+    "test_points": [
+     "R1-P1",
+     "R4-P2",
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-027",
+    "valid": true,
+    "reason": "容量已满时选课失败，符合需求2，输入与预期明确",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-028",
+    "valid": true,
+    "reason": "选课后总学分26超过25被拒绝，符合需求3，可判定",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-029",
+    "valid": true,
+    "reason": "上课时间完全冲突时选课失败，符合需求4，可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-030",
+    "valid": true,
+    "reason": "未满足先修课程时选课失败，符合需求5，可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   }
+  ],
+  "extraction": null,
+  "issues": null
+ }
+}

@@ -1,0 +1,898 @@
+{
+ "options": {
+  "use_structuring": false,
+  "use_quality_check": false,
+  "use_review": false,
+  "use_coverage_feedback": false,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": null,
+ "source_verified": {},
+ "issues": [],
+ "scenarios": [],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "单个商品加入购物车数量为1件",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "商品库存充足"
+   ],
+   "steps": [
+    "进入商品详情页",
+    "选择购买数量为1",
+    "点击加入购物车"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "1"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为1件",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "单个商品加入购物车数量为99件",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "商品库存充足"
+   ],
+   "steps": [
+    "进入商品详情页",
+    "选择购买数量为99",
+    "点击加入购物车"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "99"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为99件",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "单个商品加入购物车数量为0件",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "商品库存充足"
+   ],
+   "steps": [
+    "进入商品详情页",
+    "选择购买数量为0",
+    "点击加入购物车"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "0"
+    }
+   ],
+   "expected_result": "系统拒绝加入购物车，提示购买数量必须在1-99件之间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "单个商品加入购物车数量为100件",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "商品库存充足"
+   ],
+   "steps": [
+    "进入商品详情页",
+    "选择购买数量为100",
+    "点击加入购物车"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "100"
+    }
+   ],
+   "expected_result": "系统拒绝加入购物车，提示购买数量必须在1-99件之间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "正常数量商品加入购物车",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "商品库存充足"
+   ],
+   "steps": [
+    "进入商品详情页",
+    "选择购买数量为50",
+    "点击加入购物车"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "50"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为50件",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "库存充足时提交订单成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品",
+    "商品库存充足"
+   ],
+   "steps": [
+    "进入购物车",
+    "点击结算",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "商品库存",
+     "value": "充足"
+    }
+   ],
+   "expected_result": "订单提交成功，进入待支付状态",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "库存不足时提交订单失败",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品",
+    "商品库存不足"
+   ],
+   "steps": [
+    "进入购物车",
+    "点击结算",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "商品库存",
+     "value": "不足"
+    }
+   ],
+   "expected_result": "订单提交失败，提示库存不足的商品不能下单",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "订单金额满99元免运费",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品"
+   ],
+   "steps": [
+    "进入购物车",
+    "结算金额为99元",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "99元"
+    }
+   ],
+   "expected_result": "订单免运费，运费为0元",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "订单金额低于99元收取10元运费",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品"
+   ],
+   "steps": [
+    "进入购物车",
+    "结算金额为98.99元",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "98.99元"
+    }
+   ],
+   "expected_result": "订单收取10元运费",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "订单金额高于99元免运费",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品"
+   ],
+   "steps": [
+    "进入购物车",
+    "结算金额为100元",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "100元"
+    }
+   ],
+   "expected_result": "订单免运费，运费为0元",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "订单提交后30分钟内完成支付",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "已提交订单"
+   ],
+   "steps": [
+    "在订单提交后30分钟内完成支付"
+   ],
+   "test_data": [
+    {
+     "name": "支付时间",
+     "value": "订单提交后30分钟内"
+    }
+   ],
+   "expected_result": "支付成功，订单状态变为已支付",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "订单提交后超过30分钟未支付自动取消",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "已提交订单"
+   ],
+   "steps": [
+    "订单提交后超过30分钟未支付",
+    "等待系统自动处理"
+   ],
+   "test_data": [
+    {
+     "name": "未支付时长",
+     "value": "超过30分钟"
+    }
+   ],
+   "expected_result": "订单自动取消，订单状态变为已取消",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "订单状态包含待支付",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "已提交订单"
+   ],
+   "steps": [
+    "查看订单状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    }
+   ],
+   "expected_result": "订单状态显示为待支付",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "订单状态包含已支付",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "已支付订单"
+   ],
+   "steps": [
+    "查看订单状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    }
+   ],
+   "expected_result": "订单状态显示为已支付",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "订单状态包含已发货",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "订单已发货"
+   ],
+   "steps": [
+    "查看订单状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    }
+   ],
+   "expected_result": "订单状态显示为已发货",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-016",
+   "title": "订单状态包含已完成",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "订单已完成"
+   ],
+   "steps": [
+    "查看订单状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已完成"
+    }
+   ],
+   "expected_result": "订单状态显示为已完成",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-017",
+   "title": "订单状态包含已取消",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "订单已取消"
+   ],
+   "steps": [
+    "查看订单状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已取消"
+    }
+   ],
+   "expected_result": "订单状态显示为已取消",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-018",
+   "title": "已支付未发货订单申请全额退款",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "订单状态为已支付且未发货"
+   ],
+   "steps": [
+    "进入订单详情",
+    "点击申请退款",
+    "提交退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已支付未发货"
+    }
+   ],
+   "expected_result": "退款申请成功，全额退款",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-019",
+   "title": "已发货订单不能申请全额退款",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "订单状态为已发货"
+   ],
+   "steps": [
+    "进入订单详情",
+    "尝试点击申请退款"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    }
+   ],
+   "expected_result": "系统拒绝退款申请，提示已发货订单不能申请全额退款",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-020",
+   "title": "已发货订单确认收货后7天内申请退货退款",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "订单已发货并确认收货"
+   ],
+   "steps": [
+    "确认收货后第7天",
+    "进入订单详情",
+    "申请退货退款"
+   ],
+   "test_data": [
+    {
+     "name": "确认收货后天数",
+     "value": "7天"
+    }
+   ],
+   "expected_result": "退货退款申请成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-021",
+   "title": "已发货订单确认收货后超过7天不能申请退货退款",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "订单已发货并确认收货"
+   ],
+   "steps": [
+    "确认收货后第8天",
+    "进入订单详情",
+    "尝试申请退货退款"
+   ],
+   "test_data": [
+    {
+     "name": "确认收货后天数",
+     "value": "8天"
+    }
+   ],
+   "expected_result": "系统拒绝退货退款申请，提示已超过7天退货期限",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-022",
+   "title": "已发货订单确认收货后7天内申请退货退款（正常）",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "订单已发货并确认收货"
+   ],
+   "steps": [
+    "确认收货后3天",
+    "进入订单详情",
+    "申请退货退款"
+   ],
+   "test_data": [
+    {
+     "name": "确认收货后天数",
+     "value": "3天"
+    }
+   ],
+   "expected_result": "退货退款申请成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-023",
+   "title": "每个订单只能使用一张优惠券",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品",
+    "用户有多张优惠券"
+   ],
+   "steps": [
+    "进入结算页",
+    "选择使用一张优惠券",
+    "尝试再选择第二张优惠券"
+   ],
+   "test_data": [
+    {
+     "name": "优惠券数量",
+     "value": "2张"
+    }
+   ],
+   "expected_result": "系统只允许使用一张优惠券，第二张无法选择",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-024",
+   "title": "优惠后订单金额不能低于0元",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品",
+    "优惠券金额大于订单金额"
+   ],
+   "steps": [
+    "进入结算页",
+    "使用优惠券",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "50元"
+    },
+    {
+     "name": "优惠券金额",
+     "value": "60元"
+    }
+   ],
+   "expected_result": "优惠后订单金额为0元，不能为负数",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-025",
+   "title": "优惠后订单金额等于0元",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品",
+    "优惠券金额等于订单金额"
+   ],
+   "steps": [
+    "进入结算页",
+    "使用优惠券",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "50元"
+    },
+    {
+     "name": "优惠券金额",
+     "value": "50元"
+    }
+   ],
+   "expected_result": "优惠后订单金额为0元，订单提交成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-026",
+   "title": "优惠后订单金额大于0元",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录",
+    "购物车中有商品",
+    "优惠券金额小于订单金额"
+   ],
+   "steps": [
+    "进入结算页",
+    "使用优惠券",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "100元"
+    },
+    {
+     "name": "优惠券金额",
+     "value": "20元"
+    }
+   ],
+   "expected_result": "优惠后订单金额为80元，订单提交成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": null,
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "direct_generation": 13.47
+ },
+ "total_seconds": 13.47,
+ "llm_calls": [
+  {
+   "stage": "direct",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 737,
+   "completion_tokens": 2764,
+   "latency_ms": 13466,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

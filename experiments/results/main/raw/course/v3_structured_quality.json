@@ -1,0 +1,5074 @@
+{
+ "options": {
+  "use_structuring": true,
+  "use_quality_check": true,
+  "use_review": true,
+  "use_coverage_feedback": false,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": {
+  "system_name": "课程选课系统",
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "title": "选课时间段内选课",
+    "type": "functional",
+    "description": "学生在教务管理员设置的选课时间段内可以选课。",
+    "priority": "high",
+    "actors": [
+     "学生",
+     "教务管理员"
+    ],
+    "preconditions": [
+     {
+      "content": "教务管理员已设置选课时间段",
+      "certainty": "explicit"
+     },
+     {
+      "content": "当前时间处于选课时间段内",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "选课时间段由教务管理员设置",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "选课操作仅在选课时间段内允许",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "学生在选课时间段内可以成功选课",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "学生在选课时间段内可以选课，选课时间段由教务管理员设置。",
+    "depends_on": [],
+    "certainty": "explicit",
+    "open_questions": [
+     "选课时间段的具体设置方式（如起止时间、是否分轮次）未说明",
+     "选课时间段外学生尝试选课时系统的具体行为未说明"
+    ]
+   },
+   {
+    "id": "REQ-002",
+    "title": "课程容量上限控制",
+    "type": "functional",
+    "description": "每门课程有容量上限，选课人数达到容量后不能再选。",
+    "priority": "high",
+    "actors": [
+     "学生"
+    ],
+    "preconditions": [
+     {
+      "content": "课程已设置容量上限",
+      "certainty": "explicit"
+     },
+     {
+      "content": "学生已选择目标课程",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "每门课程有容量上限",
+      "certainty": "explicit"
+     },
+     {
+      "content": "选课人数达到容量后不能再选",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "选课人数不能超过课程容量上限",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "选课人数未达到容量时，学生可以选课",
+      "certainty": "explicit"
+     },
+     {
+      "content": "选课人数达到容量后，学生不能再选该课程",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "每门课程有容量上限，选课人数达到容量后不能再选。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "课程容量上限的具体数值或设置方式未说明",
+     "选课人数达到容量后学生尝试选课时系统的具体行为（如提示信息）未说明"
+    ]
+   },
+   {
+    "id": "REQ-003",
+    "title": "每学期总学分限制",
+    "type": "constraint",
+    "description": "每名学生每学期选课的总学分不少于 12 学分、不超过 25 学分。",
+    "priority": "high",
+    "actors": [
+     "学生"
+    ],
+    "preconditions": [
+     {
+      "content": "学生已选课程或准备选课",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "每名学生每学期选课的总学分不少于 12 学分",
+      "certainty": "explicit"
+     },
+     {
+      "content": "每名学生每学期选课的总学分不超过 25 学分",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "每学期总学分下限为 12 学分",
+      "certainty": "explicit"
+     },
+     {
+      "content": "每学期总学分上限为 25 学分",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "学生选课后的总学分在 12 到 25 学分之间时，选课成功",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "每名学生每学期选课的总学分不少于 12 学分、不超过 25 学分。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "总学分是选课后的累计学分还是单次选课操作的学分？",
+     "学分不足 12 或超过 25 时系统的具体行为未说明",
+     "是否允许学生选课导致总学分暂时低于 12 学分（如退课后）？"
+    ]
+   },
+   {
+    "id": "REQ-004",
+    "title": "上课时间冲突检查",
+    "type": "functional",
+    "description": "学生不能选择上课时间冲突的课程。",
+    "priority": "high",
+    "actors": [
+     "学生"
+    ],
+    "preconditions": [
+     {
+      "content": "学生已选课程或准备选课",
+      "certainty": "inferred"
+     },
+     {
+      "content": "课程有上课时间信息",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "学生不能选择上课时间冲突的课程",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "所选课程的上课时间不能与已选课程冲突",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "所选课程与已选课程上课时间不冲突时，选课成功",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "学生不能选择上课时间冲突的课程。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "上课时间冲突的判定规则（如时间重叠、同一天同一时段）未明确",
+     "冲突时系统的具体行为未说明"
+    ]
+   },
+   {
+    "id": "REQ-005",
+    "title": "先修课程要求",
+    "type": "functional",
+    "description": "选修某些课程需要先修完指定的先修课程。",
+    "priority": "high",
+    "actors": [
+     "学生"
+    ],
+    "preconditions": [
+     {
+      "content": "课程设置了先修课程要求",
+      "certainty": "explicit"
+     },
+     {
+      "content": "学生已修完指定的先修课程",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "选修某些课程需要先修完指定的先修课程",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "学生必须已修完先修课程才能选修对应课程",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "学生已修完先修课程时，可以选修该课程",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "选修某些课程需要先修完指定的先修课程。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "哪些课程有先修要求以及具体先修课程未说明",
+     "先修课程的完成标准（如成绩合格）未明确",
+     "未修完先修课程时系统的具体行为未说明"
+    ]
+   },
+   {
+    "id": "REQ-006",
+    "title": "开课后两周内退课",
+    "type": "functional",
+    "description": "学生在开课后两周内可以退课，退课后名额释放。",
+    "priority": "high",
+    "actors": [
+     "学生"
+    ],
+    "preconditions": [
+     {
+      "content": "学生已选课程",
+      "certainty": "explicit"
+     },
+     {
+      "content": "当前时间在开课后两周内",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "学生在开课后两周内可以退课",
+      "certainty": "explicit"
+     },
+     {
+      "content": "退课后名额释放",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "退课时间限制为开课后两周内",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "学生在开课后两周内退课成功，课程名额释放",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "学生在开课后两周内可以退课，退课后名额释放。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "开课后超过两周是否允许退课未说明",
+     "退课后名额释放的具体机制（如立即释放还是延迟释放）未说明"
+    ]
+   },
+   {
+    "id": "REQ-007",
+    "title": "课程取消条件",
+    "type": "business_rule",
+    "description": "课程选课人数少于 10 人时，课程可能被取消。",
+    "priority": "medium",
+    "actors": [
+     "教务管理员"
+    ],
+    "preconditions": [
+     {
+      "content": "课程选课人数已确定",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "课程选课人数少于 10 人时，课程可能被取消",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "选课人数少于 10 人时课程可能被取消",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "选课人数少于 10 人时，课程可能被取消",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "课程选课人数少于 10 人时，课程可能被取消。",
+    "depends_on": [
+     "REQ-002"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "课程取消的决策者是谁（教务管理员还是系统自动）？",
+     "取消课程后已选课学生的处理方式未说明",
+     "“可能被取消”的具体条件或阈值是否还有其他因素未说明"
+    ]
+   },
+   {
+    "id": "REQ-008",
+    "title": "教师查看学生名单",
+    "type": "functional",
+    "description": "任课教师可以查看所授课程的学生名单。",
+    "priority": "medium",
+    "actors": [
+     "任课教师"
+    ],
+    "preconditions": [
+     {
+      "content": "教师已登录系统",
+      "certainty": "inferred"
+     },
+     {
+      "content": "教师是所授课程的任课教师",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "任课教师可以查看所授课程的学生名单",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "教师只能查看自己所授课程的学生名单",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "任课教师成功查看所授课程的学生名单",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "任课教师可以查看所授课程的学生名单。",
+    "depends_on": [],
+    "certainty": "explicit",
+    "open_questions": [
+     "学生名单包含哪些信息（如姓名、学号、联系方式）未说明",
+     "教师查看名单的权限范围（如是否可导出）未说明"
+    ]
+   }
+  ],
+  "glossary": [
+   "选课时间段：由教务管理员设置的允许学生进行选课操作的时间区间。",
+   "容量上限：每门课程允许选课的最大学生人数。",
+   "总学分：学生每学期所选课程学分之和。",
+   "先修课程：选修某课程前必须已修完的指定课程。",
+   "退课：学生在规定时间内取消已选课程的操作。",
+   "名额释放：退课后课程容量中空出的名额可供其他学生选择。"
+  ]
+ },
+ "source_verified": {
+  "REQ-001": true,
+  "REQ-002": true,
+  "REQ-003": true,
+  "REQ-004": true,
+  "REQ-005": true,
+  "REQ-006": true,
+  "REQ-007": true,
+  "REQ-008": true
+ },
+ "issues": [
+  {
+   "id": "ISS-001",
+   "requirement_id": "REQ-001",
+   "type": "untestability",
+   "severity": "high",
+   "description": "选课时间段外学生尝试选课时系统的预期结果未说明，无法确定失败路径的预期输出。",
+   "evidence": "open_questions: \"选课时间段外学生尝试选课时系统的具体行为未说明\"",
+   "clarification_questions": [
+    "选课时间段外选课时系统应拒绝并返回什么提示或错误码？",
+    "是否存在允许补选或特殊审批的例外情况？"
+   ],
+   "suggestion": "明确时间段外选课的失败行为与返回信息。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-002",
+   "requirement_id": "REQ-001",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "选课时间段的具体设置方式未说明，无法确定边界测试的时间口径。",
+   "evidence": "open_questions: \"选课时间段的具体设置方式（如起止时间、是否分轮次）未说明\"",
+   "clarification_questions": [
+    "选课时间段是单一连续区间还是分多轮次？",
+    "每轮的起止时间由教务管理员如何设置（精确到分钟还是日期）？",
+    "选课时间段的具体设置方式（如起止时间、是否分轮次）未说明",
+    "选课时间段外学生尝试选课时系统的具体行为未说明"
+   ],
+   "suggestion": "补充选课时间段的定义与设置粒度。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-003",
+   "requirement_id": "REQ-002",
+   "type": "untestability",
+   "severity": "high",
+   "description": "选课人数达到容量后学生尝试选课时系统的具体行为未说明，无法确定失败时的预期结果。",
+   "evidence": "open_questions: \"选课人数达到容量后学生尝试选课时系统的具体行为（如提示信息）未说明\"",
+   "clarification_questions": [
+    "容量已满时选课请求应返回什么提示或错误码？",
+    "是否支持候补或等待名单机制？"
+   ],
+   "suggestion": "明确容量满时的失败行为与返回信息。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-004",
+   "requirement_id": "REQ-002",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "课程容量上限的具体数值或设置方式未说明，无法确定容量边界测试数据。",
+   "evidence": "open_questions: \"课程容量上限的具体数值或设置方式未说明\"",
+   "clarification_questions": [
+    "课程容量上限由谁设置、是否有默认值或取值范围？",
+    "容量上限是否允许为 0 或负数？",
+    "课程容量上限的具体数值或设置方式未说明",
+    "选课人数达到容量后学生尝试选课时系统的具体行为（如提示信息）未说明"
+   ],
+   "suggestion": "补充容量上限的设置来源与取值范围。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-005",
+   "requirement_id": "REQ-003",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "总学分口径不明确：是选课后的累计学分还是单次选课操作的学分，影响校验时机与测试设计。",
+   "evidence": "open_questions: \"总学分是选课后的累计学分还是单次选课操作的学分？\"",
+   "clarification_questions": [
+    "学分限制校验的是学生本学期已选课程累计学分，还是单次选课操作涉及的学分？",
+    "校验是在每次选课时实时累计计算吗？"
+   ],
+   "suggestion": "明确总学分的计算口径与校验时机。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-006",
+   "requirement_id": "REQ-003",
+   "type": "untestability",
+   "severity": "high",
+   "description": "学分不足 12 或超过 25 时系统的具体行为未说明，无法确定失败路径的预期结果。",
+   "evidence": "open_questions: \"学分不足 12 或超过 25 时系统的具体行为未说明\"",
+   "clarification_questions": [
+    "选课导致总学分超过 25 时系统应拒绝并返回什么提示？",
+    "总学分低于 12 时是否允许选课、是否在选课阶段强制校验？"
+   ],
+   "suggestion": "明确学分越界时的失败行为与返回信息。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-007",
+   "requirement_id": "REQ-003",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "需求存在待确认或缺失的信息：总学分是选课后的累计学分还是单次选课操作的学分？；学分不足 12 或超过 25 时系统的具体行为未说明；是否允许学生选课导致总学分暂时低于 12 学分（如退课后）？",
+   "evidence": "每名学生每学期选课的总学分不少于 12 学分、不超过 25 学分。",
+   "clarification_questions": [
+    "总学分是选课后的累计学分还是单次选课操作的学分？",
+    "学分不足 12 或超过 25 时系统的具体行为未说明",
+    "是否允许学生选课导致总学分暂时低于 12 学分（如退课后）？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  },
+  {
+   "id": "ISS-008",
+   "requirement_id": "REQ-003",
+   "type": "inconsistency",
+   "severity": "medium",
+   "description": "学分下限 12 与退课规则（REQ-006）可能冲突：退课后总学分可能低于 12，但需求未说明此时是否允许或如何处理。",
+   "evidence": "open_questions: \"是否允许学生选课导致总学分暂时低于 12 学分（如退课后）？\"",
+   "clarification_questions": [
+    "退课后导致总学分低于 12 学分时，系统是否允许该退课操作？",
+    "学分下限 12 是选课时的强制约束还是仅作为建议/预警？"
+   ],
+   "suggestion": "明确学分下限与退课操作的优先级及处理规则。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-009",
+   "requirement_id": "REQ-004",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "上课时间冲突的判定规则未明确，无法确定冲突判定的预期结果。",
+   "evidence": "open_questions: \"上课时间冲突的判定规则（如时间重叠、同一天同一时段）未明确\"",
+   "clarification_questions": [
+    "冲突判定是按时间区间重叠、还是按同一天同一节次？",
+    "跨周次、单双周课程如何判定冲突？"
+   ],
+   "suggestion": "明确时间冲突的判定算法与粒度。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-010",
+   "requirement_id": "REQ-004",
+   "type": "untestability",
+   "severity": "high",
+   "description": "上课时间冲突时系统的具体行为未说明，无法确定失败时的预期结果。",
+   "evidence": "open_questions: \"冲突时系统的具体行为未说明\"",
+   "clarification_questions": [
+    "检测到时间冲突时系统应拒绝并返回什么提示？",
+    "是否允许学生强制选课或申请冲突豁免？"
+   ],
+   "suggestion": "明确冲突时的失败行为与返回信息。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-011",
+   "requirement_id": "REQ-004",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "需求存在待确认或缺失的信息：上课时间冲突的判定规则（如时间重叠、同一天同一时段）未明确；冲突时系统的具体行为未说明",
+   "evidence": "学生不能选择上课时间冲突的课程。",
+   "clarification_questions": [
+    "上课时间冲突的判定规则（如时间重叠、同一天同一时段）未明确",
+    "冲突时系统的具体行为未说明"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  },
+  {
+   "id": "ISS-012",
+   "requirement_id": "REQ-005",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "先修课程的完成标准未明确，无法确定“已修完”的判定条件。",
+   "evidence": "open_questions: \"先修课程的完成标准（如成绩合格）未明确\"",
+   "clarification_questions": [
+    "“修完”是指成绩合格、及格，还是仅完成选课/考试？",
+    "先修课程成绩不合格但已修读是否满足条件？"
+   ],
+   "suggestion": "明确先修课程完成的判定标准。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-013",
+   "requirement_id": "REQ-005",
+   "type": "untestability",
+   "severity": "high",
+   "description": "未修完先修课程时系统的具体行为未说明，无法确定失败时的预期结果。",
+   "evidence": "open_questions: \"未修完先修课程时系统的具体行为未说明\"",
+   "clarification_questions": [
+    "未满足先修要求时系统应拒绝并返回什么提示？",
+    "是否存在免修或并修的特殊处理？"
+   ],
+   "suggestion": "明确先修不满足时的失败行为与返回信息。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-014",
+   "requirement_id": "REQ-005",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "哪些课程有先修要求以及具体先修课程未说明，无法构造先修校验的测试数据。",
+   "evidence": "open_questions: \"哪些课程有先修要求以及具体先修课程未说明\"",
+   "clarification_questions": [
+    "先修课程关系由谁维护、以什么形式存储？",
+    "一门课程是否可以有多个先修课程，是否要求全部修完？",
+    "哪些课程有先修要求以及具体先修课程未说明",
+    "先修课程的完成标准（如成绩合格）未明确",
+    "未修完先修课程时系统的具体行为未说明"
+   ],
+   "suggestion": "补充先修课程的数据来源与配置方式。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-015",
+   "requirement_id": "REQ-006",
+   "type": "incompleteness",
+   "severity": "medium",
+   "description": "开课后超过两周是否允许退课未说明，无法确定退课时间边界的预期行为。",
+   "evidence": "open_questions: \"开课后超过两周是否允许退课未说明\"",
+   "clarification_questions": [
+    "开课后超过两周是否完全禁止退课？",
+    "是否存在特殊审批或例外退课流程？",
+    "开课后超过两周是否允许退课未说明",
+    "退课后名额释放的具体机制（如立即释放还是延迟释放）未说明"
+   ],
+   "suggestion": "明确超过两周后的退课规则。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-016",
+   "requirement_id": "REQ-006",
+   "type": "ambiguity",
+   "severity": "medium",
+   "description": "退课后名额释放的具体机制未说明，无法确定名额释放的时机与可测试结果。",
+   "evidence": "open_questions: \"退课后名额释放的具体机制（如立即释放还是延迟释放）未说明\"",
+   "clarification_questions": [
+    "退课后名额是立即释放还是延迟/批量释放？",
+    "释放后的名额是否立即对其他学生可见可选？"
+   ],
+   "suggestion": "明确名额释放的时机与可见性。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-017",
+   "requirement_id": "REQ-007",
+   "type": "ambiguity",
+   "severity": "high",
+   "description": "“可能被取消”表述模糊，未说明取消的决策者与触发条件，无法确定预期结果。",
+   "evidence": "open_questions: \"课程取消的决策者是谁（教务管理员还是系统自动）？\"；原文“课程可能被取消”",
+   "clarification_questions": [
+    "课程取消由教务管理员手动决定还是系统自动执行？",
+    "除人数少于 10 人外，是否还有其他取消条件或阈值？"
+   ],
+   "suggestion": "明确课程取消的决策主体与触发条件。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-018",
+   "requirement_id": "REQ-007",
+   "type": "incompleteness",
+   "severity": "high",
+   "description": "取消课程后已选课学生的处理方式未说明，无法设计取消后的状态与通知测试。",
+   "evidence": "open_questions: \"取消课程后已选课学生的处理方式未说明\"",
+   "clarification_questions": [
+    "课程取消后已选学生的选课记录如何处理（自动退课/保留/通知）？",
+    "是否影响学生的学分统计与退课规则？",
+    "课程取消的决策者是谁（教务管理员还是系统自动）？",
+    "取消课程后已选课学生的处理方式未说明",
+    "“可能被取消”的具体条件或阈值是否还有其他因素未说明"
+   ],
+   "suggestion": "补充课程取消后对已选学生的处理规则。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-019",
+   "requirement_id": "REQ-008",
+   "type": "incompleteness",
+   "severity": "low",
+   "description": "学生名单包含的信息字段未说明，无法确定查看结果的预期内容。",
+   "evidence": "open_questions: \"学生名单包含哪些信息（如姓名、学号、联系方式）未说明\"",
+   "clarification_questions": [
+    "学生名单应展示哪些字段？",
+    "是否包含敏感信息及脱敏要求？",
+    "学生名单包含哪些信息（如姓名、学号、联系方式）未说明",
+    "教师查看名单的权限范围（如是否可导出）未说明"
+   ],
+   "suggestion": "明确学生名单的字段范围。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-020",
+   "requirement_id": "REQ-008",
+   "type": "ambiguity",
+   "severity": "low",
+   "description": "教师查看名单的权限范围未说明，无法确定越权访问的预期行为。",
+   "evidence": "open_questions: \"教师查看名单的权限范围（如是否可导出）未说明\"",
+   "clarification_questions": [
+    "教师是否可以导出或下载学生名单？",
+    "教师访问非本人授课课程名单时系统应如何响应？"
+   ],
+   "suggestion": "明确教师查看名单的权限边界与越权处理。",
+   "source": "llm"
+  },
+  {
+   "id": "ISS-021",
+   "requirement_id": null,
+   "type": "untestability",
+   "severity": "low",
+   "description": "8 条带约束的需求未说明条件不满足时系统的返回结果或提示信息：REQ-001、REQ-002、REQ-003、REQ-004、REQ-005、REQ-006、REQ-007、REQ-008",
+   "evidence": "",
+   "clarification_questions": [
+    "当条件不满足时，系统应统一如何反馈（错误提示文案、错误码、是否允许重试）？"
+   ],
+   "suggestion": "",
+   "source": "rule"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "SC-001-01",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "教务管理员已设置选课时间段，当前时间处于该时间段内，学生执行选课操作。",
+   "description": "教务管理员已设置选课时间段，当前时间处于该时间段内，学生执行选课操作。",
+   "conditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间处于选课时间段内",
+    "学生发起选课请求"
+   ],
+   "expected_outcome": "学生选课成功，系统记录选课结果。",
+   "basis": "REQ-001 预期行为：学生在选课时间段内可以成功选课；前置条件：教务管理员已设置选课时间段、当前时间处于选课时间段内。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-02",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "教务管理员尚未设置选课时间段，学生尝试选课。",
+   "description": "教务管理员尚未设置选课时间段，学生尝试选课。",
+   "conditions": [
+    "教务管理员未设置选课时间段",
+    "学生发起选课请求"
+   ],
+   "expected_outcome": "待确认：选课时间段未设置时，系统是否拒绝选课以及具体的拒绝方式与提示内容未在需求中说明。",
+   "basis": "REQ-001 前置条件要求“教务管理员已设置选课时间段”，但未规定未设置时的系统行为；决策表规则2。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-03",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "教务管理员已设置选课时间段，但当前时间不在该时间段内，学生尝试选课。",
+   "description": "教务管理员已设置选课时间段，但当前时间不在该时间段内，学生尝试选课。",
+   "conditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间不在选课时间段内",
+    "学生发起选课请求"
+   ],
+   "expected_outcome": "待确认：选课时间段外学生尝试选课时，系统是否拒绝选课以及具体的拒绝方式与提示内容未在需求中说明。",
+   "basis": "REQ-001 约束“选课操作仅在选课时间段内允许”，但未规定时间段外的系统行为；决策表规则3。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-04",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "验证选课时间段的设置主体是否为教务管理员，学生不具备设置选课时间段的权限。",
+   "description": "验证选课时间段的设置主体是否为教务管理员，学生不具备设置选课时间段的权限。",
+   "conditions": [
+    "学生尝试设置或修改选课时间段",
+    "教务管理员已设置选课时间段"
+   ],
+   "expected_outcome": "待确认：学生设置或修改选课时间段时，系统是否拒绝该操作以及具体的拒绝方式与提示内容未在需求中说明。",
+   "basis": "REQ-001 业务规则“选课时间段由教务管理员设置”，但未规定学生越权操作时的系统行为；决策表规则4。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-05",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "教务管理员已设置选课时间段，当前时间处于选课时间段内，但学生未满足其他选课条件（如课程容量已满、学分超限、时间冲突、先修课未修等），学生尝试选课。",
+   "description": "教务管理员已设置选课时间段，当前时间处于选课时间段内，但学生未满足其他选课条件（如课程容量已满、学分超限、时间冲突、先修课未修等），学生尝试选课。",
+   "conditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间处于选课时间段内",
+    "学生不满足其他选课条件（如课程容量已满、学分超限、时间冲突、先修课未修等）",
+    "学生发起选课请求"
+   ],
+   "expected_outcome": "待确认：在选课时间段内但学生不满足其他选课条件时，系统是否拒绝选课以及具体的拒绝方式与提示内容未在需求中说明。",
+   "basis": "REQ-001 仅规定选课时间段内可以选课，未规定与其他选课条件共同作用时的系统行为；决策表规则1与其他需求（REQ-002、REQ-003、REQ-004、REQ-005）的组合。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-06",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "当前时间恰好处于选课时间段的起始时刻，学生尝试选课。",
+   "description": "当前时间恰好处于选课时间段的起始时刻，学生尝试选课。",
+   "conditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间等于选课时间段的起始时刻",
+    "学生发起选课请求"
+   ],
+   "expected_outcome": "待确认：选课时间段起始时刻是否允许选课以及具体的系统行为未在需求中说明。",
+   "basis": "REQ-001 约束“选课操作仅在选课时间段内允许”，但未明确时间段的边界口径（是否包含起始时刻）；边界值分析。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-07",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "当前时间恰好处于选课时间段的结束时刻，学生尝试选课。",
+   "description": "当前时间恰好处于选课时间段的结束时刻，学生尝试选课。",
+   "conditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间等于选课时间段的结束时刻",
+    "学生发起选课请求"
+   ],
+   "expected_outcome": "待确认：选课时间段结束时刻是否允许选课以及具体的系统行为未在需求中说明。",
+   "basis": "REQ-001 约束“选课操作仅在选课时间段内允许”，但未明确时间段的边界口径（是否包含结束时刻）；边界值分析。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-01",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "课程已设置容量上限，当前选课人数未达到容量，学生选择该课程",
+   "description": "课程已设置容量上限，当前选课人数未达到容量，学生选择该课程",
+   "conditions": [
+    "课程已设置容量上限（如容量为 N）",
+    "学生已选择目标课程",
+    "当前选课人数 < 容量上限"
+   ],
+   "expected_outcome": "选课成功，该课程选课人数增加 1，学生选课记录中新增该课程",
+   "basis": "expected_behavior：选课人数未达到容量时，学生可以选课；business_rules：每门课程有容量上限",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-02",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "课程容量为 N，当前选课人数为 N-1（容量前一个名额），学生选择该课程",
+   "description": "课程容量为 N，当前选课人数为 N-1（容量前一个名额），学生选择该课程",
+   "conditions": [
+    "课程已设置容量上限 N",
+    "学生已选择目标课程",
+    "当前选课人数 = N-1"
+   ],
+   "expected_outcome": "选课成功，选课人数变为 N，达到容量上限",
+   "basis": "expected_behavior：选课人数未达到容量时，学生可以选课；constraints：选课人数不能超过课程容量上限",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-03",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "课程容量为 N，当前选课人数已达到 N（容量已满），学生尝试选择该课程",
+   "description": "课程容量为 N，当前选课人数已达到 N（容量已满），学生尝试选择该课程",
+   "conditions": [
+    "课程已设置容量上限 N",
+    "学生已选择目标课程",
+    "当前选课人数 = N"
+   ],
+   "expected_outcome": "选课被拒绝，选课人数保持 N 不变（提示文案待确认）",
+   "basis": "expected_behavior：选课人数达到容量后，学生不能再选该课程；constraints：选课人数不能超过课程容量上限",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-04",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "课程未设置容量上限（前置条件不满足），学生尝试选择该课程",
+   "description": "课程未设置容量上限（前置条件不满足），学生尝试选择该课程",
+   "conditions": [
+    "课程未设置容量上限",
+    "学生已选择目标课程"
+   ],
+   "expected_outcome": "待确认：课程未设置容量上限时，系统是否允许选课、是否阻止选课或提示容量未配置，需求未规定",
+   "basis": "preconditions：课程已设置容量上限（explicit）；open_questions：课程容量上限的具体数值或设置方式未说明",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-05",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "学生未选择目标课程（前置条件不满足），直接提交选课请求",
+   "description": "学生未选择目标课程（前置条件不满足），直接提交选课请求",
+   "conditions": [
+    "课程已设置容量上限",
+    "学生未选择目标课程"
+   ],
+   "expected_outcome": "待确认：学生未选择目标课程时，系统是否拒绝选课请求或提示未选择课程，需求未规定",
+   "basis": "preconditions：学生已选择目标课程（inferred）；决策表规则3：仅不满足 C2 应被拒绝或给出相应提示",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-06",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "课程容量已满，验证系统是否阻止选课人数超过容量上限",
+   "description": "课程容量已满，验证系统是否阻止选课人数超过容量上限",
+   "conditions": [
+    "课程已设置容量上限 N",
+    "当前选课人数 = N",
+    "学生已选择目标课程"
+   ],
+   "expected_outcome": "选课被拒绝，选课人数不超过容量上限 N（提示文案待确认）",
+   "basis": "business_rules：选课人数达到容量后不能再选；constraints：选课人数不能超过课程容量上限",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-07",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "课程已设置容量上限且学生已选择目标课程，但当前选课人数已达到容量，同时学生尝试选课",
+   "description": "课程已设置容量上限且学生已选择目标课程，但当前选课人数已达到容量，同时学生尝试选课",
+   "conditions": [
+    "课程已设置容量上限 N",
+    "学生已选择目标课程",
+    "当前选课人数 = N"
+   ],
+   "expected_outcome": "选课被拒绝，选课人数保持 N 不变（提示文案待确认）",
+   "basis": "expected_behavior：选课人数达到容量后，学生不能再选该课程；决策表规则5：仅不满足 C4 应被拒绝或给出相应提示",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-08",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "课程已设置容量上限且学生已选择目标课程，当前选课人数未达到容量，但学生选课请求与已有选课时间冲突（结合 REQ-004）",
+   "description": "课程已设置容量上限且学生已选择目标课程，当前选课人数未达到容量，但学生选课请求与已有选课时间冲突（结合 REQ-004）",
+   "conditions": [
+    "课程已设置容量上限 N",
+    "学生已选择目标课程",
+    "当前选课人数 < N",
+    "该课程与已选课程上课时间冲突"
+   ],
+   "expected_outcome": "待确认：选课请求因时间冲突被拒绝，但容量未满时系统是否优先检查时间冲突、拒绝原因及提示信息未规定",
+   "basis": "REQ-002 expected_behavior：选课人数未达到容量时学生可以选课；REQ-004：学生不能选择上课时间冲突的课程；组合条件未在需求中明确交互规则",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-01",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "学生选课后总学分处于 12～25 学分的有效区间内，选课成功。",
+   "description": "学生选课后总学分处于 12～25 学分的有效区间内，选课成功。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "选课后该学期累计总学分为 20 学分（处于 12～25 之间）"
+   ],
+   "expected_outcome": "选课成功，总学分保持在 12 到 25 学分之间。",
+   "basis": "expected_behavior：学生选课后的总学分在 12 到 25 学分之间时，选课成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-02",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "选课后总学分恰好等于下限 12 学分，验证下边界是否被接受。",
+   "description": "选课后总学分恰好等于下限 12 学分，验证下边界是否被接受。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "选课后该学期累计总学分恰好为 12 学分"
+   ],
+   "expected_outcome": "选课成功，总学分 12 学分满足不少于 12 学分的要求。",
+   "basis": "business_rules/constraints：每学期总学分下限为 12 学分；expected_behavior：总学分在 12 到 25 学分之间时选课成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-03",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "选课后总学分恰好等于上限 25 学分，验证上边界是否被接受。",
+   "description": "选课后总学分恰好等于上限 25 学分，验证上边界是否被接受。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "选课后该学期累计总学分恰好为 25 学分"
+   ],
+   "expected_outcome": "选课成功，总学分 25 学分满足不超过 25 学分的要求。",
+   "basis": "business_rules/constraints：每学期总学分上限为 25 学分；expected_behavior：总学分在 12 到 25 学分之间时选课成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-04",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "选课后总学分超过上限，达到 26 学分，验证上边界之外的拒绝行为。",
+   "description": "选课后总学分超过上限，达到 26 学分，验证上边界之外的拒绝行为。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "选课后该学期累计总学分将达到 26 学分（超出上限 25）"
+   ],
+   "expected_outcome": "待确认：选课应被拒绝（总学分不得超过 25 学分），但系统拒绝的具体行为（提示文案、错误码、是否回滚选课）需求未说明。",
+   "basis": "constraints：每学期总学分上限为 25 学分；open_questions：学分超过 25 时系统的具体行为未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-05",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "选课后总学分低于下限，仅为 11 学分，验证下边界之外的拒绝行为。",
+   "description": "选课后总学分低于下限，仅为 11 学分，验证下边界之外的拒绝行为。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "选课后该学期累计总学分仅为 11 学分（低于下限 12）"
+   ],
+   "expected_outcome": "待确认：总学分不得少于 12 学分，但系统在总学分低于 12 时的具体行为（是否拒绝、是否允许暂时低于下限）需求未说明。",
+   "basis": "constraints：每学期总学分下限为 12 学分；open_questions：学分不足 12 时系统的具体行为未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-06",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "前置条件不满足：学生尚未选课且未准备选课，直接触发学分校验。",
+   "description": "前置条件不满足：学生尚未选课且未准备选课，直接触发学分校验。",
+   "conditions": [
+    "学生未选课程且未准备选课（前置条件不满足）"
+   ],
+   "expected_outcome": "待确认：前置条件不满足时应被拒绝或给出相应提示，但需求未说明具体行为。",
+   "basis": "preconditions：学生已选课程或准备选课；决策表规则2：仅不满足前置条件时应被拒绝或给出相应提示。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-07",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "同时满足下限与上限约束，验证业务规则整体被正确执行。",
+   "description": "同时满足下限与上限约束，验证业务规则整体被正确执行。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "选课后总学分不少于 12 学分",
+    "选课后总学分不超过 25 学分"
+   ],
+   "expected_outcome": "选课成功，总学分在 12 到 25 学分之间。",
+   "basis": "决策表规则1：全部条件满足时执行成功；expected_behavior：总学分在 12 到 25 学分之间时选课成功。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-08",
+   "requirement_ids": [
+    "REQ-003",
+    "REQ-006"
+   ],
+   "type": "combination",
+   "design_method": "scenario",
+   "title": "学生退课后总学分可能低于 12 学分，验证下限约束与退课规则的组合行为。",
+   "description": "学生退课后总学分可能低于 12 学分，验证下限约束与退课规则的组合行为。",
+   "conditions": [
+    "学生已选课程（前置条件满足）",
+    "学生在开课后两周内执行退课（符合 REQ-006）",
+    "退课后该学期累计总学分将低于 12 学分"
+   ],
+   "expected_outcome": "待确认：退课后总学分低于 12 学分时，系统是否允许退课、是否触发下限校验或如何处理，需求未说明。",
+   "basis": "constraints：每学期总学分下限为 12 学分；open_questions：是否允许学生选课导致总学分暂时低于 12 学分（如退课后）；inconsistency：学分下限 12 与退课规则（REQ-006）可能冲突。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-01",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "学生已选课程且准备选课，目标课程有上课时间信息，且目标课程与已选课程上课时间完全不重叠，选课成功。",
+   "description": "学生已选课程且准备选课，目标课程有上课时间信息，且目标课程与已选课程上课时间完全不重叠，选课成功。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程有上课时间信息（前置条件满足）",
+    "目标课程的上课时间与已选课程的上课时间不冲突"
+   ],
+   "expected_outcome": "选课成功，目标课程加入学生已选课程列表。",
+   "basis": "expected_behavior：所选课程与已选课程上课时间不冲突时，选课成功（explicit）；constraints：所选课程的上课时间不能与已选课程冲突（explicit）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-02",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "目标课程的上课时间与已选课程的上课时间恰好首尾相接（如已选课程 10:00-12:00，目标课程 12:00-14:00），验证边界处是否判定为冲突。",
+   "description": "目标课程的上课时间与已选课程的上课时间恰好首尾相接（如已选课程 10:00-12:00，目标课程 12:00-14:00），验证边界处是否判定为冲突。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程有上课时间信息（前置条件满足）",
+    "目标课程开始时间等于已选课程结束时间（时间区间相邻但不重叠）"
+   ],
+   "expected_outcome": "待确认：需求未明确上课时间冲突的判定规则（是否包含首尾相接、是否按时间重叠判定），无法确定该边界情形下选课成功还是被拒绝。",
+   "basis": "open_questions：上课时间冲突的判定规则（如时间重叠、同一天同一时段）未明确；constraints 仅说明“不能冲突”，未定义冲突边界。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-03",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "目标课程的上课时间与已选课程的上课时间存在部分重叠（如已选课程 10:00-12:00，目标课程 11:00-13:00），验证部分重叠是否判定为冲突。",
+   "description": "目标课程的上课时间与已选课程的上课时间存在部分重叠（如已选课程 10:00-12:00，目标课程 11:00-13:00），验证部分重叠是否判定为冲突。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程有上课时间信息（前置条件满足）",
+    "目标课程与已选课程的上课时间存在部分重叠"
+   ],
+   "expected_outcome": "待确认：需求未明确上课时间冲突的判定规则（部分重叠是否算冲突），无法确定该情形下选课成功还是被拒绝。",
+   "basis": "open_questions：上课时间冲突的判定规则（如时间重叠、同一天同一时段）未明确。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-04",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "学生已选课程且准备选课，目标课程有上课时间信息，且目标课程与已选课程上课时间完全重叠，验证业务规则“不能选择上课时间冲突的课程”是否被正确执行。",
+   "description": "学生已选课程且准备选课，目标课程有上课时间信息，且目标课程与已选课程上课时间完全重叠，验证业务规则“不能选择上课时间冲突的课程”是否被正确执行。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程有上课时间信息（前置条件满足）",
+    "目标课程的上课时间与已选课程的上课时间完全重叠"
+   ],
+   "expected_outcome": "待确认：需求明确“学生不能选择上课时间冲突的课程”，可确定该选课请求应被拒绝；但冲突时系统的具体行为（提示方式、错误码等）未说明，待确认。",
+   "basis": "business_rules：学生不能选择上课时间冲突的课程（explicit）；constraints：所选课程的上课时间不能与已选课程冲突（explicit）；error_handling 为空，open_questions：冲突时系统的具体行为未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-05",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "学生尚未选任何课程且未处于准备选课状态，不满足前置条件“学生已选课程或准备选课”，验证系统行为。",
+   "description": "学生尚未选任何课程且未处于准备选课状态，不满足前置条件“学生已选课程或准备选课”，验证系统行为。",
+   "conditions": [
+    "学生未选任何课程且未处于准备选课状态（前置条件不满足）",
+    "目标课程有上课时间信息"
+   ],
+   "expected_outcome": "待确认：需求未说明前置条件“学生已选课程或准备选课”不满足时系统的具体行为（拒绝选课、提示信息等），无法确定预期结果。",
+   "basis": "preconditions：学生已选课程或准备选课（inferred）；需求未定义该前置条件不满足时的处理。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-06",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "学生已选课程且准备选课，但目标课程没有上课时间信息，不满足前置条件“课程有上课时间信息”，验证系统行为。",
+   "description": "学生已选课程且准备选课，但目标课程没有上课时间信息，不满足前置条件“课程有上课时间信息”，验证系统行为。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程没有上课时间信息（前置条件不满足）"
+   ],
+   "expected_outcome": "待确认：需求未说明课程缺少上课时间信息时系统的具体行为（拒绝选课、提示信息等），无法确定预期结果。",
+   "basis": "preconditions：课程有上课时间信息（inferred）；需求未定义该前置条件不满足时的处理。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-07",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "学生已选课程且准备选课，目标课程有上课时间信息，且目标课程与已选课程上课时间不冲突，同时满足 REQ-001 选课时间段、REQ-002 课程容量未满、REQ-003 学分上限等条件，验证多条件共同作用下的选课结果。",
+   "description": "学生已选课程且准备选课，目标课程有上课时间信息，且目标课程与已选课程上课时间不冲突，同时满足 REQ-001 选课时间段、REQ-002 课程容量未满、REQ-003 学分上限等条件，验证多条件共同作用下的选课结果。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程有上课时间信息（前置条件满足）",
+    "目标课程与已选课程上课时间不冲突",
+    "处于教务管理员设置的选课时间段内（REQ-001）",
+    "目标课程选课人数未达到容量上限（REQ-002）",
+    "选课后总学分不超过 25 学分（REQ-003）"
+   ],
+   "expected_outcome": "选课成功，目标课程加入学生已选课程列表。",
+   "basis": "expected_behavior：所选课程与已选课程上课时间不冲突时，选课成功（explicit）；REQ-001、REQ-002、REQ-003 为选课成功的其他必要条件（explicit）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-08",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "学生已选课程且准备选课，目标课程有上课时间信息，但目标课程与已选课程上课时间冲突，同时处于选课时间段内、课程容量未满、学分未超限，验证时间冲突规则在多条件满足时是否仍被优先执行。",
+   "description": "学生已选课程且准备选课，目标课程有上课时间信息，但目标课程与已选课程上课时间冲突，同时处于选课时间段内、课程容量未满、学分未超限，验证时间冲突规则在多条件满足时是否仍被优先执行。",
+   "conditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程有上课时间信息（前置条件满足）",
+    "目标课程与已选课程上课时间冲突",
+    "处于教务管理员设置的选课时间段内（REQ-001）",
+    "目标课程选课人数未达到容量上限（REQ-002）",
+    "选课后总学分不超过 25 学分（REQ-003）"
+   ],
+   "expected_outcome": "待确认：需求明确“学生不能选择上课时间冲突的课程”，可确定该选课请求应被拒绝；但冲突时系统的具体行为（提示方式、错误码等）未说明，待确认。",
+   "basis": "business_rules：学生不能选择上课时间冲突的课程（explicit）；constraints：所选课程的上课时间不能与已选课程冲突（explicit）；error_handling 为空，open_questions：冲突时系统的具体行为未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-01",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "决策表规则1：课程设置了先修课程要求，且学生已修完指定的先修课程，学生选修该课程。",
+   "description": "决策表规则1：课程设置了先修课程要求，且学生已修完指定的先修课程，学生选修该课程。",
+   "conditions": [
+    "课程设置了先修课程要求",
+    "学生已修完该课程指定的先修课程",
+    "学生在选课时间段内（REQ-001）"
+   ],
+   "expected_outcome": "学生可以选修该课程，选课成功。",
+   "basis": "expected_behavior：学生已修完先修课程时，可以选修该课程；constraints：学生必须已修完先修课程才能选修对应课程。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-02",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "决策表规则2：课程设置了先修课程要求，但学生未修完指定的先修课程，学生尝试选修该课程。",
+   "description": "决策表规则2：课程设置了先修课程要求，但学生未修完指定的先修课程，学生尝试选修该课程。",
+   "conditions": [
+    "课程设置了先修课程要求",
+    "学生未修完该课程指定的先修课程",
+    "学生在选课时间段内（REQ-001）"
+   ],
+   "expected_outcome": "待确认：学生未修完先修课程时，系统应拒绝其选修该课程，但拒绝的具体行为（如是否给出提示、提示内容、是否允许提交选课请求）需求未说明。",
+   "basis": "constraints：学生必须已修完先修课程才能选修对应课程；open_questions：未修完先修课程时系统的具体行为未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-03",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "业务规则验证：学生已修完先修课程，但先修课程的完成标准（如成绩合格）未明确，验证系统对“已修完”的判定。",
+   "description": "业务规则验证：学生已修完先修课程，但先修课程的完成标准（如成绩合格）未明确，验证系统对“已修完”的判定。",
+   "conditions": [
+    "课程设置了先修课程要求",
+    "学生修读过该先修课程，但完成标准（如成绩是否合格）未明确",
+    "学生在选课时间段内（REQ-001）"
+   ],
+   "expected_outcome": "待确认：先修课程的完成标准未明确，无法确定系统判定“已修完”的条件，因此无法确定学生是否满足先修要求、能否选修该课程。",
+   "basis": "open_questions：先修课程的完成标准（如成绩合格）未明确；ambiguity：先修课程的完成标准未明确，无法确定“已修完”的判定条件。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-04",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "组合条件：课程未设置先修课程要求，学生选修该课程，验证先修校验是否被跳过。",
+   "description": "组合条件：课程未设置先修课程要求，学生选修该课程，验证先修校验是否被跳过。",
+   "conditions": [
+    "课程未设置先修课程要求",
+    "学生未修读任何先修课程",
+    "学生在选课时间段内（REQ-001）"
+   ],
+   "expected_outcome": "学生可以选修该课程，选课成功（先修校验不适用）。",
+   "basis": "business_rules：选修某些课程需要先修完指定的先修课程；constraints：学生必须已修完先修课程才能选修对应课程。未设置先修要求的课程不受该约束限制。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-005-05",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "组合条件：课程设置了先修课程要求，学生已修完先修课程，但不在选课时间段内，验证选课时间与先修要求的共同作用。",
+   "description": "组合条件：课程设置了先修课程要求，学生已修完先修课程，但不在选课时间段内，验证选课时间与先修要求的共同作用。",
+   "conditions": [
+    "课程设置了先修课程要求",
+    "学生已修完该课程指定的先修课程",
+    "学生不在选课时间段内（REQ-001）"
+   ],
+   "expected_outcome": "学生不能选修该课程，选课被拒绝（因不在选课时间段内）。",
+   "basis": "REQ-001：学生在教务管理员设置的选课时间段内可以选课；REQ-005：学生已修完先修课程时，可以选修该课程。选课时间约束独立于先修要求。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-005-06",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "异常场景：课程设置了先修课程要求，但系统未配置具体先修课程，学生尝试选修该课程。",
+   "description": "异常场景：课程设置了先修课程要求，但系统未配置具体先修课程，学生尝试选修该课程。",
+   "conditions": [
+    "课程设置了先修课程要求",
+    "系统未配置该课程的具体先修课程",
+    "学生在选课时间段内（REQ-001）"
+   ],
+   "expected_outcome": "待确认：哪些课程有先修要求以及具体先修课程未说明，无法构造先修校验的测试数据，也无法确定系统在未配置具体先修课程时的行为。",
+   "basis": "open_questions：哪些课程有先修要求以及具体先修课程未说明；incompleteness：哪些课程有先修要求以及具体先修课程未说明，无法构造先修校验的测试数据。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-01",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "学生在开课后两周内退课，退课成功且名额释放",
+   "description": "学生在开课后两周内退课，退课成功且名额释放",
+   "conditions": [
+    "学生已选该课程",
+    "当前时间在开课后两周内（例如开课后第 3 天）"
+   ],
+   "expected_outcome": "退课成功，该课程名额释放（名额释放的具体时机待确认：立即释放还是延迟释放未说明）",
+   "basis": "业务规则：学生在开课后两周内可以退课；退课后名额释放。预期行为：学生在开课后两周内退课成功，课程名额释放。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-02",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "在开课后恰好两周（边界时刻）退课",
+   "description": "在开课后恰好两周（边界时刻）退课",
+   "conditions": [
+    "学生已选该课程",
+    "当前时间恰好为开课后两周的边界时刻"
+   ],
+   "expected_outcome": "待确认：需求仅规定“开课后两周内可以退课”，未说明恰好两周（边界时刻）是否属于“两周内”，无法确定退课成功还是被拒绝",
+   "basis": "约束：退课时间限制为开课后两周内。开放问题：开课后超过两周是否允许退课未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-03",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "学生未选该课程时尝试退课",
+   "description": "学生未选该课程时尝试退课",
+   "conditions": [
+    "学生未选该课程",
+    "当前时间在开课后两周内"
+   ],
+   "expected_outcome": "退课被拒绝，不产生退课结果，课程名额不变（提示文案待确认）",
+   "basis": "前置条件：学生已选课程。决策表规则2：仅不满足“学生已选课程”应被拒绝或给出相应提示。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-04",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "boundary_value",
+   "title": "开课后超过两周尝试退课",
+   "description": "开课后超过两周尝试退课",
+   "conditions": [
+    "学生已选该课程",
+    "当前时间已超过开课后两周"
+   ],
+   "expected_outcome": "待确认：需求未说明开课后超过两周是否允许退课，无法确定退课成功还是被拒绝",
+   "basis": "约束：退课时间限制为开课后两周内。开放问题：开课后超过两周是否允许退课未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-05",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "退课后课程名额释放，使其他学生可重新选课",
+   "description": "退课后课程名额释放，使其他学生可重新选课",
+   "conditions": [
+    "学生已选该课程",
+    "当前时间在开课后两周内",
+    "退课操作成功"
+   ],
+   "expected_outcome": "退课后该课程名额释放，课程已选人数减少（名额释放的具体机制待确认：立即释放还是延迟释放未说明）",
+   "basis": "业务规则：退课后名额释放。预期行为：学生在开课后两周内退课成功，课程名额释放。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-06",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "学生已选课程且处于开课后两周内，但退课时间条件与名额释放条件组合验证",
+   "description": "学生已选课程且处于开课后两周内，但退课时间条件与名额释放条件组合验证",
+   "conditions": [
+    "学生已选该课程",
+    "当前时间在开课后两周内",
+    "退课操作触发名额释放"
+   ],
+   "expected_outcome": "退课成功且名额释放（名额释放的具体时机待确认：立即释放还是延迟释放未说明）",
+   "basis": "决策表规则1：全部满足时执行成功。业务规则：学生在开课后两周内可以退课；退课后名额释放。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-01",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "课程选课人数已确定且少于10人时，教务管理员执行课程取消操作",
+   "description": "课程选课人数已确定且少于10人时，教务管理员执行课程取消操作",
+   "conditions": [
+    "课程选课人数已确定（前置条件满足）",
+    "课程选课人数为9人（少于10人）",
+    "教务管理员发起取消课程操作"
+   ],
+   "expected_outcome": "待确认：课程“可能被取消”，需求未明确取消的决策者（教务管理员还是系统自动）及触发条件，无法确定操作是否成功执行、课程状态是否变为已取消。",
+   "basis": "REQ-007 业务规则：“课程选课人数少于 10 人时，课程可能被取消”；open_questions：“课程取消的决策者是谁（教务管理员还是系统自动）？”",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-02",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "选课人数为9人（临界点以下）时课程取消条件判定",
+   "description": "选课人数为9人（临界点以下）时课程取消条件判定",
+   "conditions": [
+    "课程选课人数已确定",
+    "课程选课人数为9人（少于10人，临界点以下）"
+   ],
+   "expected_outcome": "待确认：9人满足“少于10人”的条件，但“可能被取消”未说明是否必然取消、由谁决策，无法确定课程是否被取消。",
+   "basis": "REQ-007 约束：“选课人数少于 10 人时课程可能被取消”；边界值分析：9人为临界点以下",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-03",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "选课人数为10人（临界点）时课程取消条件判定",
+   "description": "选课人数为10人（临界点）时课程取消条件判定",
+   "conditions": [
+    "课程选课人数已确定",
+    "课程选课人数为10人（等于临界点，不满足“少于10人”）"
+   ],
+   "expected_outcome": "课程不满足“选课人数少于10人”的取消条件，不应因该规则被取消（提示文案待确认）。",
+   "basis": "REQ-007 约束：“选课人数少于 10 人时课程可能被取消”，10人不属于“少于10人”",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-04",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "选课人数为11人（临界点以上）时课程取消条件判定",
+   "description": "选课人数为11人（临界点以上）时课程取消条件判定",
+   "conditions": [
+    "课程选课人数已确定",
+    "课程选课人数为11人（多于10人，临界点以上）"
+   ],
+   "expected_outcome": "课程不满足“选课人数少于10人”的取消条件，不应因该规则被取消（提示文案待确认）。",
+   "basis": "REQ-007 约束：“选课人数少于 10 人时课程可能被取消”，11人不属于“少于10人”",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-05",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "前置条件不满足：课程选课人数尚未确定时进行课程取消判定",
+   "description": "前置条件不满足：课程选课人数尚未确定时进行课程取消判定",
+   "conditions": [
+    "课程选课人数尚未确定（前置条件“课程选课人数已确定”不满足）",
+    "教务管理员尝试依据人数规则取消课程"
+   ],
+   "expected_outcome": "待确认：需求未规定选课人数未确定时的系统行为，无法确定操作是否被拒绝或给出何种提示。",
+   "basis": "REQ-007 前置条件：“课程选课人数已确定”（inferred）；决策表规则2：仅不满足前置条件时应被拒绝或给出相应提示",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-06",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "选课人数少于10人（等价类：满足取消条件）时课程取消规则执行",
+   "description": "选课人数少于10人（等价类：满足取消条件）时课程取消规则执行",
+   "conditions": [
+    "课程选课人数已确定",
+    "课程选课人数为5人（少于10人，满足取消条件等价类）"
+   ],
+   "expected_outcome": "待确认：5人满足“少于10人”条件，但“可能被取消”未明确是否必然取消及决策者，无法确定课程最终状态。",
+   "basis": "REQ-007 业务规则：“课程选课人数少于 10 人时，课程可能被取消”",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-07",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "选课人数不少于10人（等价类：不满足取消条件）时课程取消规则不触发",
+   "description": "选课人数不少于10人（等价类：不满足取消条件）时课程取消规则不触发",
+   "conditions": [
+    "课程选课人数已确定",
+    "课程选课人数为15人（不少于10人，不满足取消条件等价类）"
+   ],
+   "expected_outcome": "课程不满足“选课人数少于10人”的取消条件，不应因该规则被取消（提示文案待确认）。",
+   "basis": "REQ-007 业务规则：“课程选课人数少于 10 人时，课程可能被取消”，15人不属于“少于10人”",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-08",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "选课人数少于10人且课程容量上限已满（受REQ-002约束）时课程取消判定",
+   "description": "选课人数少于10人且课程容量上限已满（受REQ-002约束）时课程取消判定",
+   "conditions": [
+    "课程选课人数已确定",
+    "课程选课人数为8人（少于10人）",
+    "课程容量上限为8人，选课人数已达到容量（REQ-002：达到容量后不能再选）"
+   ],
+   "expected_outcome": "待确认：课程满足“少于10人”的取消条件，但需求未说明容量已满等其他因素是否影响取消决策，无法确定课程是否被取消。",
+   "basis": "REQ-007 约束：“选课人数少于 10 人时课程可能被取消”；open_questions：“‘可能被取消’的具体条件或阈值是否还有其他因素未说明”；REQ-002 容量上限规则",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-09",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-006"
+   ],
+   "type": "combination",
+   "design_method": "state_transition",
+   "title": "课程因选课人数少于10人被取消后，已选课学生的退课与名额释放状态迁移",
+   "description": "课程因选课人数少于10人被取消后，已选课学生的退课与名额释放状态迁移",
+   "conditions": [
+    "课程选课人数为6人（少于10人）",
+    "课程被取消（假设取消操作已执行）",
+    "已选课学生处于已选课状态"
+   ],
+   "expected_outcome": "待确认：需求未说明取消课程后已选课学生的处理方式（是否自动退课、名额是否释放、是否通知），无法确定学生状态与名额变化。",
+   "basis": "REQ-007 open_questions：“取消课程后已选课学生的处理方式未说明”；REQ-006 退课后名额释放规则",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-01",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "决策表规则1：教师已登录、且是该课程的任课教师，查看所授课程的学生名单。",
+   "description": "决策表规则1：教师已登录、且是该课程的任课教师，查看所授课程的学生名单。",
+   "conditions": [
+    "教师已登录系统",
+    "教师是该课程的任课教师",
+    "教师请求查看该课程的学生名单"
+   ],
+   "expected_outcome": "系统允许任课教师查看所授课程的学生名单，返回该课程的学生名单（名单包含的具体信息字段待确认）。",
+   "basis": "REQ-008 业务规则/预期行为：任课教师可以查看所授课程的学生名单；任课教师成功查看所授课程的学生名单。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-02",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "决策表规则2：教师未登录系统时请求查看学生名单。",
+   "description": "决策表规则2：教师未登录系统时请求查看学生名单。",
+   "conditions": [
+    "教师未登录系统（或登录会话已失效）",
+    "教师请求查看某课程的学生名单"
+   ],
+   "expected_outcome": "系统拒绝查看请求，要求教师先登录（提示文案待确认）。",
+   "basis": "REQ-008 前置条件：教师已登录系统（inferred）；未登录时不满足前置条件，无法执行查看操作。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-008-03",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "决策表规则3：教师已登录，但不是该课程的任课教师，请求查看该课程学生名单。",
+   "description": "决策表规则3：教师已登录，但不是该课程的任课教师，请求查看该课程学生名单。",
+   "conditions": [
+    "教师已登录系统",
+    "教师不是该课程的任课教师",
+    "教师请求查看该课程的学生名单"
+   ],
+   "expected_outcome": "系统拒绝查看请求，教师无法查看非本人所授课程的学生名单（提示文案待确认）。",
+   "basis": "REQ-008 约束：教师只能查看自己所授课程的学生名单；前置条件：教师是所授课程的任课教师。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-04",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "业务规则验证：任课教师查看本人所授课程的学生名单，验证只能查看自己所授课程这一约束。",
+   "description": "业务规则验证：任课教师查看本人所授课程的学生名单，验证只能查看自己所授课程这一约束。",
+   "conditions": [
+    "教师已登录系统",
+    "教师是该课程的任课教师",
+    "教师请求查看该课程的学生名单"
+   ],
+   "expected_outcome": "系统仅返回该教师所授课程的学生名单，不包含其他课程的学生信息（名单字段及是否可导出待确认）。",
+   "basis": "REQ-008 约束：教师只能查看自己所授课程的学生名单；业务规则：任课教师可以查看所授课程的学生名单。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-05",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "决策表规则4：教师已登录且是任课教师，但请求查看的课程不存在或不属于任何所授课程（如课程编号无效）。",
+   "description": "决策表规则4：教师已登录且是任课教师，但请求查看的课程不存在或不属于任何所授课程（如课程编号无效）。",
+   "conditions": [
+    "教师已登录系统",
+    "教师是某课程的任课教师",
+    "教师请求查看一个不存在或无效课程的学生名单"
+   ],
+   "expected_outcome": "待确认：系统对无效课程请求的处理方式（拒绝并提示课程不存在，或返回空名单）未在需求中规定。",
+   "basis": "REQ-008 未规定无效课程编号的处理；约束仅说明教师只能查看自己所授课程的学生名单。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-06",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "决策表组合：教师已登录、是任课教师，但课程当前没有学生选课，查看学生名单。",
+   "description": "决策表组合：教师已登录、是任课教师，但课程当前没有学生选课，查看学生名单。",
+   "conditions": [
+    "教师已登录系统",
+    "教师是该课程的任课教师",
+    "该课程当前没有学生选课",
+    "教师请求查看该课程的学生名单"
+   ],
+   "expected_outcome": "待确认：系统对无学生选课的课程返回空名单还是提示无学生信息，需求未规定。",
+   "basis": "REQ-008 未规定空名单场景的预期行为；仅说明任课教师可以查看所授课程的学生名单。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-07",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "状态迁移：教师登录后查看所授课程学生名单，随后退出登录，再次尝试查看。",
+   "description": "状态迁移：教师登录后查看所授课程学生名单，随后退出登录，再次尝试查看。",
+   "conditions": [
+    "教师已登录系统并成功查看所授课程学生名单",
+    "教师退出登录（会话失效）",
+    "教师再次请求查看该课程学生名单"
+   ],
+   "expected_outcome": "退出登录后再次查看请求被拒绝，要求重新登录（提示文案待确认）。",
+   "basis": "REQ-008 前置条件：教师已登录系统；退出登录后不满足前置条件，无法继续查看。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-008-08",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "异常场景：教师已登录且是任课教师，但尝试查看其他教师所授课程的学生名单（越权访问）。",
+   "description": "异常场景：教师已登录且是任课教师，但尝试查看其他教师所授课程的学生名单（越权访问）。",
+   "conditions": [
+    "教师已登录系统",
+    "教师是课程A的任课教师",
+    "教师请求查看课程B（非本人所授）的学生名单"
+   ],
+   "expected_outcome": "待确认：系统对越权查看其他课程学生名单的预期行为（拒绝访问或返回空）未在需求中明确。",
+   "basis": "REQ-008 约束：教师只能查看自己所授课程的学生名单；但越权访问的具体处理方式未规定。",
+   "certainty": "to_confirm"
+  }
+ ],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "选课时间段内学生选课成功",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间处于选课时间段内",
+    "学生已登录系统并进入选课页面"
+   ],
+   "steps": [
+    "学生选择一门可选课程",
+    "学生提交选课请求",
+    "系统处理选课请求"
+   ],
+   "test_data": [
+    {
+     "name": "选课时间段",
+     "value": "2025-09-01 08:00 至 2025-09-10 18:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-09-05 10:00"
+    },
+    {
+     "name": "学生账号",
+     "value": "student001"
+    },
+    {
+     "name": "课程编号",
+     "value": "CS101"
+    }
+   ],
+   "expected_result": "学生选课成功，系统记录该学生的选课结果。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "未设置选课时间段时学生尝试选课",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-02",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "教务管理员未设置选课时间段",
+    "学生已登录系统并进入选课页面"
+   ],
+   "steps": [
+    "学生选择一门课程",
+    "学生提交选课请求",
+    "系统处理选课请求"
+   ],
+   "test_data": [
+    {
+     "name": "选课时间段",
+     "value": "未设置"
+    },
+    {
+     "name": "学生账号",
+     "value": "student001"
+    },
+    {
+     "name": "课程编号",
+     "value": "CS101"
+    }
+   ],
+   "expected_result": "待确认：选课时间段未设置时，系统是否拒绝选课以及具体的拒绝方式与提示内容未在需求中说明。",
+   "certainty": "to_confirm",
+   "notes": "需求仅规定前置条件为已设置选课时间段，未规定未设置时的系统行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "选课时间段外学生尝试选课",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-03",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间不在选课时间段内",
+    "学生已登录系统并进入选课页面"
+   ],
+   "steps": [
+    "学生选择一门课程",
+    "学生提交选课请求",
+    "系统处理选课请求"
+   ],
+   "test_data": [
+    {
+     "name": "选课时间段",
+     "value": "2025-09-01 08:00 至 2025-09-10 18:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-09-15 10:00"
+    },
+    {
+     "name": "学生账号",
+     "value": "student001"
+    },
+    {
+     "name": "课程编号",
+     "value": "CS101"
+    }
+   ],
+   "expected_result": "待确认：选课时间段外学生尝试选课时，系统是否拒绝选课以及具体的拒绝方式与提示内容未在需求中说明。",
+   "certainty": "to_confirm",
+   "notes": "需求约束选课操作仅在选课时间段内允许，但未规定时间段外的系统行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "学生尝试设置或修改选课时间段",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-04",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "教务管理员已设置选课时间段",
+    "学生已登录系统"
+   ],
+   "steps": [
+    "学生进入选课时间段设置功能",
+    "学生尝试设置或修改选课时间段",
+    "学生提交设置请求",
+    "系统处理该请求"
+   ],
+   "test_data": [
+    {
+     "name": "学生账号",
+     "value": "student001"
+    },
+    {
+     "name": "尝试设置的选课时间段",
+     "value": "2025-09-01 08:00 至 2025-09-20 18:00"
+    }
+   ],
+   "expected_result": "待确认：学生设置或修改选课时间段时，系统是否拒绝该操作以及具体的拒绝方式与提示内容未在需求中说明。",
+   "certainty": "to_confirm",
+   "notes": "需求仅规定选课时间段由教务管理员设置，未规定学生越权操作时的系统行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "选课时间段内但不满足其他选课条件时学生尝试选课",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-05",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间处于选课时间段内",
+    "学生不满足其他选课条件（如课程容量已满、学分超限、时间冲突、先修课未修等）",
+    "学生已登录系统并进入选课页面"
+   ],
+   "steps": [
+    "学生选择一门不满足其他选课条件的课程",
+    "学生提交选课请求",
+    "系统处理选课请求"
+   ],
+   "test_data": [
+    {
+     "name": "选课时间段",
+     "value": "2025-09-01 08:00 至 2025-09-10 18:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-09-05 10:00"
+    },
+    {
+     "name": "学生账号",
+     "value": "student001"
+    },
+    {
+     "name": "课程编号",
+     "value": "CS101"
+    },
+    {
+     "name": "不满足的条件",
+     "value": "课程容量已满"
+    }
+   ],
+   "expected_result": "待确认：在选课时间段内但学生不满足其他选课条件时，系统是否拒绝选课以及具体的拒绝方式与提示内容未在需求中说明。",
+   "certainty": "to_confirm",
+   "notes": "需求仅规定选课时间段内可以选课，未规定与其他选课条件共同作用时的系统行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "选课时间段起始时刻学生尝试选课",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-06",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间等于选课时间段的起始时刻",
+    "学生已登录系统并进入选课页面"
+   ],
+   "steps": [
+    "学生选择一门课程",
+    "学生提交选课请求",
+    "系统处理选课请求"
+   ],
+   "test_data": [
+    {
+     "name": "选课时间段",
+     "value": "2025-09-01 08:00 至 2025-09-10 18:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-09-01 08:00"
+    },
+    {
+     "name": "学生账号",
+     "value": "student001"
+    },
+    {
+     "name": "课程编号",
+     "value": "CS101"
+    }
+   ],
+   "expected_result": "待确认：选课时间段起始时刻是否允许选课以及具体的系统行为未在需求中说明。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确时间段的边界口径（是否包含起始时刻）。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "选课时间段结束时刻学生尝试选课",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-07",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "教务管理员已设置选课时间段",
+    "当前时间等于选课时间段的结束时刻",
+    "学生已登录系统并进入选课页面"
+   ],
+   "steps": [
+    "学生选择一门课程",
+    "学生提交选课请求",
+    "系统处理选课请求"
+   ],
+   "test_data": [
+    {
+     "name": "选课时间段",
+     "value": "2025-09-01 08:00 至 2025-09-10 18:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-09-10 18:00"
+    },
+    {
+     "name": "学生账号",
+     "value": "student001"
+    },
+    {
+     "name": "课程编号",
+     "value": "CS101"
+    }
+   ],
+   "expected_result": "待确认：选课时间段结束时刻是否允许选课以及具体的系统行为未在需求中说明。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确时间段的边界口径（是否包含结束时刻）。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "课程容量未满时学生选课成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "课程已设置容量上限 N=50",
+    "学生已选择目标课程",
+    "当前选课人数为 30（< 50）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "选择目标课程并提交选课请求",
+    "查询该课程选课人数",
+    "查询该学生的选课记录"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "50"
+    },
+    {
+     "name": "当前选课人数",
+     "value": "30"
+    },
+    {
+     "name": "学生ID",
+     "value": "S001"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "C001"
+    }
+   ],
+   "expected_result": "选课成功，该课程选课人数由 30 增加为 31，学生选课记录中新增该课程",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "课程容量前一个名额时学生选课成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "课程已设置容量上限 N=50",
+    "学生已选择目标课程",
+    "当前选课人数为 49（= N-1）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "选择目标课程并提交选课请求",
+    "查询该课程选课人数"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "50"
+    },
+    {
+     "name": "当前选课人数",
+     "value": "49"
+    },
+    {
+     "name": "学生ID",
+     "value": "S002"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "C002"
+    }
+   ],
+   "expected_result": "选课成功，该课程选课人数由 49 增加为 50，达到容量上限",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "课程容量已满时学生选课被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "课程已设置容量上限 N=50",
+    "学生已选择目标课程",
+    "当前选课人数为 50（= N）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "选择目标课程并提交选课请求",
+    "查询该课程选课人数"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "50"
+    },
+    {
+     "name": "当前选课人数",
+     "value": "50"
+    },
+    {
+     "name": "学生ID",
+     "value": "S003"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "C003"
+    }
+   ],
+   "expected_result": "选课被拒绝，该课程选课人数保持 50 不变（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝且人数不变）由需求确定，仅提示文案未规定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "课程未设置容量上限时学生选课行为待确认",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "课程未设置容量上限",
+    "学生已选择目标课程"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "选择未设置容量上限的目标课程并提交选课请求",
+    "观察系统响应"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "未设置"
+    },
+    {
+     "name": "学生ID",
+     "value": "S004"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "C004"
+    }
+   ],
+   "expected_result": "待确认：课程未设置容量上限时，系统是否允许选课、是否阻止选课或提示容量未配置，需求未规定",
+   "certainty": "to_confirm",
+   "notes": "需求仅规定已设置容量上限的情形，未设置容量的行为未规定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "学生未选择目标课程时提交选课请求待确认",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "课程已设置容量上限 N=50",
+    "学生未选择目标课程"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "不选择任何课程直接提交选课请求",
+    "观察系统响应"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "50"
+    },
+    {
+     "name": "学生ID",
+     "value": "S005"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "空"
+    }
+   ],
+   "expected_result": "待确认：学生未选择目标课程时，系统是否拒绝选课请求或提示未选择课程，需求未规定",
+   "certainty": "to_confirm",
+   "notes": "前置条件“学生已选择目标课程”为 inferred，未选择时的行为未规定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "课程容量已满时系统阻止选课人数超过容量上限",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-06",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "课程已设置容量上限 N=50",
+    "当前选课人数为 50（= N）",
+    "学生已选择目标课程"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "选择容量已满的目标课程并提交选课请求",
+    "查询该课程选课人数"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "50"
+    },
+    {
+     "name": "当前选课人数",
+     "value": "50"
+    },
+    {
+     "name": "学生ID",
+     "value": "S006"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "C006"
+    }
+   ],
+   "expected_result": "选课被拒绝，该课程选课人数不超过容量上限 50（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝且不超容量）由需求确定，仅提示文案未规定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "容量已满且学生已选课程时选课被拒绝",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-07",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "课程已设置容量上限 N=50",
+    "学生已选择目标课程",
+    "当前选课人数为 50（= N）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "选择容量已满的目标课程并提交选课请求",
+    "查询该课程选课人数"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "50"
+    },
+    {
+     "name": "当前选课人数",
+     "value": "50"
+    },
+    {
+     "name": "学生ID",
+     "value": "S007"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "C007"
+    }
+   ],
+   "expected_result": "选课被拒绝，该课程选课人数保持 50 不变（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝且人数不变）由需求确定，仅提示文案未规定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "容量未满但选课时间冲突时的处理待确认",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "课程已设置容量上限 N=50",
+    "学生已选择目标课程",
+    "当前选课人数为 30（< 50）",
+    "该课程与已选课程上课时间冲突"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "选择容量未满但与已选课程时间冲突的目标课程并提交选课请求",
+    "观察系统响应"
+   ],
+   "test_data": [
+    {
+     "name": "课程容量上限",
+     "value": "50"
+    },
+    {
+     "name": "当前选课人数",
+     "value": "30"
+    },
+    {
+     "name": "学生ID",
+     "value": "S008"
+    },
+    {
+     "name": "目标课程ID",
+     "value": "C008"
+    },
+    {
+     "name": "冲突已选课程ID",
+     "value": "C009"
+    }
+   ],
+   "expected_result": "待确认：选课请求因时间冲突被拒绝，但容量未满时系统是否优先检查时间冲突、拒绝原因及提示信息未规定",
+   "certainty": "to_confirm",
+   "notes": "REQ-002 与 REQ-004 组合条件的交互规则未在需求中明确",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-016",
+   "title": "选课后总学分处于12～25有效区间内选课成功",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "17"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "20"
+    }
+   ],
+   "expected_result": "选课成功，选课后该学期累计总学分为20学分，处于12到25学分之间。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-017",
+   "title": "选课后总学分恰好等于下限12学分选课成功",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "9"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "12"
+    }
+   ],
+   "expected_result": "选课成功，选课后该学期累计总学分为12学分，满足不少于12学分的要求。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-018",
+   "title": "选课后总学分恰好等于上限25学分选课成功",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "22"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "25"
+    }
+   ],
+   "expected_result": "选课成功，选课后该学期累计总学分为25学分，满足不超过25学分的要求。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-019",
+   "title": "选课后总学分达到26学分超出上限被拒绝",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "23"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "26"
+    }
+   ],
+   "expected_result": "待确认：选课应被拒绝（总学分不得超过25学分），但系统拒绝的具体行为（提示文案、错误码、是否回滚选课）需求未说明。",
+   "certainty": "to_confirm",
+   "notes": "核心结论（拒绝）可由上限25学分确定，但拒绝后的具体行为未规定，故标记待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-020",
+   "title": "选课后总学分仅为11学分低于下限被拒绝",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-05",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "8"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "11"
+    }
+   ],
+   "expected_result": "待确认：总学分不得少于12学分，但系统在总学分低于12时的具体行为（是否拒绝、是否允许暂时低于下限）需求未说明。",
+   "certainty": "to_confirm",
+   "notes": "核心结论（是否拒绝）需求未明确，故标记待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-021",
+   "title": "前置条件不满足时直接触发学分校验",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "学生未选课程且未准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "在未选课程且未准备选课的情况下直接触发学分校验",
+    "系统返回处理结果"
+   ],
+   "test_data": [
+    {
+     "name": "学生选课状态",
+     "value": "未选课程且未准备选课"
+    },
+    {
+     "name": "已选学分",
+     "value": "0"
+    }
+   ],
+   "expected_result": "待确认：前置条件不满足时应被拒绝或给出相应提示，但需求未说明具体行为。",
+   "certainty": "to_confirm",
+   "notes": "前置条件不满足时的具体行为需求未说明。",
+   "source": "generated",
+   "status": "needs_review",
+   "duplicate_of": null,
+   "review_notes": [
+    "前置条件“学生已选课程或准备选课”是需求约束，用例有意违反该前置条件，但需求未定义前置条件不满足时的行为，预期结果无法从需求得到支持；且该场景与学分上下限约束无直接关系，测试价值有限。"
+   ],
+   "round": 0
+  },
+  {
+   "id": "TC-022",
+   "title": "同时满足下限与上限约束时业务规则整体正确执行",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统校验选课后总学分不少于12学分且不超过25学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "15"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "5"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "20"
+    }
+   ],
+   "expected_result": "选课成功，选课后该学期累计总学分为20学分，满足不少于12学分且不超过25学分的约束。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-023",
+   "title": "退课后总学分低于12学分时下限约束与退课规则的组合行为",
+   "requirement_ids": [
+    "REQ-003",
+    "REQ-006"
+   ],
+   "scenario_id": "SC-003-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "学生已选课程",
+    "学生在开课后两周内执行退课（符合REQ-006）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生在开课后两周内选择一门已选课程执行退课",
+    "系统计算退课后该学期累计总学分",
+    "系统返回退课结果"
+   ],
+   "test_data": [
+    {
+     "name": "退课前累计总学分",
+     "value": "14"
+    },
+    {
+     "name": "退课课程学分",
+     "value": "4"
+    },
+    {
+     "name": "退课后累计总学分",
+     "value": "10"
+    }
+   ],
+   "expected_result": "待确认：退课后总学分低于12学分时，系统是否允许退课、是否触发下限校验或如何处理，需求未说明。",
+   "certainty": "to_confirm",
+   "notes": "学分下限12与退课规则（REQ-006）可能冲突，需求未说明处理方式。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-024",
+   "title": "选课后总学分恰好为11学分（下限外相邻值）被拒绝",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "8"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "11"
+    }
+   ],
+   "expected_result": "待确认：总学分不得少于12学分，系统应拒绝该选课或给出相应提示，但需求未说明具体行为。",
+   "certainty": "to_confirm",
+   "notes": "补充下限外相邻边界值，与C5数据相同，仅用于确认边界判定；若C5已覆盖可忽略。",
+   "source": "review",
+   "status": "duplicate",
+   "duplicate_of": "TC-020",
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-025",
+   "title": "选课后总学分恰好为26学分（上限外相邻值）被拒绝",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "23"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "26"
+    }
+   ],
+   "expected_result": "待确认：总学分不得超过25学分，系统应拒绝该选课或给出相应提示，但需求未说明具体行为。",
+   "certainty": "to_confirm",
+   "notes": "补充上限外相邻边界值，与C4数据相同，仅用于确认边界判定；若C4已覆盖可忽略。",
+   "source": "review",
+   "status": "duplicate",
+   "duplicate_of": "TC-019",
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-026",
+   "title": "选课后总学分远高于上限（如30学分）被拒绝",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "学生已选课程或准备选课"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "学生选择一门课程并提交选课",
+    "系统计算选课后该学期累计总学分",
+    "系统返回选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "选课前已选学分",
+     "value": "27"
+    },
+    {
+     "name": "本次选课学分",
+     "value": "3"
+    },
+    {
+     "name": "选课后累计总学分",
+     "value": "30"
+    }
+   ],
+   "expected_result": "待确认：总学分不得超过25学分，系统应拒绝该选课或给出相应提示，但需求未说明具体行为。",
+   "certainty": "to_confirm",
+   "notes": "补充远离上限的越界值，验证上限约束的通用性。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-027",
+   "title": "目标课程与已选课程上课时间完全不重叠时选课成功",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课",
+    "目标课程有上课时间信息",
+    "目标课程的上课时间与已选课程的上课时间不冲突"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看已选课程列表"
+   ],
+   "test_data": [
+    {
+     "name": "已选课程上课时间",
+     "value": "周一 08:00-10:00"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "周一 10:00-12:00（与已选课程完全不重叠）"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "选课成功，目标课程加入学生已选课程列表。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-028",
+   "title": "目标课程与已选课程上课时间首尾相接时的冲突判定",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-02",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "学生已选课程或准备选课",
+    "目标课程有上课时间信息",
+    "目标课程开始时间等于已选课程结束时间（时间区间相邻但不重叠）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "已选课程上课时间",
+     "value": "周一 10:00-12:00"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "周一 12:00-14:00（开始时间等于已选课程结束时间）"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "待确认：需求未明确上课时间冲突的判定规则（是否包含首尾相接、是否按时间重叠判定），无法确定该边界情形下选课成功还是被拒绝。",
+   "certainty": "to_confirm",
+   "notes": "需人工确认首尾相接是否判定为冲突。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-029",
+   "title": "目标课程与已选课程上课时间部分重叠时的冲突判定",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-03",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "学生已选课程或准备选课",
+    "目标课程有上课时间信息",
+    "目标课程与已选课程的上课时间存在部分重叠"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "已选课程上课时间",
+     "value": "周一 10:00-12:00"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "周一 11:00-13:00（与已选课程部分重叠）"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "待确认：需求未明确上课时间冲突的判定规则（部分重叠是否算冲突），无法确定该情形下选课成功还是被拒绝。",
+   "certainty": "to_confirm",
+   "notes": "需人工确认部分重叠是否判定为冲突。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-030",
+   "title": "目标课程与已选课程上课时间完全重叠时业务规则执行",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-04",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课",
+    "目标课程有上课时间信息",
+    "目标课程的上课时间与已选课程的上课时间完全重叠"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "已选课程上课时间",
+     "value": "周一 10:00-12:00"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "周一 10:00-12:00（与已选课程完全重叠）"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "选课请求被拒绝，目标课程不加入学生已选课程列表（冲突时系统的具体提示方式、错误码等待确认）。",
+   "certainty": "to_confirm",
+   "notes": "核心结论（拒绝）可由需求确定，但冲突时系统的具体行为未说明，故标记待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-031",
+   "title": "学生未选任何课程且未处于准备选课状态时的系统行为",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "学生未选任何课程且未处于准备选课状态（前置条件不满足）",
+    "目标课程有上课时间信息"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "学生已选课程",
+     "value": "无"
+    },
+    {
+     "name": "学生状态",
+     "value": "未处于准备选课状态"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "周一 10:00-12:00"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "待确认：需求未说明前置条件“学生已选课程或准备选课”不满足时系统的具体行为（拒绝选课、提示信息等），无法确定预期结果。",
+   "certainty": "to_confirm",
+   "notes": "需人工确认前置条件不满足时的系统行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-032",
+   "title": "目标课程缺少上课时间信息时的系统行为",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "学生已选课程或准备选课（前置条件满足）",
+    "目标课程没有上课时间信息（前置条件不满足）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "已选课程上课时间",
+     "value": "周一 08:00-10:00"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "无（未配置上课时间信息）"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "待确认：需求未说明课程缺少上课时间信息时系统的具体行为（拒绝选课、提示信息等），无法确定预期结果。",
+   "certainty": "to_confirm",
+   "notes": "需人工确认课程缺少上课时间信息时的系统行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-033",
+   "title": "时间不冲突且满足选课时间段、容量、学分条件时选课成功",
+   "requirement_ids": [
+    "REQ-004",
+    "REQ-001",
+    "REQ-002",
+    "REQ-003"
+   ],
+   "scenario_id": "SC-004-07",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课",
+    "目标课程有上课时间信息",
+    "目标课程与已选课程上课时间不冲突",
+    "处于教务管理员设置的选课时间段内",
+    "目标课程选课人数未达到容量上限",
+    "选课后总学分不超过 25 学分"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看已选课程列表"
+   ],
+   "test_data": [
+    {
+     "name": "已选课程上课时间",
+     "value": "周一 08:00-10:00"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "周一 10:00-12:00（不冲突）"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段内"
+    },
+    {
+     "name": "目标课程已选人数/容量",
+     "value": "30/50（未满）"
+    },
+    {
+     "name": "选课后总学分",
+     "value": "20 学分（不超过 25 学分）"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "选课成功，目标课程加入学生已选课程列表。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-034",
+   "title": "时间冲突且其他条件均满足时时间冲突规则优先执行",
+   "requirement_ids": [
+    "REQ-004",
+    "REQ-001",
+    "REQ-002",
+    "REQ-003"
+   ],
+   "scenario_id": "SC-004-08",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "学生已选课程或准备选课",
+    "目标课程有上课时间信息",
+    "目标课程与已选课程上课时间冲突",
+    "处于教务管理员设置的选课时间段内",
+    "目标课程选课人数未达到容量上限",
+    "选课后总学分不超过 25 学分"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面，选择目标课程",
+    "提交选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "已选课程上课时间",
+     "value": "周一 10:00-12:00"
+    },
+    {
+     "name": "目标课程上课时间",
+     "value": "周一 10:00-12:00（冲突）"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段内"
+    },
+    {
+     "name": "目标课程已选人数/容量",
+     "value": "30/50（未满）"
+    },
+    {
+     "name": "选课后总学分",
+     "value": "20 学分（不超过 25 学分）"
+    },
+    {
+     "name": "学生ID",
+     "value": "S2024001"
+    }
+   ],
+   "expected_result": "选课请求被拒绝，目标课程不加入学生已选课程列表（冲突时系统的具体提示方式、错误码等待确认）。",
+   "certainty": "to_confirm",
+   "notes": "核心结论（拒绝）可由需求确定，但冲突时系统的具体行为未说明，故标记待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-035",
+   "title": "已修完先修课程的学生在选课时间段内选修该课程",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "课程设置了先修课程要求",
+    "学生已修完该课程指定的先修课程",
+    "当前时间处于教务管理员设置的选课时间段内（REQ-001）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面并选择设置了先修课程要求的课程",
+    "提交该课程的选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "课程编号",
+     "value": "C001（已设置先修课程要求）"
+    },
+    {
+     "name": "先修课程编号",
+     "value": "C000"
+    },
+    {
+     "name": "学生先修课程完成状态",
+     "value": "已修完"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段内"
+    }
+   ],
+   "expected_result": "学生可以选修该课程，选课成功。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-036",
+   "title": "未修完先修课程的学生在选课时间段内尝试选修该课程",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-02",
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "课程设置了先修课程要求",
+    "学生未修完该课程指定的先修课程",
+    "当前时间处于教务管理员设置的选课时间段内（REQ-001）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面并选择设置了先修课程要求的课程",
+    "提交该课程的选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "课程编号",
+     "value": "C001（已设置先修课程要求）"
+    },
+    {
+     "name": "先修课程编号",
+     "value": "C000"
+    },
+    {
+     "name": "学生先修课程完成状态",
+     "value": "未修完"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段内"
+    }
+   ],
+   "expected_result": "学生未修完先修课程时，系统应拒绝其选修该课程（拒绝的具体行为、提示内容、是否允许提交选课请求待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未说明未修完先修课程时系统的具体行为。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-037",
+   "title": "先修课程完成标准未明确时验证系统对“已修完”的判定",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-03",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "课程设置了先修课程要求",
+    "学生修读过该先修课程，但完成标准（如成绩是否合格）未明确",
+    "当前时间处于教务管理员设置的选课时间段内（REQ-001）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面并选择设置了先修课程要求的课程",
+    "提交该课程的选课请求",
+    "查看系统对先修课程“已修完”的判定结果及选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "课程编号",
+     "value": "C001（已设置先修课程要求）"
+    },
+    {
+     "name": "先修课程编号",
+     "value": "C000"
+    },
+    {
+     "name": "学生先修课程修读情况",
+     "value": "已修读，完成标准未明确（如成绩是否合格未定义）"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段内"
+    }
+   ],
+   "expected_result": "待确认：先修课程的完成标准未明确，无法确定系统判定“已修完”的条件，因此无法确定学生是否满足先修要求、能否选修该课程。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确先修课程的完成标准（如成绩合格）。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-038",
+   "title": "课程未设置先修课程要求时学生选修该课程",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-04",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "课程未设置先修课程要求",
+    "学生未修读任何先修课程",
+    "当前时间处于教务管理员设置的选课时间段内（REQ-001）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面并选择未设置先修课程要求的课程",
+    "提交该课程的选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "课程编号",
+     "value": "C002（未设置先修课程要求）"
+    },
+    {
+     "name": "学生先修课程修读情况",
+     "value": "未修读任何先修课程"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段内"
+    }
+   ],
+   "expected_result": "学生可以选修该课程，选课成功（先修校验不适用）。",
+   "certainty": "confirmed",
+   "notes": "需求规定选修某些课程需要先修完指定先修课程，未设置先修要求的课程不受该约束限制。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-039",
+   "title": "已修完先修课程但不在选课时间段内选修该课程",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-05",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "课程设置了先修课程要求",
+    "学生已修完该课程指定的先修课程",
+    "当前时间不在教务管理员设置的选课时间段内（REQ-001）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面并选择设置了先修课程要求的课程",
+    "提交该课程的选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "课程编号",
+     "value": "C001（已设置先修课程要求）"
+    },
+    {
+     "name": "先修课程编号",
+     "value": "C000"
+    },
+    {
+     "name": "学生先修课程完成状态",
+     "value": "已修完"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段外"
+    }
+   ],
+   "expected_result": "学生不能选修该课程，选课被拒绝（因不在选课时间段内）。",
+   "certainty": "confirmed",
+   "notes": "选课时间约束独立于先修要求，依据 REQ-001。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-040",
+   "title": "课程设置了先修要求但系统未配置具体先修课程时学生尝试选修",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-06",
+   "type": "exception",
+   "priority": "low",
+   "preconditions": [
+    "课程设置了先修课程要求",
+    "系统未配置该课程的具体先修课程",
+    "当前时间处于教务管理员设置的选课时间段内（REQ-001）"
+   ],
+   "steps": [
+    "学生登录选课系统",
+    "进入选课页面并选择设置了先修课程要求但未配置具体先修课程的课程",
+    "提交该课程的选课请求",
+    "查看选课结果"
+   ],
+   "test_data": [
+    {
+     "name": "课程编号",
+     "value": "C003（设置了先修课程要求但未配置具体先修课程）"
+    },
+    {
+     "name": "具体先修课程配置",
+     "value": "未配置"
+    },
+    {
+     "name": "当前时间",
+     "value": "选课时间段内"
+    }
+   ],
+   "expected_result": "待确认：哪些课程有先修要求以及具体先修课程未说明，无法构造先修校验的测试数据，也无法确定系统在未配置具体先修课程时的行为。",
+   "certainty": "to_confirm",
+   "notes": "需求未说明哪些课程有先修要求及具体先修课程。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-041",
+   "title": "学生在开课后两周内退课，退课成功且名额释放",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "学生已选该课程",
+    "当前时间在开课后两周内"
+   ],
+   "steps": [
+    "学生登录系统并进入已选课程列表",
+    "选择目标课程并点击退课",
+    "确认退课操作",
+    "查询该课程已选人数/剩余名额"
+   ],
+   "test_data": [
+    {
+     "name": "学生账号",
+     "value": "student_001"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "开课时间",
+     "value": "2024-03-01 00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2024-03-04 00:00（开课后第3天）"
+    }
+   ],
+   "expected_result": "退课成功，该课程名额释放（名额释放的具体时机待确认：立即释放还是延迟释放未说明）",
+   "certainty": "to_confirm",
+   "notes": "名额释放时机需求未明确，核心结论（退课成功、名额释放）由需求支持，但释放机制待确认。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-042",
+   "title": "在开课后恰好两周（边界时刻）退课",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "学生已选该课程",
+    "当前时间恰好为开课后两周的边界时刻"
+   ],
+   "steps": [
+    "学生登录系统并进入已选课程列表",
+    "选择目标课程并点击退课",
+    "确认退课操作",
+    "查询退课结果"
+   ],
+   "test_data": [
+    {
+     "name": "学生账号",
+     "value": "student_001"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "开课时间",
+     "value": "2024-03-01 00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2024-03-15 00:00（开课后恰好两周）"
+    }
+   ],
+   "expected_result": "待确认：需求仅规定“开课后两周内可以退课”，未说明恰好两周（边界时刻）是否属于“两周内”，无法确定退课成功还是被拒绝",
+   "certainty": "to_confirm",
+   "notes": "边界时刻是否属于“两周内”需求未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-043",
+   "title": "学生未选该课程时尝试退课",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-03",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "学生未选该课程",
+    "当前时间在开课后两周内"
+   ],
+   "steps": [
+    "学生登录系统并进入课程列表",
+    "选择未选的课程并尝试退课",
+    "确认退课操作",
+    "查询退课结果及课程名额"
+   ],
+   "test_data": [
+    {
+     "name": "学生账号",
+     "value": "student_002"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "选课状态",
+     "value": "未选"
+    },
+    {
+     "name": "当前时间",
+     "value": "2024-03-04 00:00（开课后第3天）"
+    }
+   ],
+   "expected_result": "退课被拒绝，不产生退课结果，课程名额不变（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝退课、名额不变）可由前置条件“学生已选课程”确定，仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-044",
+   "title": "开课后超过两周尝试退课",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "学生已选该课程",
+    "当前时间已超过开课后两周"
+   ],
+   "steps": [
+    "学生登录系统并进入已选课程列表",
+    "选择目标课程并点击退课",
+    "确认退课操作",
+    "查询退课结果"
+   ],
+   "test_data": [
+    {
+     "name": "学生账号",
+     "value": "student_001"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "开课时间",
+     "value": "2024-03-01 00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2024-03-16 00:00（开课后第15天，超过两周）"
+    }
+   ],
+   "expected_result": "待确认：需求未说明开课后超过两周是否允许退课，无法确定退课成功还是被拒绝",
+   "certainty": "to_confirm",
+   "notes": "开放问题：开课后超过两周是否允许退课未说明。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-045",
+   "title": "退课后课程名额释放，使其他学生可重新选课",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-05",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "学生已选该课程",
+    "当前时间在开课后两周内",
+    "退课操作成功"
+   ],
+   "steps": [
+    "学生登录系统并进入已选课程列表",
+    "选择目标课程并点击退课",
+    "确认退课操作",
+    "查询该课程已选人数/剩余名额",
+    "另一学生尝试选择该课程"
+   ],
+   "test_data": [
+    {
+     "name": "学生账号",
+     "value": "student_001"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "课程容量",
+     "value": "50"
+    },
+    {
+     "name": "退课前已选人数",
+     "value": "50"
+    },
+    {
+     "name": "当前时间",
+     "value": "2024-03-04 00:00（开课后第3天）"
+    }
+   ],
+   "expected_result": "退课后该课程名额释放，课程已选人数减少（名额释放的具体机制待确认：立即释放还是延迟释放未说明）",
+   "certainty": "to_confirm",
+   "notes": "名额释放机制（立即/延迟）需求未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-046",
+   "title": "学生已选课程且处于开课后两周内，退课时间条件与名额释放条件组合验证",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-06",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "学生已选该课程",
+    "当前时间在开课后两周内",
+    "退课操作触发名额释放"
+   ],
+   "steps": [
+    "学生登录系统并进入已选课程列表",
+    "选择目标课程并点击退课",
+    "确认退课操作",
+    "查询退课结果及课程名额变化"
+   ],
+   "test_data": [
+    {
+     "name": "学生账号",
+     "value": "student_001"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "开课时间",
+     "value": "2024-03-01 00:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2024-03-04 00:00（开课后第3天）"
+    },
+    {
+     "name": "退课前已选人数",
+     "value": "30"
+    }
+   ],
+   "expected_result": "退课成功且名额释放（名额释放的具体时机待确认：立即释放还是延迟释放未说明）",
+   "certainty": "to_confirm",
+   "notes": "名额释放时机需求未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-047",
+   "title": "课程选课人数已确定且少于10人时，教务管理员执行课程取消操作",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "课程选课人数已确定",
+    "教务管理员已登录系统并具有课程管理权限"
+   ],
+   "steps": [
+    "确认目标课程的选课人数已确定",
+    "查看该课程当前选课人数为9人",
+    "教务管理员对该课程发起取消课程操作",
+    "观察系统对取消操作的处理结果及课程状态变化"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "9"
+    },
+    {
+     "name": "操作人角色",
+     "value": "教务管理员"
+    },
+    {
+     "name": "操作类型",
+     "value": "取消课程"
+    }
+   ],
+   "expected_result": "待确认：课程“可能被取消”，需求未明确取消的决策者（教务管理员还是系统自动）及触发条件，无法确定操作是否成功执行、课程状态是否变为已取消。",
+   "certainty": "to_confirm",
+   "notes": "对应场景 SC-007-01；需求 open_questions 指出取消决策者未明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-048",
+   "title": "选课人数为9人（临界点以下）时课程取消条件判定",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "课程选课人数已确定"
+   ],
+   "steps": [
+    "确认目标课程的选课人数已确定",
+    "查看该课程当前选课人数为9人",
+    "依据“选课人数少于10人”规则判定该课程是否满足取消条件",
+    "观察课程是否被取消"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "9"
+    }
+   ],
+   "expected_result": "待确认：9人满足“少于10人”的条件，但“可能被取消”未说明是否必然取消、由谁决策，无法确定课程是否被取消。",
+   "certainty": "to_confirm",
+   "notes": "对应场景 SC-007-02；边界值临界点以下。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-049",
+   "title": "选课人数为10人（临界点）时课程取消条件判定",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "课程选课人数已确定"
+   ],
+   "steps": [
+    "确认目标课程的选课人数已确定",
+    "查看该课程当前选课人数为10人",
+    "依据“选课人数少于10人”规则判定该课程是否满足取消条件",
+    "观察课程是否因该规则被取消"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "10"
+    }
+   ],
+   "expected_result": "课程不满足“选课人数少于10人”的取消条件，不应因该规则被取消（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "对应场景 SC-007-03；10人不属于“少于10人”，核心结论可由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-050",
+   "title": "选课人数为11人（临界点以上）时课程取消条件判定",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "课程选课人数已确定"
+   ],
+   "steps": [
+    "确认目标课程的选课人数已确定",
+    "查看该课程当前选课人数为11人",
+    "依据“选课人数少于10人”规则判定该课程是否满足取消条件",
+    "观察课程是否因该规则被取消"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "11"
+    }
+   ],
+   "expected_result": "课程不满足“选课人数少于10人”的取消条件，不应因该规则被取消（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "对应场景 SC-007-04；11人不属于“少于10人”，核心结论可由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-051",
+   "title": "前置条件不满足：课程选课人数尚未确定时进行课程取消判定",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "课程选课人数尚未确定"
+   ],
+   "steps": [
+    "确认目标课程的选课人数尚未确定",
+    "教务管理员尝试依据人数规则对该课程发起取消操作",
+    "观察系统对取消操作的处理结果及提示"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数状态",
+     "value": "未确定"
+    },
+    {
+     "name": "操作人角色",
+     "value": "教务管理员"
+    },
+    {
+     "name": "操作类型",
+     "value": "取消课程"
+    }
+   ],
+   "expected_result": "待确认：需求未规定选课人数未确定时的系统行为，无法确定操作是否被拒绝或给出何种提示。",
+   "certainty": "to_confirm",
+   "notes": "对应场景 SC-007-05；前置条件为 inferred，需求未规定异常处理。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-052",
+   "title": "选课人数少于10人（等价类：满足取消条件）时课程取消规则执行",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-06",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "课程选课人数已确定"
+   ],
+   "steps": [
+    "确认目标课程的选课人数已确定",
+    "查看该课程当前选课人数为5人",
+    "依据“选课人数少于10人”规则判定该课程是否满足取消条件",
+    "观察课程最终状态"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "5"
+    }
+   ],
+   "expected_result": "待确认：5人满足“少于10人”条件，但“可能被取消”未明确是否必然取消及决策者，无法确定课程最终状态。",
+   "certainty": "to_confirm",
+   "notes": "对应场景 SC-007-06；等价类划分满足取消条件。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-053",
+   "title": "选课人数不少于10人（等价类：不满足取消条件）时课程取消规则不触发",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "课程选课人数已确定"
+   ],
+   "steps": [
+    "确认目标课程的选课人数已确定",
+    "查看该课程当前选课人数为15人",
+    "依据“选课人数少于10人”规则判定该课程是否满足取消条件",
+    "观察课程是否因该规则被取消"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "15"
+    }
+   ],
+   "expected_result": "课程不满足“选课人数少于10人”的取消条件，不应因该规则被取消（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "对应场景 SC-007-07；15人不属于“少于10人”，核心结论可由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-054",
+   "title": "选课人数少于10人且课程容量上限已满（受REQ-002约束）时课程取消判定",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-002"
+   ],
+   "scenario_id": "SC-007-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "课程选课人数已确定",
+    "课程容量上限为8人",
+    "选课人数已达到容量上限"
+   ],
+   "steps": [
+    "确认目标课程的选课人数已确定",
+    "查看该课程当前选课人数为8人，且已达到容量上限8人",
+    "依据“选课人数少于10人”规则判定该课程是否满足取消条件",
+    "观察课程是否被取消"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "8"
+    },
+    {
+     "name": "课程容量上限",
+     "value": "8"
+    },
+    {
+     "name": "容量状态",
+     "value": "已满"
+    }
+   ],
+   "expected_result": "待确认：课程满足“少于10人”的取消条件，但需求未说明容量已满等其他因素是否影响取消决策，无法确定课程是否被取消。",
+   "certainty": "to_confirm",
+   "notes": "对应场景 SC-007-08；多条件组合，涉及 REQ-002 容量上限规则。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-055",
+   "title": "课程因选课人数少于10人被取消后，已选课学生的退课与名额释放状态迁移",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-006"
+   ],
+   "scenario_id": "SC-007-09",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "课程选课人数为6人（少于10人）",
+    "课程被取消（假设取消操作已执行）",
+    "已选课学生处于已选课状态"
+   ],
+   "steps": [
+    "确认目标课程选课人数为6人",
+    "执行课程取消操作，使课程处于已取消状态",
+    "观察已选课学生的选课状态变化",
+    "观察课程名额是否释放及是否通知学生"
+   ],
+   "test_data": [
+    {
+     "name": "课程选课人数",
+     "value": "6"
+    },
+    {
+     "name": "课程状态",
+     "value": "已取消"
+    },
+    {
+     "name": "学生选课状态",
+     "value": "已选课"
+    }
+   ],
+   "expected_result": "待确认：需求未说明取消课程后已选课学生的处理方式（是否自动退课、名额是否释放、是否通知），无法确定学生状态与名额变化。",
+   "certainty": "to_confirm",
+   "notes": "对应场景 SC-007-09；涉及 REQ-006 退课后名额释放规则，需求未明确取消后处理方式。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-056",
+   "title": "任课教师查看所授课程学生名单",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "教师已登录系统",
+    "教师是该课程的任课教师"
+   ],
+   "steps": [
+    "教师登录系统",
+    "教师进入所授课程的学生名单页面",
+    "教师请求查看该课程的学生名单"
+   ],
+   "test_data": [
+    {
+     "name": "教师账号",
+     "value": "teacher_A"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "教师与课程关系",
+     "value": "teacher_A 是 COURSE-001 的任课教师"
+    }
+   ],
+   "expected_result": "系统允许任课教师查看所授课程的学生名单，返回该课程的学生名单（名单包含的具体信息字段待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-057",
+   "title": "未登录教师请求查看学生名单被拒绝",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-02",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "教师未登录系统（或登录会话已失效）"
+   ],
+   "steps": [
+    "教师未登录系统",
+    "教师请求查看某课程的学生名单"
+   ],
+   "test_data": [
+    {
+     "name": "登录状态",
+     "value": "未登录"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    }
+   ],
+   "expected_result": "系统拒绝查看请求，要求教师先登录（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-058",
+   "title": "非任课教师查看该课程学生名单被拒绝",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-03",
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "教师已登录系统",
+    "教师不是该课程的任课教师"
+   ],
+   "steps": [
+    "教师登录系统",
+    "教师请求查看非本人所授课程的学生名单"
+   ],
+   "test_data": [
+    {
+     "name": "教师账号",
+     "value": "teacher_B"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "教师与课程关系",
+     "value": "teacher_B 不是 COURSE-001 的任课教师"
+    }
+   ],
+   "expected_result": "系统拒绝查看请求，教师无法查看非本人所授课程的学生名单（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-059",
+   "title": "任课教师仅能查看本人所授课程学生名单",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-04",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "教师已登录系统",
+    "教师是该课程的任课教师"
+   ],
+   "steps": [
+    "教师登录系统",
+    "教师请求查看本人所授课程的学生名单",
+    "检查返回名单是否仅包含该课程学生"
+   ],
+   "test_data": [
+    {
+     "name": "教师账号",
+     "value": "teacher_A"
+    },
+    {
+     "name": "所授课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "其他课程编号",
+     "value": "COURSE-002"
+    }
+   ],
+   "expected_result": "系统仅返回该教师所授课程的学生名单，不包含其他课程的学生信息（名单字段及是否可导出待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-060",
+   "title": "任课教师请求查看无效课程学生名单",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-05",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "教师已登录系统",
+    "教师是某课程的任课教师"
+   ],
+   "steps": [
+    "教师登录系统",
+    "教师请求查看一个不存在或无效课程的学生名单"
+   ],
+   "test_data": [
+    {
+     "name": "教师账号",
+     "value": "teacher_A"
+    },
+    {
+     "name": "课程编号",
+     "value": "INVALID-COURSE-999"
+    }
+   ],
+   "expected_result": "待确认：系统对无效课程请求的处理方式（拒绝并提示课程不存在，或返回空名单）未在需求中规定。",
+   "certainty": "to_confirm",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-061",
+   "title": "任课教师查看无学生选课课程的学生名单",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-06",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "教师已登录系统",
+    "教师是该课程的任课教师",
+    "该课程当前没有学生选课"
+   ],
+   "steps": [
+    "教师登录系统",
+    "教师请求查看无学生选课课程的学生名单"
+   ],
+   "test_data": [
+    {
+     "name": "教师账号",
+     "value": "teacher_A"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-003"
+    },
+    {
+     "name": "选课人数",
+     "value": "0"
+    }
+   ],
+   "expected_result": "待确认：系统对无学生选课的课程返回空名单还是提示无学生信息，需求未规定。",
+   "certainty": "to_confirm",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-062",
+   "title": "教师退出登录后再次查看学生名单被拒绝",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-07",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "教师已登录系统并成功查看所授课程学生名单"
+   ],
+   "steps": [
+    "教师登录系统并成功查看所授课程学生名单",
+    "教师退出登录（会话失效）",
+    "教师再次请求查看该课程学生名单"
+   ],
+   "test_data": [
+    {
+     "name": "教师账号",
+     "value": "teacher_A"
+    },
+    {
+     "name": "课程编号",
+     "value": "COURSE-001"
+    },
+    {
+     "name": "登录状态",
+     "value": "已退出登录"
+    }
+   ],
+   "expected_result": "退出登录后再次查看请求被拒绝，要求重新登录（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-063",
+   "title": "教师越权查看其他教师所授课程学生名单",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-08",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "教师已登录系统",
+    "教师是课程A的任课教师"
+   ],
+   "steps": [
+    "教师登录系统",
+    "教师请求查看课程B（非本人所授）的学生名单"
+   ],
+   "test_data": [
+    {
+     "name": "教师账号",
+     "value": "teacher_A"
+    },
+    {
+     "name": "本人所授课程编号",
+     "value": "COURSE-A"
+    },
+    {
+     "name": "非本人所授课程编号",
+     "value": "COURSE-B"
+    }
+   ],
+   "expected_result": "待确认：系统对越权查看其他课程学生名单的预期行为（拒绝访问或返回空）未在需求中明确。",
+   "certainty": "to_confirm",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": {
+  "total_requirements": 8,
+  "covered_requirements": 8,
+  "fully_covered_requirements": 8,
+  "uncovered_requirements": [],
+  "partial_requirements": [],
+  "coverage_rate": 100.0,
+  "type_coverage_rate": 100.0,
+  "total_cases": 63,
+  "valid_cases": 61,
+  "duplicate_cases": 2,
+  "to_confirm_cases": 37,
+  "type_distribution": {
+   "normal": 8,
+   "boundary": 15,
+   "exception": 15,
+   "business_rule": 10,
+   "combination": 13
+  },
+  "source_distribution": {
+   "generated": 60,
+   "review": 1
+  },
+  "items": [
+   {
+    "requirement_id": "REQ-001",
+    "title": "选课时间段内选课",
+    "case_ids": [
+     "TC-001",
+     "TC-002",
+     "TC-003",
+     "TC-004",
+     "TC-005",
+     "TC-006",
+     "TC-007",
+     "TC-033",
+     "TC-034"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-002",
+    "title": "课程容量上限控制",
+    "case_ids": [
+     "TC-008",
+     "TC-009",
+     "TC-010",
+     "TC-011",
+     "TC-012",
+     "TC-013",
+     "TC-014",
+     "TC-015",
+     "TC-033",
+     "TC-034",
+     "TC-054"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-003",
+    "title": "每学期总学分限制",
+    "case_ids": [
+     "TC-016",
+     "TC-017",
+     "TC-018",
+     "TC-019",
+     "TC-020",
+     "TC-021",
+     "TC-022",
+     "TC-023",
+     "TC-026",
+     "TC-033",
+     "TC-034"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-004",
+    "title": "上课时间冲突检查",
+    "case_ids": [
+     "TC-027",
+     "TC-028",
+     "TC-029",
+     "TC-030",
+     "TC-031",
+     "TC-032",
+     "TC-033",
+     "TC-034"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-005",
+    "title": "先修课程要求",
+    "case_ids": [
+     "TC-035",
+     "TC-036",
+     "TC-037",
+     "TC-038",
+     "TC-039",
+     "TC-040"
+    ],
+    "covered_types": [
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-006",
+    "title": "开课后两周内退课",
+    "case_ids": [
+     "TC-023",
+     "TC-041",
+     "TC-042",
+     "TC-043",
+     "TC-044",
+     "TC-045",
+     "TC-046",
+     "TC-055"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-007",
+    "title": "课程取消条件",
+    "case_ids": [
+     "TC-047",
+     "TC-048",
+     "TC-049",
+     "TC-050",
+     "TC-051",
+     "TC-052",
+     "TC-053",
+     "TC-054",
+     "TC-055"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-008",
+    "title": "教师查看学生名单",
+    "case_ids": [
+     "TC-056",
+     "TC-057",
+     "TC-058",
+     "TC-059",
+     "TC-060",
+     "TC-061",
+     "TC-062",
+     "TC-063"
+    ],
+    "covered_types": [
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   }
+  ]
+ },
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "analysis": 14.29,
+  "quality_check": 27.53,
+  "generation": 84.24
+ },
+ "total_seconds": 126.06,
+ "llm_calls": [
+  {
+   "stage": "analysis",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1546,
+   "completion_tokens": 2769,
+   "latency_ms": 14282,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "quality",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2880,
+   "completion_tokens": 2338,
+   "latency_ms": 27526,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1986,
+   "completion_tokens": 1605,
+   "latency_ms": 9128,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1575,
+   "completion_tokens": 2031,
+   "latency_ms": 14012,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1596,
+   "completion_tokens": 1240,
+   "latency_ms": 10611,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1607,
+   "completion_tokens": 1473,
+   "latency_ms": 23126,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1546,
+   "completion_tokens": 1365,
+   "latency_ms": 25649,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2695,
+   "completion_tokens": 1548,
+   "latency_ms": 9454,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1530,
+   "completion_tokens": 1507,
+   "latency_ms": 16892,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1642,
+   "completion_tokens": 1840,
+   "latency_ms": 21381,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3228,
+   "completion_tokens": 2055,
+   "latency_ms": 10581,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2380,
+   "completion_tokens": 1512,
+   "latency_ms": 8223,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1579,
+   "completion_tokens": 1046,
+   "latency_ms": 35419,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2523,
+   "completion_tokens": 1676,
+   "latency_ms": 9244,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2855,
+   "completion_tokens": 879,
+   "latency_ms": 5387,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3323,
+   "completion_tokens": 251,
+   "latency_ms": 2314,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2414,
+   "completion_tokens": 1619,
+   "latency_ms": 10973,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2533,
+   "completion_tokens": 1365,
+   "latency_ms": 9943,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2721,
+   "completion_tokens": 225,
+   "latency_ms": 3888,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2969,
+   "completion_tokens": 171,
+   "latency_ms": 1290,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2843,
+   "completion_tokens": 158,
+   "latency_ms": 1258,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2856,
+   "completion_tokens": 1954,
+   "latency_ms": 10852,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2567,
+   "completion_tokens": 171,
+   "latency_ms": 4656,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3204,
+   "completion_tokens": 196,
+   "latency_ms": 7923,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2009,
+   "completion_tokens": 1458,
+   "latency_ms": 24746,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2676,
+   "completion_tokens": 376,
+   "latency_ms": 2790,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

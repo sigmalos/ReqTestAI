@@ -1,0 +1,5167 @@
+{
+ "options": {
+  "use_structuring": true,
+  "use_quality_check": false,
+  "use_review": true,
+  "use_coverage_feedback": false,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": {
+  "system_name": "在线购物系统",
+  "requirements": [
+   {
+    "id": "REQ-001",
+    "title": "商品加入购物车",
+    "type": "functional",
+    "description": "用户可以将商品加入购物车，单个商品的购买数量限制为 1-99 件。",
+    "priority": "high",
+    "actors": [
+     "用户"
+    ],
+    "preconditions": [
+     {
+      "content": "用户已登录系统",
+      "certainty": "inferred"
+     },
+     {
+      "content": "商品存在且可购买",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "购买数量",
+      "data_type": "integer",
+      "description": "单个商品加入购物车时的购买数量",
+      "min_value": 1.0,
+      "max_value": 99.0,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": true,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "单个商品的购买数量必须在 1 到 99 件之间",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "单个商品购买数量范围为 1-99 件",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "商品成功加入购物车，购物车中该商品数量为所选数量",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "1. 用户可以将商品加入购物车，单个商品的购买数量为 1-99 件。",
+    "depends_on": [],
+    "certainty": "explicit",
+    "open_questions": [
+     "数量超出 1-99 范围时系统如何处理（拒绝、提示、自动修正）未说明",
+     "同一商品重复加入购物车时数量是累加还是覆盖未说明",
+     "加入购物车是否需要登录未说明"
+    ]
+   },
+   {
+    "id": "REQ-002",
+    "title": "下单库存校验",
+    "type": "functional",
+    "description": "用户提交订单时，系统校验商品库存，库存不足的商品不能下单。",
+    "priority": "high",
+    "actors": [
+     "用户",
+     "系统"
+    ],
+    "preconditions": [
+     {
+      "content": "用户已选择商品并提交订单",
+      "certainty": "explicit"
+     },
+     {
+      "content": "购物车中存在待下单商品",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "提交订单时必须校验商品库存",
+      "certainty": "explicit"
+     },
+     {
+      "content": "库存不足的商品不能下单",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [],
+    "expected_behavior": [
+     {
+      "content": "库存充足时订单提交成功",
+      "certainty": "inferred"
+     },
+     {
+      "content": "库存不足的商品被阻止下单",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [
+     {
+      "content": "库存不足的商品不能下单（具体提示与处理方式未说明）",
+      "certainty": "to_confirm"
+     }
+    ],
+    "source_text": "2. 用户提交订单时，系统校验商品库存，库存不足的商品不能下单。",
+    "depends_on": [
+     "REQ-001"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "库存不足时是整单失败还是仅剔除该商品未说明",
+     "库存校验的时机（提交时/支付时）是否需二次校验未说明",
+     "库存不足时给用户的提示内容未说明"
+    ]
+   },
+   {
+    "id": "REQ-003",
+    "title": "运费计算规则",
+    "type": "business_rule",
+    "description": "订单金额满 99 元免运费，否则收取 10 元运费。",
+    "priority": "high",
+    "actors": [
+     "系统"
+    ],
+    "preconditions": [
+     {
+      "content": "订单已生成并计算订单金额",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "订单金额满 99 元免运费",
+      "certainty": "explicit"
+     },
+     {
+      "content": "订单金额不满 99 元收取 10 元运费",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "免运费门槛为 99 元",
+      "certainty": "explicit"
+     },
+     {
+      "content": "运费金额为 10 元",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "订单金额≥99 元时运费为 0 元",
+      "certainty": "explicit"
+     },
+     {
+      "content": "订单金额<99 元时运费为 10 元",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "3. 订单金额满 99 元免运费，否则收取 10 元运费。",
+    "depends_on": [
+     "REQ-002"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "订单金额是否包含运费本身未说明",
+     "是否包含优惠券抵扣后的金额未说明",
+     "99 元是否含边界（满 99 元即免运费）需确认"
+    ]
+   },
+   {
+    "id": "REQ-004",
+    "title": "支付超时自动取消",
+    "type": "functional",
+    "description": "订单提交后需在 30 分钟内完成支付，超时未支付的订单自动取消。",
+    "priority": "high",
+    "actors": [
+     "用户",
+     "系统"
+    ],
+    "preconditions": [
+     {
+      "content": "订单已提交并处于待支付状态",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "订单提交后需在 30 分钟内完成支付",
+      "certainty": "explicit"
+     },
+     {
+      "content": "超时未支付的订单自动取消",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "支付时限为 30 分钟",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "30 分钟内完成支付则订单进入已支付状态",
+      "certainty": "inferred"
+     },
+     {
+      "content": "超过 30 分钟未支付，订单自动取消",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "4. 订单提交后需要在 30 分钟内完成支付，超时未支付的订单自动取消。",
+    "depends_on": [
+     "REQ-002"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "30 分钟计时起点是订单提交时间还是其他时间未明确",
+     "自动取消后库存是否释放未说明",
+     "取消时是否通知用户未说明"
+    ]
+   },
+   {
+    "id": "REQ-005",
+    "title": "订单状态定义",
+    "type": "functional",
+    "description": "订单状态包括待支付、已支付、已发货、已完成、已取消。",
+    "priority": "medium",
+    "actors": [
+     "系统"
+    ],
+    "preconditions": [],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "订单状态包括待支付、已支付、已发货、已完成、已取消五种",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "订单状态取值范围为：待支付、已支付、已发货、已完成、已取消",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "订单在生命周期中处于上述五种状态之一",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "5. 订单状态包括待支付、已支付、已发货、已完成、已取消。",
+    "depends_on": [],
+    "certainty": "explicit",
+    "open_questions": [
+     "各状态之间的流转规则未说明",
+     "是否存在其他状态（如退款中）未说明"
+    ]
+   },
+   {
+    "id": "REQ-006",
+    "title": "未发货订单全额退款",
+    "type": "functional",
+    "description": "已支付但未发货的订单可以申请全额退款。",
+    "priority": "high",
+    "actors": [
+     "用户"
+    ],
+    "preconditions": [
+     {
+      "content": "订单状态为已支付",
+      "certainty": "explicit"
+     },
+     {
+      "content": "订单尚未发货",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "已支付但未发货的订单可以申请全额退款",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "退款金额为订单全额",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "用户申请退款后订单进入退款流程并全额退款",
+      "certainty": "inferred"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "6. 已支付但未发货的订单可以申请全额退款。",
+    "depends_on": [
+     "REQ-005"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "退款申请是否需要审核未说明",
+     "退款到账时间未说明",
+     "退款后订单状态如何变化未说明"
+    ]
+   },
+   {
+    "id": "REQ-007",
+    "title": "已发货订单退货退款",
+    "type": "functional",
+    "description": "已发货的订单在确认收货后 7 天内可以申请退货退款。",
+    "priority": "high",
+    "actors": [
+     "用户"
+    ],
+    "preconditions": [
+     {
+      "content": "订单已发货",
+      "certainty": "explicit"
+     },
+     {
+      "content": "用户已确认收货",
+      "certainty": "explicit"
+     }
+    ],
+    "inputs": [],
+    "business_rules": [
+     {
+      "content": "已发货的订单在确认收货后 7 天内可以申请退货退款",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "退货退款申请时限为确认收货后 7 天内",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "用户在确认收货后 7 天内可申请退货退款",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "7. 已发货的订单在确认收货后 7 天内可以申请退货退款。",
+    "depends_on": [
+     "REQ-005"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "7 天是自然日还是工作日未说明",
+     "超过 7 天后系统如何处理未说明",
+     "退货退款是否需要商品完好等条件未说明"
+    ]
+   },
+   {
+    "id": "REQ-008",
+    "title": "优惠券使用规则",
+    "type": "business_rule",
+    "description": "每个订单只能使用一张优惠券，优惠后的订单金额不能低于 0 元。",
+    "priority": "high",
+    "actors": [
+     "用户",
+     "系统"
+    ],
+    "preconditions": [
+     {
+      "content": "订单已生成",
+      "certainty": "inferred"
+     },
+     {
+      "content": "用户持有可用优惠券",
+      "certainty": "inferred"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "优惠券",
+      "data_type": "enum",
+      "description": "用户选择使用的优惠券",
+      "min_value": null,
+      "max_value": null,
+      "min_length": null,
+      "max_length": null,
+      "allowed_values": [],
+      "required": false,
+      "certainty": "explicit"
+     }
+    ],
+    "business_rules": [
+     {
+      "content": "每个订单只能使用一张优惠券",
+      "certainty": "explicit"
+     },
+     {
+      "content": "优惠后的订单金额不能低于 0 元",
+      "certainty": "explicit"
+     }
+    ],
+    "constraints": [
+     {
+      "content": "每订单优惠券使用数量上限为 1 张",
+      "certainty": "explicit"
+     },
+     {
+      "content": "优惠后订单金额下限为 0 元",
+      "certainty": "explicit"
+     }
+    ],
+    "expected_behavior": [
+     {
+      "content": "订单使用一张优惠券后金额不低于 0 元",
+      "certainty": "explicit"
+     }
+    ],
+    "error_handling": [],
+    "source_text": "8. 每个订单只能使用一张优惠券，优惠后的订单金额不能低于 0 元。",
+    "depends_on": [
+     "REQ-003"
+    ],
+    "certainty": "explicit",
+    "open_questions": [
+     "优惠券是否可叠加其他优惠未说明",
+     "优惠券抵扣金额超过订单金额时如何处理未说明",
+     "优惠券适用范围和有效期未说明"
+    ]
+   }
+  ],
+  "glossary": [
+   "购物车：用户暂存待购买商品的容器",
+   "订单：用户提交购买请求后生成的交易记录",
+   "优惠券：用于抵扣订单金额的凭证",
+   "运费：订单配送所需支付的费用",
+   "待支付：订单已提交但尚未完成支付的状态",
+   "已支付：订单已完成支付的状态",
+   "已发货：订单商品已发出的状态",
+   "已完成：订单交易完成的状态",
+   "已取消：订单被取消的状态"
+  ]
+ },
+ "source_verified": {
+  "REQ-001": true,
+  "REQ-002": true,
+  "REQ-003": true,
+  "REQ-004": true,
+  "REQ-005": true,
+  "REQ-006": true,
+  "REQ-007": true,
+  "REQ-008": true
+ },
+ "issues": [],
+ "scenarios": [
+  {
+   "id": "SC-001-01",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "用户已登录、商品存在且可购买、购买数量为有效值 2 件时，商品成功加入购物车。",
+   "description": "用户已登录、商品存在且可购买、购买数量为有效值 2 件时，商品成功加入购物车。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量 = 2（1-99 范围内的有效等价类）"
+   ],
+   "expected_outcome": "商品成功加入购物车，购物车中该商品数量为 2 件。",
+   "basis": "REQ-001 业务规则“单个商品的购买数量必须在 1 到 99 件之间”；expected_behavior“商品成功加入购物车，购物车中该商品数量为所选数量”；决策表规则1（全部条件满足执行成功）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-02",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "购买数量取下边界值 1 件，验证下边界有效。",
+   "description": "购买数量取下边界值 1 件，验证下边界有效。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量 = 1（下边界）"
+   ],
+   "expected_outcome": "商品成功加入购物车，购物车中该商品数量为 1 件。",
+   "basis": "REQ-001 约束“单个商品购买数量范围为 1-99 件”，1 为有效下边界；expected_behavior 商品成功加入且数量为所选数量。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-03",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "购买数量取上边界值 99 件，验证上边界有效。",
+   "description": "购买数量取上边界值 99 件，验证上边界有效。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量 = 99（上边界）"
+   ],
+   "expected_outcome": "商品成功加入购物车，购物车中该商品数量为 99 件。",
+   "basis": "REQ-001 约束“单个商品购买数量范围为 1-99 件”，99 为有效上边界；expected_behavior 商品成功加入且数量为所选数量。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-04",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "购买数量取低于下限的边界外值 0 件，验证被拒绝。",
+   "description": "购买数量取低于下限的边界外值 0 件，验证被拒绝。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量 = 0（低于下限）"
+   ],
+   "expected_outcome": "加入购物车操作被拒绝，商品不会以数量 0 加入购物车（具体提示文案待确认）。",
+   "basis": "REQ-001 业务规则“单个商品的购买数量必须在 1 到 99 件之间”，0 不在有效范围内，应被拒绝；决策表规则4（不满足数量约束应被拒绝）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-05",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "购买数量取超出上限的边界外值 100 件，验证被拒绝。",
+   "description": "购买数量取超出上限的边界外值 100 件，验证被拒绝。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量 = 100（超出上限）"
+   ],
+   "expected_outcome": "加入购物车操作被拒绝，商品不会以数量 100 加入购物车（具体提示文案待确认）。",
+   "basis": "REQ-001 业务规则“单个商品的购买数量必须在 1 到 99 件之间”，100 超出有效范围，应被拒绝；决策表规则4（不满足数量约束应被拒绝）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-06",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "购买数量为空/未提供，验证无效等价类的处理。",
+   "description": "购买数量为空/未提供，验证无效等价类的处理。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量未提供（为空）"
+   ],
+   "expected_outcome": "加入购物车操作被拒绝，商品不会以空数量加入购物车（具体提示文案待确认）。",
+   "basis": "REQ-001 输入“购买数量”为必填（required=true）且约束为 1-99 件，空值不满足约束，应被拒绝；等价类划分中空值为无效等价类。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-001-07",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "用户未登录系统时尝试将商品加入购物车，验证前置条件不满足的处理。",
+   "description": "用户未登录系统时尝试将商品加入购物车，验证前置条件不满足的处理。",
+   "conditions": [
+    "用户未登录系统",
+    "商品存在且可购买",
+    "购买数量 = 2（有效值）"
+   ],
+   "expected_outcome": "加入购物车操作被拒绝或要求先登录（具体处理方式与提示文案待确认）。",
+   "basis": "REQ-001 前置条件“用户已登录系统”（inferred）；决策表规则2（仅不满足登录条件应被拒绝或给出提示）。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-001-08",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "商品不存在或不可购买时尝试加入购物车，验证前置条件不满足的处理。",
+   "description": "商品不存在或不可购买时尝试加入购物车，验证前置条件不满足的处理。",
+   "conditions": [
+    "用户已登录系统",
+    "商品不存在或不可购买",
+    "购买数量 = 2（有效值）"
+   ],
+   "expected_outcome": "加入购物车操作被拒绝，商品不会加入购物车（具体提示文案待确认）。",
+   "basis": "REQ-001 前置条件“商品存在且可购买”（inferred）；决策表规则3（仅不满足商品可购买条件应被拒绝或给出提示）。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-001-09",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "business_rule",
+   "design_method": "boundary_value",
+   "title": "购买数量为 98 件（上限内相邻有效值），验证业务规则允许范围内均可成功加入。",
+   "description": "购买数量为 98 件（上限内相邻有效值），验证业务规则允许范围内均可成功加入。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量 = 98（有效范围内）"
+   ],
+   "expected_outcome": "商品成功加入购物车，购物车中该商品数量为 98 件。",
+   "basis": "REQ-001 业务规则“单个商品的购买数量必须在 1 到 99 件之间”，98 在有效范围内；expected_behavior 商品成功加入且数量为所选数量。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-001-10",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "用户已登录、商品存在且可购买、购买数量为 99（上边界有效值）三者同时满足，验证组合条件下成功加入。",
+   "description": "用户已登录、商品存在且可购买、购买数量为 99（上边界有效值）三者同时满足，验证组合条件下成功加入。",
+   "conditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购买数量 = 99（上边界有效值）"
+   ],
+   "expected_outcome": "商品成功加入购物车，购物车中该商品数量为 99 件。",
+   "basis": "REQ-001 决策表规则1（全部条件满足执行成功）；约束“单个商品购买数量范围为 1-99 件”，99 为有效上边界；expected_behavior 商品成功加入且数量为所选数量。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-01",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "购物车中所有待下单商品库存均充足，用户提交订单",
+   "description": "购物车中所有待下单商品库存均充足，用户提交订单",
+   "conditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "所有待下单商品的库存数量均大于等于购买数量"
+   ],
+   "expected_outcome": "系统校验库存通过，订单提交成功",
+   "basis": "expected_behavior：库存充足时订单提交成功（inferred）；business_rules：提交订单时必须校验商品库存",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-002-02",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "待下单商品的库存数量恰好等于购买数量（库存刚好够）",
+   "description": "待下单商品的库存数量恰好等于购买数量（库存刚好够）",
+   "conditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "某商品库存数量等于购买数量（库存刚好满足）"
+   ],
+   "expected_outcome": "系统校验库存通过，订单提交成功",
+   "basis": "expected_behavior：库存充足时订单提交成功（inferred）；库存等于购买数量属于充足情形",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-002-03",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "待下单商品的库存数量比购买数量少 1（库存刚好不足）",
+   "description": "待下单商品的库存数量比购买数量少 1（库存刚好不足）",
+   "conditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "某商品库存数量 = 购买数量 - 1"
+   ],
+   "expected_outcome": "系统校验库存不通过，该商品不能下单",
+   "basis": "business_rules：库存不足的商品不能下单",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-04",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "equivalence_partitioning",
+   "title": "待下单商品库存为 0（完全无货）",
+   "description": "待下单商品库存为 0（完全无货）",
+   "conditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "某商品库存数量为 0"
+   ],
+   "expected_outcome": "系统校验库存不通过，该商品不能下单（提示文案待确认）",
+   "basis": "business_rules：库存不足的商品不能下单；error_handling：库存不足的商品不能下单（具体提示与处理方式未说明）",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-002-05",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "购物车中同时存在库存充足与库存不足的商品，提交订单",
+   "description": "购物车中同时存在库存充足与库存不足的商品，提交订单",
+   "conditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "部分商品库存充足，部分商品库存不足"
+   ],
+   "expected_outcome": "待确认：库存不足的商品不能下单，但整单失败还是仅剔除库存不足商品后继续下单，需求未说明",
+   "basis": "business_rules：库存不足的商品不能下单；open_questions：库存不足时是整单失败还是仅剔除该商品未说明",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-06",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "scenario",
+   "title": "用户未选择商品或未提交订单，直接触发下单流程",
+   "description": "用户未选择商品或未提交订单，直接触发下单流程",
+   "conditions": [
+    "用户未选择商品并提交订单"
+   ],
+   "expected_outcome": "待确认：不满足前置条件时系统应拒绝下单或给出相应提示，具体行为需求未说明",
+   "basis": "preconditions：用户已选择商品并提交订单（explicit）；测试设计建议：不满足前置条件应被拒绝或给出相应提示",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-07",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "exception",
+   "design_method": "scenario",
+   "title": "购物车为空（不存在待下单商品）时提交订单",
+   "description": "购物车为空（不存在待下单商品）时提交订单",
+   "conditions": [
+    "用户已选择商品并提交订单",
+    "购物车中不存在待下单商品"
+   ],
+   "expected_outcome": "待确认：购物车为空时系统应拒绝下单或给出相应提示，具体行为需求未说明",
+   "basis": "preconditions：购物车中存在待下单商品（inferred）；测试设计建议：不满足前置条件应被拒绝或给出相应提示",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-002-08",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "提交订单时库存充足，但在校验过程中库存被其他订单占用导致不足",
+   "description": "提交订单时库存充足，但在校验过程中库存被其他订单占用导致不足",
+   "conditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "提交时库存充足，校验过程中库存被并发占用变为不足"
+   ],
+   "expected_outcome": "待确认：库存校验的时机（提交时/支付时）是否需二次校验未说明，并发场景下的处理结果需确认",
+   "basis": "business_rules：提交订单时必须校验商品库存；open_questions：库存校验的时机（提交时/支付时）是否需二次校验未说明",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-01",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "订单金额高于免运费门槛（100元），属于免运费等价类，验证运费为0元。",
+   "description": "订单金额高于免运费门槛（100元），属于免运费等价类，验证运费为0元。",
+   "conditions": [
+    "订单已生成并计算订单金额",
+    "订单金额为100元"
+   ],
+   "expected_outcome": "运费为0元，订单总金额等于订单金额100元。",
+   "basis": "REQ-003 业务规则：订单金额满99元免运费；预期行为：订单金额≥99元时运费为0元。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-02",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "订单金额低于免运费门槛（50元），属于收取运费等价类，验证运费为10元。",
+   "description": "订单金额低于免运费门槛（50元），属于收取运费等价类，验证运费为10元。",
+   "conditions": [
+    "订单已生成并计算订单金额",
+    "订单金额为50元"
+   ],
+   "expected_outcome": "运费为10元，订单总金额为60元。",
+   "basis": "REQ-003 业务规则：订单金额不满99元收取10元运费；预期行为：订单金额<99元时运费为10元。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-03",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "订单金额为临界点以下（98元），验证运费为10元。",
+   "description": "订单金额为临界点以下（98元），验证运费为10元。",
+   "conditions": [
+    "订单已生成并计算订单金额",
+    "订单金额为98元"
+   ],
+   "expected_outcome": "运费为10元，订单总金额为108元。",
+   "basis": "REQ-003 约束：免运费门槛为99元；预期行为：订单金额<99元时运费为10元。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-04",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "订单金额为临界点（99元），验证是否免运费。",
+   "description": "订单金额为临界点（99元），验证是否免运费。",
+   "conditions": [
+    "订单已生成并计算订单金额",
+    "订单金额为99元"
+   ],
+   "expected_outcome": "运费为0元，订单总金额为99元。",
+   "basis": "REQ-003 业务规则：订单金额满99元免运费；预期行为：订单金额≥99元时运费为0元。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-05",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "订单金额为临界点以上（100元），验证运费为0元。",
+   "description": "订单金额为临界点以上（100元），验证运费为0元。",
+   "conditions": [
+    "订单已生成并计算订单金额",
+    "订单金额为100元"
+   ],
+   "expected_outcome": "运费为0元，订单总金额为100元。",
+   "basis": "REQ-003 业务规则：订单金额满99元免运费；预期行为：订单金额≥99元时运费为0元。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-06",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "前置条件不满足：订单未生成或未计算订单金额，验证系统行为。",
+   "description": "前置条件不满足：订单未生成或未计算订单金额，验证系统行为。",
+   "conditions": [
+    "订单未生成或未计算订单金额"
+   ],
+   "expected_outcome": "待确认：系统应拒绝计算运费或给出相应提示，具体行为未在需求中规定。",
+   "basis": "REQ-003 前置条件：订单已生成并计算订单金额（inferred）；需求未规定前置条件不满足时的处理方式。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-003-07",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "business_rule",
+   "design_method": "decision_table",
+   "title": "验证业务规则：订单金额满99元免运费，不满99元收取10元运费，覆盖两个规则。",
+   "description": "验证业务规则：订单金额满99元免运费，不满99元收取10元运费，覆盖两个规则。",
+   "conditions": [
+    "订单已生成并计算订单金额",
+    "订单金额为99元",
+    "订单金额为98元"
+   ],
+   "expected_outcome": "订单金额99元时运费为0元；订单金额98元时运费为10元。",
+   "basis": "REQ-003 业务规则：订单金额满99元免运费，否则收取10元运费。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-003-08",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "组合条件：订单已生成并计算订单金额，且订单金额为99元，验证运费计算。",
+   "description": "组合条件：订单已生成并计算订单金额，且订单金额为99元，验证运费计算。",
+   "conditions": [
+    "订单已生成并计算订单金额",
+    "订单金额为99元"
+   ],
+   "expected_outcome": "运费为0元，订单总金额为99元。",
+   "basis": "REQ-003 业务规则：订单金额满99元免运费；预期行为：订单金额≥99元时运费为0元。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-01",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "订单已提交并处于待支付状态，用户在30分钟内完成支付，订单进入已支付状态。",
+   "description": "订单已提交并处于待支付状态，用户在30分钟内完成支付，订单进入已支付状态。",
+   "conditions": [
+    "订单已提交且状态为待支付",
+    "订单提交后经过时间小于30分钟",
+    "用户在时限内完成支付"
+   ],
+   "expected_outcome": "订单支付成功，订单状态由待支付变为已支付。",
+   "basis": "expected_behavior：30分钟内完成支付则订单进入已支付状态（inferred）；business_rules：订单提交后需在30分钟内完成支付。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-004-02",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "订单提交后恰好30分钟（边界点）完成支付，验证系统对时限边界的处理。",
+   "description": "订单提交后恰好30分钟（边界点）完成支付，验证系统对时限边界的处理。",
+   "conditions": [
+    "订单已提交且状态为待支付",
+    "订单提交后经过时间等于30分钟",
+    "用户在该时刻完成支付"
+   ],
+   "expected_outcome": "待确认：需求仅规定“30分钟内完成支付”，未明确恰好30分钟时支付是否被接受，需确认边界点的判定规则。",
+   "basis": "constraints：支付时限为30分钟；business_rules：订单提交后需在30分钟内完成支付。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-03",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "订单提交后超过30分钟（如30分01秒）用户尝试支付，验证超时后支付是否被拒绝。",
+   "description": "订单提交后超过30分钟（如30分01秒）用户尝试支付，验证超时后支付是否被拒绝。",
+   "conditions": [
+    "订单已提交且状态为待支付",
+    "订单提交后经过时间超过30分钟",
+    "用户尝试完成支付"
+   ],
+   "expected_outcome": "待确认：需求未明确超时后用户发起支付时系统是拒绝支付还是允许支付，需确认超时后支付入口的行为。",
+   "basis": "business_rules：订单提交后需在30分钟内完成支付；constraints：支付时限为30分钟。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-04",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "订单已提交并处于待支付状态，超过30分钟未支付，系统自动取消订单。",
+   "description": "订单已提交并处于待支付状态，超过30分钟未支付，系统自动取消订单。",
+   "conditions": [
+    "订单已提交且状态为待支付",
+    "订单提交后经过时间超过30分钟",
+    "用户未完成支付"
+   ],
+   "expected_outcome": "订单被系统自动取消，订单状态由待支付变为已取消。",
+   "basis": "business_rules：超时未支付的订单自动取消；expected_behavior：超过30分钟未支付，订单自动取消。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-05",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "前置条件不满足：订单未提交或订单不处于待支付状态（如已支付、已取消），验证系统对非待支付订单的处理。",
+   "description": "前置条件不满足：订单未提交或订单不处于待支付状态（如已支付、已取消），验证系统对非待支付订单的处理。",
+   "conditions": [
+    "订单不存在或未提交",
+    "或订单状态不是待支付（如已支付、已取消）"
+   ],
+   "expected_outcome": "待确认：需求未规定对非待支付状态订单执行超时取消逻辑时的行为，需确认系统是否忽略或给出提示。",
+   "basis": "preconditions：订单已提交并处于待支付状态。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-004-06",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "组合条件：订单已提交且处于待支付状态，同时订单在30分钟内完成支付与超时未支付两种条件互斥，验证决策表规则1与规则3的区分。",
+   "description": "组合条件：订单已提交且处于待支付状态，同时订单在30分钟内完成支付与超时未支付两种条件互斥，验证决策表规则1与规则3的区分。",
+   "conditions": [
+    "订单已提交且状态为待支付",
+    "条件A：30分钟内完成支付",
+    "条件B：超过30分钟未支付"
+   ],
+   "expected_outcome": "当条件A成立时订单进入已支付状态；当条件B成立时订单自动取消。两种结果互斥，系统按实际经过时间与支付情况正确判定。",
+   "basis": "expected_behavior：30分钟内完成支付则订单进入已支付状态；超过30分钟未支付，订单自动取消。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-07",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "验证自动取消后订单状态迁移是否符合REQ-005定义的订单状态集合。",
+   "description": "验证自动取消后订单状态迁移是否符合REQ-005定义的订单状态集合。",
+   "conditions": [
+    "订单已提交且状态为待支付",
+    "超过30分钟未支付",
+    "系统执行自动取消"
+   ],
+   "expected_outcome": "订单状态变为已取消，符合REQ-005中订单状态包括已取消的定义。",
+   "basis": "business_rules：超时未支付的订单自动取消；REQ-005：订单状态包括待支付、已支付、已发货、已完成、已取消。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-004-08",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "订单已提交并处于待支付状态，系统在30分钟计时期间发生异常（如系统重启、时钟漂移），验证超时取消逻辑的健壮性。",
+   "description": "订单已提交并处于待支付状态，系统在30分钟计时期间发生异常（如系统重启、时钟漂移），验证超时取消逻辑的健壮性。",
+   "conditions": [
+    "订单已提交且状态为待支付",
+    "计时期间系统发生异常或时间基准变化"
+   ],
+   "expected_outcome": "待确认：需求未规定计时起点（订单提交时间或其他时间）及异常情况下的处理方式，需确认计时基准与容错策略。",
+   "basis": "open_questions：30分钟计时起点是订单提交时间还是其他时间未明确。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-01",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "normal",
+   "design_method": "equivalence_partitioning",
+   "title": "订单创建后处于待支付状态",
+   "description": "验证订单在生命周期起点处于五种合法状态之一（待支付）。",
+   "conditions": [
+    "用户提交订单且库存校验通过（REQ-002）",
+    "订单尚未完成支付"
+   ],
+   "expected_outcome": "订单状态为“待支付”，属于五种合法状态之一。",
+   "basis": "REQ-005 业务规则：订单状态包括待支付、已支付、已发货、已完成、已取消五种；预期行为：订单在生命周期中处于上述五种状态之一。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-02",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-004"
+   ],
+   "type": "normal",
+   "design_method": "state_transition",
+   "title": "订单支付成功后状态变为已支付",
+   "description": "验证订单从待支付迁移到已支付这一合法状态。",
+   "conditions": [
+    "订单当前状态为待支付",
+    "用户在 30 分钟内完成支付"
+   ],
+   "expected_outcome": "订单状态变为“已支付”，仍属于五种合法状态之一。",
+   "basis": "REQ-005 定义“已支付”为合法状态；REQ-004 规定订单提交后需在 30 分钟内完成支付。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-03",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-004"
+   ],
+   "type": "normal",
+   "design_method": "state_transition",
+   "title": "超时未支付订单自动取消后状态为已取消",
+   "description": "验证订单从待支付迁移到已取消这一合法状态。",
+   "conditions": [
+    "订单当前状态为待支付",
+    "提交后超过 30 分钟仍未支付"
+   ],
+   "expected_outcome": "订单状态变为“已取消”，属于五种合法状态之一。",
+   "basis": "REQ-005 定义“已取消”为合法状态；REQ-004 规定超时未支付的订单自动取消。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-04",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "订单状态取值仅限五种合法状态",
+   "description": "验证系统对订单状态取值范围的约束，不存在五种之外的状态。",
+   "conditions": [
+    "系统为订单设置或存储状态值"
+   ],
+   "expected_outcome": "订单状态取值只能是待支付、已支付、已发货、已完成、已取消之一，不会出现五种之外的状态值。",
+   "basis": "REQ-005 约束：订单状态取值范围为待支付、已支付、已发货、已完成、已取消；业务规则：订单状态包括上述五种。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-05",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "订单生命周期内始终处于五种状态之一",
+   "description": "验证订单在任意生命周期时刻都归属于五种合法状态集合。",
+   "conditions": [
+    "订单已创建并处于生命周期中（待支付/已支付/已发货/已完成/已取消任一阶段）"
+   ],
+   "expected_outcome": "订单在生命周期中始终处于待支付、已支付、已发货、已完成、已取消五种状态之一。",
+   "basis": "REQ-005 预期行为：订单在生命周期中处于上述五种状态之一。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-06",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "订单状态集合的边界取值校验",
+   "description": "验证状态集合的边界：集合内五个合法值均被接受，集合外相邻值被拒绝。",
+   "conditions": [
+    "分别以“待支付”“已支付”“已发货”“已完成”“已取消”作为状态值",
+    "以集合外值（如“退款中”“待发货”等未定义状态）作为状态值"
+   ],
+   "expected_outcome": "五个合法状态值均被系统接受；集合外的未定义状态值不被接受为合法订单状态。",
+   "basis": "REQ-005 约束明确列出五种合法状态取值范围，未包含其他状态。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-005-07",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "设置未定义状态值时的系统行为",
+   "description": "验证当输入不属于五种合法状态的取值时系统的处理方式。",
+   "conditions": [
+    "尝试将订单状态设置为五种合法状态之外的值（如“退款中”）"
+   ],
+   "expected_outcome": "系统拒绝该状态值，订单状态保持为五种合法状态之一（具体拒绝方式与提示文案待确认）。",
+   "basis": "REQ-005 约束限定状态取值范围为五种；open_questions 指出是否存在其他状态（如退款中）未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-005-08",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "各状态与后续业务操作组合下的状态合法性",
+   "description": "验证订单处于不同状态时，与退款/退货等业务操作组合后状态仍落在五种合法状态集合内。",
+   "conditions": [
+    "订单状态为已支付且未发货，申请全额退款（REQ-006）",
+    "订单状态为已发货，确认收货后 7 天内申请退货退款（REQ-007）"
+   ],
+   "expected_outcome": "相关操作后订单状态仍为五种合法状态之一（如已取消或已完成）；具体流转到哪个状态待确认。",
+   "basis": "REQ-005 规定订单生命周期中处于五种状态之一；REQ-006、REQ-007 描述退款/退货场景，但状态流转规则未在 REQ-005 中说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-01",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "已支付且未发货的订单申请全额退款，决策表规则1全部条件满足，验证正常退款流程。",
+   "description": "已支付且未发货的订单申请全额退款，决策表规则1全部条件满足，验证正常退款流程。",
+   "conditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "用户发起退款申请"
+   ],
+   "expected_outcome": "退款申请被接受，订单进入退款流程并全额退款（退款是否需要审核、到账时间、订单状态变化待确认）",
+   "basis": "业务规则：已支付但未发货的订单可以申请全额退款；约束：退款金额为订单全额；预期行为：用户申请退款后订单进入退款流程并全额退款",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-02",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "订单状态不是已支付（如待支付、已发货、已完成、已取消）时申请退款，决策表规则2仅不满足C1，验证前置条件不满足的处理。",
+   "description": "订单状态不是已支付（如待支付、已发货、已完成、已取消）时申请退款，决策表规则2仅不满足C1，验证前置条件不满足的处理。",
+   "conditions": [
+    "订单状态为待支付/已发货/已完成/已取消",
+    "用户发起退款申请"
+   ],
+   "expected_outcome": "退款申请被拒绝，系统给出相应提示（具体提示文案待确认）",
+   "basis": "前置条件：订单状态为已支付；业务规则：已支付但未发货的订单可以申请全额退款",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-03",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "订单已支付但已发货，申请退款，决策表规则3仅不满足C2，验证未发货前置条件不满足的处理。",
+   "description": "订单已支付但已发货，申请退款，决策表规则3仅不满足C2，验证未发货前置条件不满足的处理。",
+   "conditions": [
+    "订单状态为已支付",
+    "订单已发货",
+    "用户发起退款申请"
+   ],
+   "expected_outcome": "退款申请被拒绝，系统给出相应提示（具体提示文案待确认）",
+   "basis": "前置条件：订单尚未发货；业务规则：已支付但未发货的订单可以申请全额退款",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-04",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "验证退款金额为订单全额，不扣除任何费用。",
+   "description": "验证退款金额为订单全额，不扣除任何费用。",
+   "conditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "订单金额为任意正数",
+    "用户发起退款申请"
+   ],
+   "expected_outcome": "退款金额等于订单全额，不扣除手续费或运费",
+   "basis": "约束：退款金额为订单全额",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-006-05",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "组合条件：订单已支付且未发货，但订单已使用优惠券，验证退款金额是否仍为订单全额（优惠后金额）。",
+   "description": "组合条件：订单已支付且未发货，但订单已使用优惠券，验证退款金额是否仍为订单全额（优惠后金额）。",
+   "conditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "订单已使用优惠券",
+    "用户发起退款申请"
+   ],
+   "expected_outcome": "退款金额为订单全额（即优惠后实际支付金额），不扣除优惠券金额",
+   "basis": "约束：退款金额为订单全额；REQ-008：优惠后的订单金额不能低于0元",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-006-06",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "business_rule",
+   "design_method": "state_transition",
+   "title": "验证退款申请后订单状态迁移：从已支付状态进入退款流程，最终状态待确认。",
+   "description": "验证退款申请后订单状态迁移：从已支付状态进入退款流程，最终状态待确认。",
+   "conditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "用户发起退款申请"
+   ],
+   "expected_outcome": "订单进入退款流程，最终订单状态变化待确认（可能变为已取消或新增退款状态）",
+   "basis": "预期行为：用户申请退款后订单进入退款流程并全额退款；开放问题：退款后订单状态如何变化未说明",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-07",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "验证退款申请是否需要审核，以及审核不通过时的处理。",
+   "description": "验证退款申请是否需要审核，以及审核不通过时的处理。",
+   "conditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "用户发起退款申请",
+    "系统审核退款申请"
+   ],
+   "expected_outcome": "待确认：退款申请是否需要审核未说明；若需要审核，审核不通过时订单状态和资金处理方式待确认",
+   "basis": "开放问题：退款申请是否需要审核未说明",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-006-08",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "type": "exception",
+   "design_method": "error_guessing",
+   "title": "验证退款到账时间是否明确，以及到账时间对用户预期的影响。",
+   "description": "验证退款到账时间是否明确，以及到账时间对用户预期的影响。",
+   "conditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "用户发起退款申请",
+    "退款申请被接受"
+   ],
+   "expected_outcome": "待确认：退款到账时间未说明，无法确定具体到账时限",
+   "basis": "开放问题：退款到账时间未说明",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-01",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-005"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "订单已发货、用户已确认收货且处于确认收货后 7 天内，用户申请退货退款，验证正常流程可成功执行。",
+   "description": "订单已发货、用户已确认收货且处于确认收货后 7 天内，用户申请退货退款，验证正常流程可成功执行。",
+   "conditions": [
+    "订单状态为已发货（REQ-005 状态之一）",
+    "用户已确认收货",
+    "当前时间在确认收货后 7 天内（例如确认收货后第 1 天）"
+   ],
+   "expected_outcome": "系统接受用户的退货退款申请，退货退款流程正常发起（具体提示文案待确认）。",
+   "basis": "REQ-007 业务规则与预期行为：已发货的订单在确认收货后 7 天内可以申请退货退款；决策表规则1（全部条件满足→执行成功）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-02",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "确认收货后恰好第 7 天（时限边界内）申请退货退款，验证边界值仍被接受。",
+   "description": "确认收货后恰好第 7 天（时限边界内）申请退货退款，验证边界值仍被接受。",
+   "conditions": [
+    "订单已发货",
+    "用户已确认收货",
+    "当前时间距确认收货时间恰好 7 天（边界内临界点）"
+   ],
+   "expected_outcome": "系统接受退货退款申请，因处于“确认收货后 7 天内”的时限范围内。",
+   "basis": "REQ-007 约束：退货退款申请时限为确认收货后 7 天内；边界值分析取 7 天临界点。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-03",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "确认收货后超过 7 天（如第 8 天）申请退货退款，验证超出时限边界时的系统行为。",
+   "description": "确认收货后超过 7 天（如第 8 天）申请退货退款，验证超出时限边界时的系统行为。",
+   "conditions": [
+    "订单已发货",
+    "用户已确认收货",
+    "当前时间距确认收货时间已超过 7 天（例如第 8 天）"
+   ],
+   "expected_outcome": "待确认：系统应拒绝退货退款申请（因超出确认收货后 7 天时限），但需求未说明超期后系统具体如何处理（是否拒绝、是否提示、提示内容均未规定）。",
+   "basis": "REQ-007 约束：退货退款申请时限为确认收货后 7 天内；open_questions 明确“超过 7 天后系统如何处理未说明”。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-04",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "订单尚未发货（如处于待支付或已支付状态），用户尝试申请退货退款，验证前置条件“订单已发货”不满足时的系统行为。",
+   "description": "订单尚未发货（如处于待支付或已支付状态），用户尝试申请退货退款，验证前置条件“订单已发货”不满足时的系统行为。",
+   "conditions": [
+    "订单状态为已支付但未发货（REQ-005 状态之一，非已发货）",
+    "用户未确认收货",
+    "用户尝试申请退货退款"
+   ],
+   "expected_outcome": "系统拒绝退货退款申请，因不满足“订单已发货”的前置条件（具体提示文案待确认）。",
+   "basis": "REQ-007 前置条件：订单已发货；决策表规则2（仅不满足 C1→应被拒绝或给出相应提示）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-05",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-005"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "订单已发货但用户尚未确认收货，用户尝试申请退货退款，验证前置条件“用户已确认收货”不满足时的系统行为。",
+   "description": "订单已发货但用户尚未确认收货，用户尝试申请退货退款，验证前置条件“用户已确认收货”不满足时的系统行为。",
+   "conditions": [
+    "订单状态为已发货",
+    "用户尚未确认收货",
+    "用户尝试申请退货退款"
+   ],
+   "expected_outcome": "系统拒绝退货退款申请，因不满足“用户已确认收货”的前置条件（具体提示文案待确认）。",
+   "basis": "REQ-007 前置条件：用户已确认收货；决策表规则3（仅不满足 C2→应被拒绝或给出相应提示）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-06",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "在确认收货后 7 天时限内（有效等价类）申请退货退款，验证业务规则“7 天内可申请”被正确执行。",
+   "description": "在确认收货后 7 天时限内（有效等价类）申请退货退款，验证业务规则“7 天内可申请”被正确执行。",
+   "conditions": [
+    "订单已发货",
+    "用户已确认收货",
+    "申请时间处于确认收货后 7 天内的有效区间（如第 3 天）"
+   ],
+   "expected_outcome": "系统允许用户申请退货退款，业务规则“确认收货后 7 天内可申请”得到正确执行。",
+   "basis": "REQ-007 业务规则：已发货的订单在确认收货后 7 天内可以申请退货退款；等价类划分取时限内有效等价类。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-007-07",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "组合验证：订单已发货且用户已确认收货，但申请时间已超出 7 天时限，验证多条件共同作用下的决策结果。",
+   "description": "组合验证：订单已发货且用户已确认收货，但申请时间已超出 7 天时限，验证多条件共同作用下的决策结果。",
+   "conditions": [
+    "订单已发货（满足）",
+    "用户已确认收货（满足）",
+    "申请时间超出确认收货后 7 天（不满足时限条件）"
+   ],
+   "expected_outcome": "待确认：系统应拒绝退货退款申请（因时限条件不满足），但需求未规定超期后的具体处理方式与提示内容。",
+   "basis": "REQ-007 约束：退货退款申请时限为确认收货后 7 天内；决策表规则4（仅不满足 C3→应被拒绝或给出相应提示）；open_questions 指出超期处理未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-007-08",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "组合验证：订单未发货且用户未确认收货，同时申请时间也不在时限内，验证多个前置条件与时限条件同时不满足时的系统行为。",
+   "description": "组合验证：订单未发货且用户未确认收货，同时申请时间也不在时限内，验证多个前置条件与时限条件同时不满足时的系统行为。",
+   "conditions": [
+    "订单未发货（不满足前置条件1）",
+    "用户未确认收货（不满足前置条件2）",
+    "申请时间不在确认收货后 7 天内（时限条件亦不满足）"
+   ],
+   "expected_outcome": "系统拒绝退货退款申请，因订单未发货、用户未确认收货等前置条件均不满足（具体提示文案待确认）。",
+   "basis": "REQ-007 前置条件：订单已发货、用户已确认收货；决策表规则2/3/4 组合，任一条件不满足即应被拒绝。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-01",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "normal",
+   "design_method": "decision_table",
+   "title": "订单已生成且用户持有一张可用优惠券，使用一张优惠券后订单金额仍大于 0 元，正常抵扣成功。",
+   "description": "订单已生成且用户持有一张可用优惠券，使用一张优惠券后订单金额仍大于 0 元，正常抵扣成功。",
+   "conditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "订单原始金额大于优惠券抵扣金额",
+    "用户选择使用一张优惠券"
+   ],
+   "expected_outcome": "订单成功使用该张优惠券，优惠后订单金额 = 原金额 - 抵扣金额，且结果大于 0 元，订单金额被正确更新。",
+   "basis": "REQ-008 业务规则：每个订单只能使用一张优惠券；优惠后的订单金额不能低于 0 元。决策表规则1（全部条件满足→执行成功）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-02",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "优惠券抵扣金额恰好等于订单金额，优惠后订单金额为 0 元（金额下限临界点）。",
+   "description": "优惠券抵扣金额恰好等于订单金额，优惠后订单金额为 0 元（金额下限临界点）。",
+   "conditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "优惠券抵扣金额等于订单原始金额",
+    "用户选择使用一张优惠券"
+   ],
+   "expected_outcome": "订单成功使用该张优惠券，优惠后订单金额为 0 元，不低于 0 元下限，订单金额被正确更新为 0 元。",
+   "basis": "REQ-008 约束：优惠后订单金额下限为 0 元；边界值分析中 0 元为临界点（有效下边界）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-03",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "优惠券抵扣金额略小于订单金额，优惠后订单金额为 1 元（临界点以上）。",
+   "description": "优惠券抵扣金额略小于订单金额，优惠后订单金额为 1 元（临界点以上）。",
+   "conditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "优惠券抵扣金额比订单原始金额少 1 元",
+    "用户选择使用一张优惠券"
+   ],
+   "expected_outcome": "订单成功使用该张优惠券，优惠后订单金额为 1 元，高于 0 元下限，订单金额被正确更新为 1 元。",
+   "basis": "REQ-008 约束：优惠后订单金额下限为 0 元；边界值分析中 1 元为临界点以上（有效）。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-04",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "boundary",
+   "design_method": "boundary_value",
+   "title": "订单已使用 1 张优惠券（达到每订单使用数量上限），再次尝试使用第二张优惠券。",
+   "description": "订单已使用 1 张优惠券（达到每订单使用数量上限），再次尝试使用第二张优惠券。",
+   "conditions": [
+    "订单已生成",
+    "订单已成功使用 1 张优惠券",
+    "用户持有另一张可用优惠券",
+    "用户尝试再使用一张优惠券"
+   ],
+   "expected_outcome": "系统拒绝该订单使用第二张优惠券，订单仍只使用 1 张优惠券，订单金额不再变化。",
+   "basis": "REQ-008 业务规则：每个订单只能使用一张优惠券；约束：每订单优惠券使用数量上限为 1 张。边界值分析中 1 张为上边界（有效），2 张超出上限应被拒绝。",
+   "certainty": "explicit"
+  },
+  {
+   "id": "SC-008-05",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "订单尚未生成（前置条件不满足），用户尝试使用优惠券。",
+   "description": "订单尚未生成（前置条件不满足），用户尝试使用优惠券。",
+   "conditions": [
+    "订单未生成",
+    "用户持有一张可用优惠券",
+    "用户尝试使用优惠券"
+   ],
+   "expected_outcome": "系统拒绝优惠券使用操作，不产生任何优惠抵扣（提示文案待确认）。",
+   "basis": "REQ-008 前置条件：订单已生成（inferred）；决策表规则2：仅不满足 C1（订单已生成）→应被拒绝或给出相应提示。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-008-06",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "exception",
+   "design_method": "decision_table",
+   "title": "用户不持有可用优惠券（前置条件不满足），尝试在订单上使用优惠券。",
+   "description": "用户不持有可用优惠券（前置条件不满足），尝试在订单上使用优惠券。",
+   "conditions": [
+    "订单已生成",
+    "用户不持有可用优惠券",
+    "用户尝试使用优惠券"
+   ],
+   "expected_outcome": "系统拒绝优惠券使用操作，订单金额不发生变化（提示文案待确认）。",
+   "basis": "REQ-008 前置条件：用户持有可用优惠券（inferred）；决策表规则3：仅不满足 C2（用户持有可用优惠券）→应被拒绝或给出相应提示。",
+   "certainty": "inferred"
+  },
+  {
+   "id": "SC-008-07",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "type": "business_rule",
+   "design_method": "equivalence_partitioning",
+   "title": "优惠券抵扣金额大于订单金额，验证优惠后订单金额不能低于 0 元的业务约束。",
+   "description": "优惠券抵扣金额大于订单金额，验证优惠后订单金额不能低于 0 元的业务约束。",
+   "conditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "优惠券抵扣金额大于订单原始金额",
+    "用户选择使用一张优惠券"
+   ],
+   "expected_outcome": "系统按优惠后订单金额不低于 0 元的约束处理，订单金额不会变为负数（具体处理方式如抵扣封顶至 0 元或拒绝使用，待确认）。",
+   "basis": "REQ-008 业务规则：优惠后的订单金额不能低于 0 元；约束：优惠后订单金额下限为 0 元。open_questions 指出抵扣金额超过订单金额时如何处理未说明。",
+   "certainty": "to_confirm"
+  },
+  {
+   "id": "SC-008-08",
+   "requirement_ids": [
+    "REQ-008",
+    "REQ-003"
+   ],
+   "type": "combination",
+   "design_method": "decision_table",
+   "title": "订单已生成、用户持有一张可用优惠券，且订单金额满足满 99 元免运费条件，优惠券使用与运费规则共同作用。",
+   "description": "订单已生成、用户持有一张可用优惠券，且订单金额满足满 99 元免运费条件，优惠券使用与运费规则共同作用。",
+   "conditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "订单原始金额满 99 元（满足免运费条件）",
+    "用户选择使用一张优惠券"
+   ],
+   "expected_outcome": "订单成功使用一张优惠券，优惠后订单金额不低于 0 元；运费按 REQ-003 规则计算（满 99 元免运费），优惠券使用不影响运费判定（运费判定基准待确认）。",
+   "basis": "REQ-008 业务规则：每个订单只能使用一张优惠券，优惠后金额不低于 0 元；REQ-003：订单金额满 99 元免运费。open_questions 指出优惠券是否可叠加其他优惠未说明。",
+   "certainty": "to_confirm"
+  }
+ ],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "已登录用户将有效数量2件的商品加入购物车",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为2件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "2"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为2件。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "购买数量取下边界值1件加入购物车",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为1件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "1"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为1件。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "购买数量取上边界值99件加入购物车",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为99件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "99"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为99件。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "购买数量为0件（低于下限）加入购物车被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为0件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "0"
+    }
+   ],
+   "expected_result": "加入购物车操作被拒绝，商品不会以数量0加入购物车（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝）由需求1-99件约束确定，仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "购买数量为100件（超出上限）加入购物车被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-05",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为100件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "100"
+    }
+   ],
+   "expected_result": "加入购物车操作被拒绝，商品不会以数量100加入购物车（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝）由需求1-99件约束确定，仅提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "购买数量为空时加入购物车被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "不填写购买数量（留空）",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "空（未提供）"
+    }
+   ],
+   "expected_result": "加入购物车操作被拒绝，商品不会以空数量加入购物车（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "购买数量为必填且需满足1-99件约束，空值不满足约束，核心结论（拒绝）可确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "未登录用户将商品加入购物车",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-07",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户未登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "以未登录状态进入商品页面",
+    "选择购买数量为2件",
+    "点击加入购物车",
+    "查看操作结果"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "2"
+    }
+   ],
+   "expected_result": "加入购物车操作被拒绝或要求先登录（具体处理方式与提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未明确加入购物车是否需要登录，核心结论无法确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "商品不存在或不可购买时加入购物车被拒绝",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-08",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录系统",
+    "商品不存在或不可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为2件",
+    "点击加入购物车",
+    "查看操作结果"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "2"
+    }
+   ],
+   "expected_result": "加入购物车操作被拒绝，商品不会加入购物车（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "前置条件要求商品存在且可购买，不满足时核心结论（拒绝）可确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "购买数量为98件（上限内相邻有效值）加入购物车",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-09",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为98件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "98"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为98件。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "已登录且商品可购买时以99件加入购物车的组合场景",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": "SC-001-10",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买"
+   ],
+   "steps": [
+    "用户已登录并进入商品页面",
+    "选择购买数量为99件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "99"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量为99件。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "同一商品重复加入购物车时数量处理规则验证",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "用户已登录系统",
+    "商品存在且可购买",
+    "购物车中已存在该商品，数量为2件"
+   ],
+   "steps": [
+    "用户已登录并进入该商品页面",
+    "选择购买数量为3件",
+    "点击加入购物车",
+    "查看购物车中该商品的数量"
+   ],
+   "test_data": [
+    {
+     "name": "购买数量",
+     "value": "3"
+    },
+    {
+     "name": "购物车已有数量",
+     "value": "2"
+    }
+   ],
+   "expected_result": "商品成功加入购物车，购物车中该商品数量按需求规则处理（累加为5件或覆盖为3件，具体规则待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未说明同一商品重复加入时数量是累加还是覆盖，需人工确认。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "购物车中所有待下单商品库存均充足时提交订单成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "所有待下单商品的库存数量均大于等于购买数量"
+   ],
+   "steps": [
+    "用户登录并进入购物车",
+    "确认购物车中所有待下单商品的库存数量均大于等于购买数量",
+    "用户提交订单",
+    "系统执行库存校验"
+   ],
+   "test_data": [
+    {
+     "name": "商品A购买数量",
+     "value": "2"
+    },
+    {
+     "name": "商品A库存数量",
+     "value": "10"
+    },
+    {
+     "name": "商品B购买数量",
+     "value": "1"
+    },
+    {
+     "name": "商品B库存数量",
+     "value": "5"
+    }
+   ],
+   "expected_result": "系统校验库存通过，订单提交成功",
+   "certainty": "confirmed",
+   "notes": "预期行为在需求中为 inferred，但核心结论（订单提交成功）明确，故标记为 confirmed",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "待下单商品库存数量恰好等于购买数量时提交订单成功",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "某商品库存数量等于购买数量"
+   ],
+   "steps": [
+    "用户登录并进入购物车",
+    "确认某商品库存数量等于购买数量",
+    "用户提交订单",
+    "系统执行库存校验"
+   ],
+   "test_data": [
+    {
+     "name": "商品A购买数量",
+     "value": "3"
+    },
+    {
+     "name": "商品A库存数量",
+     "value": "3"
+    }
+   ],
+   "expected_result": "系统校验库存通过，订单提交成功",
+   "certainty": "confirmed",
+   "notes": "库存等于购买数量属于充足情形，核心结论明确",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "待下单商品库存数量比购买数量少1时该商品不能下单",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "某商品库存数量 = 购买数量 - 1"
+   ],
+   "steps": [
+    "用户登录并进入购物车",
+    "确认某商品库存数量比购买数量少1",
+    "用户提交订单",
+    "系统执行库存校验"
+   ],
+   "test_data": [
+    {
+     "name": "商品A购买数量",
+     "value": "3"
+    },
+    {
+     "name": "商品A库存数量",
+     "value": "2"
+    }
+   ],
+   "expected_result": "系统校验库存不通过，该商品不能下单",
+   "certainty": "confirmed",
+   "notes": "核心结论（不能下单）由业务规则明确，提示文案待确认",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "待下单商品库存为0时该商品不能下单",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "某商品库存数量为0"
+   ],
+   "steps": [
+    "用户登录并进入购物车",
+    "确认某商品库存数量为0",
+    "用户提交订单",
+    "系统执行库存校验"
+   ],
+   "test_data": [
+    {
+     "name": "商品A购买数量",
+     "value": "1"
+    },
+    {
+     "name": "商品A库存数量",
+     "value": "0"
+    }
+   ],
+   "expected_result": "系统校验库存不通过，该商品不能下单（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（不能下单）明确，仅提示文案未规定",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-016",
+   "title": "购物车中同时存在库存充足与库存不足商品时提交订单",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-05",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "部分商品库存充足，部分商品库存不足"
+   ],
+   "steps": [
+    "用户登录并进入购物车",
+    "确认商品A库存充足、商品B库存不足",
+    "用户提交订单",
+    "系统执行库存校验"
+   ],
+   "test_data": [
+    {
+     "name": "商品A购买数量",
+     "value": "2"
+    },
+    {
+     "name": "商品A库存数量",
+     "value": "10"
+    },
+    {
+     "name": "商品B购买数量",
+     "value": "5"
+    },
+    {
+     "name": "商品B库存数量",
+     "value": "1"
+    }
+   ],
+   "expected_result": "待确认：库存不足的商品不能下单，但整单失败还是仅剔除库存不足商品后继续下单，需求未说明",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 明确该处理方式未说明",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-017",
+   "title": "用户未选择商品或未提交订单直接触发下单流程",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户未选择商品并提交订单"
+   ],
+   "steps": [
+    "用户登录",
+    "不选择任何商品，直接触发下单流程",
+    "系统处理下单请求"
+   ],
+   "test_data": [
+    {
+     "name": "已选择商品数量",
+     "value": "0"
+    },
+    {
+     "name": "是否提交订单",
+     "value": "否"
+    }
+   ],
+   "expected_result": "待确认：不满足前置条件时系统应拒绝下单或给出相应提示，具体行为需求未说明",
+   "certainty": "to_confirm",
+   "notes": "前置条件不满足时的系统行为需求未说明",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-018",
+   "title": "购物车为空时提交订单",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-07",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "用户已选择商品并提交订单",
+    "购物车中不存在待下单商品"
+   ],
+   "steps": [
+    "用户登录并进入购物车",
+    "确认购物车为空",
+    "用户提交订单",
+    "系统处理下单请求"
+   ],
+   "test_data": [
+    {
+     "name": "购物车商品数量",
+     "value": "0"
+    }
+   ],
+   "expected_result": "待确认：购物车为空时系统应拒绝下单或给出相应提示，具体行为需求未说明",
+   "certainty": "to_confirm",
+   "notes": "购物车为空时的系统行为需求未说明",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-019",
+   "title": "提交订单时库存充足但校验过程中库存被并发占用导致不足",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": "SC-002-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "用户已选择商品并提交订单",
+    "购物车中存在待下单商品",
+    "提交时库存充足，校验过程中库存被并发占用变为不足"
+   ],
+   "steps": [
+    "用户登录并进入购物车",
+    "确认商品A库存充足",
+    "用户提交订单",
+    "在系统校验过程中，另一订单并发占用商品A库存使其变为不足",
+    "系统完成库存校验"
+   ],
+   "test_data": [
+    {
+     "name": "商品A购买数量",
+     "value": "2"
+    },
+    {
+     "name": "提交时商品A库存数量",
+     "value": "5"
+    },
+    {
+     "name": "并发占用后商品A库存数量",
+     "value": "1"
+    }
+   ],
+   "expected_result": "待确认：库存校验的时机（提交时/支付时）是否需二次校验未说明，并发场景下的处理结果需确认",
+   "certainty": "to_confirm",
+   "notes": "需求 open_questions 明确库存校验时机未说明",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-020",
+   "title": "订单金额高于免运费门槛（100元）时运费为0元",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为100元的订单",
+    "触发系统运费计算",
+    "读取系统计算出的运费与订单总金额"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "100元"
+    }
+   ],
+   "expected_result": "运费为0元，订单总金额等于订单金额100元。",
+   "certainty": "confirmed",
+   "notes": "对应等价类：免运费等价类。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-021",
+   "title": "订单金额低于免运费门槛（50元）时运费为10元",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-02",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为50元的订单",
+    "触发系统运费计算",
+    "读取系统计算出的运费与订单总金额"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "50元"
+    }
+   ],
+   "expected_result": "运费为10元，订单总金额为60元。",
+   "certainty": "confirmed",
+   "notes": "对应等价类：收取运费等价类。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-022",
+   "title": "订单金额为临界点以下（98元）时运费为10元",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为98元的订单",
+    "触发系统运费计算",
+    "读取系统计算出的运费与订单总金额"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "98元"
+    }
+   ],
+   "expected_result": "运费为10元，订单总金额为108元。",
+   "certainty": "confirmed",
+   "notes": "边界值：99元门槛的下边界外侧。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-023",
+   "title": "订单金额为临界点（99元）时免运费",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为99元的订单",
+    "触发系统运费计算",
+    "读取系统计算出的运费与订单总金额"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "99元"
+    }
+   ],
+   "expected_result": "运费为0元，订单总金额为99元。",
+   "certainty": "confirmed",
+   "notes": "边界值：99元门槛本身，需求明确“满99元免运费”，故99元免运费；open_questions中“99元是否含边界”已由需求表述确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-024",
+   "title": "订单金额为临界点以上（100元）时运费为0元",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-05",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为100元的订单",
+    "触发系统运费计算",
+    "读取系统计算出的运费与订单总金额"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "100元"
+    }
+   ],
+   "expected_result": "运费为0元，订单总金额为100元。",
+   "certainty": "confirmed",
+   "notes": "边界值：99元门槛的上边界外侧。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-025",
+   "title": "前置条件不满足（订单未生成或未计算订单金额）时系统行为",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单未生成或未计算订单金额"
+   ],
+   "steps": [
+    "在订单未生成或未计算订单金额的状态下",
+    "触发系统运费计算",
+    "观察系统返回结果或提示"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "未生成或未计算订单金额"
+    }
+   ],
+   "expected_result": "待确认：系统应拒绝计算运费或给出相应提示，具体行为未在需求中规定。",
+   "certainty": "to_confirm",
+   "notes": "需求未规定前置条件不满足时的处理方式，核心结论无法确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-026",
+   "title": "业务规则验证：99元免运费、98元收10元运费",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为99元的订单，触发系统运费计算，读取运费",
+    "准备订单金额为98元的订单，触发系统运费计算，读取运费"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额（场景一）",
+     "value": "99元"
+    },
+    {
+     "name": "订单金额（场景二）",
+     "value": "98元"
+    }
+   ],
+   "expected_result": "订单金额99元时运费为0元；订单金额98元时运费为10元。",
+   "certainty": "confirmed",
+   "notes": "覆盖两条业务规则。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-027",
+   "title": "组合条件：订单已生成并计算金额且金额为99元时运费计算",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": "SC-003-08",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为99元的订单",
+    "触发系统运费计算",
+    "读取系统计算出的运费与订单总金额"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "99元"
+    }
+   ],
+   "expected_result": "运费为0元，订单总金额为99元。",
+   "certainty": "confirmed",
+   "notes": "组合条件：前置条件成立且金额恰为门槛值。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-028",
+   "title": "订单金额为0元时运费为10元",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "订单已生成并计算订单金额"
+   ],
+   "steps": [
+    "准备订单金额为0元的订单",
+    "触发系统运费计算",
+    "读取系统计算出的运费与订单总金额"
+   ],
+   "test_data": [
+    {
+     "name": "订单金额",
+     "value": "0元"
+    }
+   ],
+   "expected_result": "运费为10元，订单总金额为10元。",
+   "certainty": "confirmed",
+   "notes": "补充金额下边界（0元）仍属于不满99元收取10元运费的规则，现有用例未覆盖0元场景。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-029",
+   "title": "待支付订单在30分钟内完成支付，订单进入已支付状态",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "记录订单提交时间",
+    "在订单提交后经过时间小于30分钟时发起支付并完成支付",
+    "查询订单当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "10分钟"
+    },
+    {
+     "name": "支付操作",
+     "value": "完成支付"
+    }
+   ],
+   "expected_result": "订单支付成功，订单状态由待支付变为已支付。",
+   "certainty": "confirmed",
+   "notes": "需求 expected_behavior 标注为 inferred，但核心结论（30分钟内支付则进入已支付状态）明确，判定为确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-030",
+   "title": "订单提交后恰好30分钟完成支付，验证时限边界处理",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "记录订单提交时间",
+    "在订单提交后经过时间恰好等于30分钟时发起支付并完成支付",
+    "查询订单当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "30分钟00秒"
+    },
+    {
+     "name": "支付操作",
+     "value": "完成支付"
+    }
+   ],
+   "expected_result": "待确认：需求仅规定“30分钟内完成支付”，未明确恰好30分钟时支付是否被接受，需确认边界点的判定规则。",
+   "certainty": "to_confirm",
+   "notes": "边界点核心结论（接受或拒绝）无法由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-031",
+   "title": "订单提交后超过30分钟尝试支付，验证超时后支付是否被拒绝",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "记录订单提交时间",
+    "在订单提交后经过时间超过30分钟时发起支付",
+    "查询订单当前状态及支付结果"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "30分钟01秒"
+    },
+    {
+     "name": "支付操作",
+     "value": "尝试完成支付"
+    }
+   ],
+   "expected_result": "待确认：需求未明确超时后用户发起支付时系统是拒绝支付还是允许支付，需确认超时后支付入口的行为。",
+   "certainty": "to_confirm",
+   "notes": "超时后支付是否被拒绝的核心结论无法由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-032",
+   "title": "待支付订单超过30分钟未支付，系统自动取消订单",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-04",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "记录订单提交时间",
+    "在订单提交后经过时间超过30分钟且用户未完成支付",
+    "查询订单当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "31分钟"
+    },
+    {
+     "name": "支付操作",
+     "value": "未支付"
+    }
+   ],
+   "expected_result": "订单被系统自动取消，订单状态由待支付变为已取消。",
+   "certainty": "confirmed",
+   "notes": "需求明确超时未支付订单自动取消。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-033",
+   "title": "非待支付状态订单执行超时取消逻辑的处理",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单不存在或未提交，或订单状态不是待支付"
+   ],
+   "steps": [
+    "准备一个状态为已支付或已取消的订单（或不存在/未提交的订单）",
+    "触发超时取消逻辑",
+    "查询订单当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "31分钟"
+    },
+    {
+     "name": "支付操作",
+     "value": "未支付"
+    }
+   ],
+   "expected_result": "待确认：需求未规定对非待支付状态订单执行超时取消逻辑时的行为，需确认系统是否忽略或给出提示。",
+   "certainty": "to_confirm",
+   "notes": "非待支付订单的处理结果无法由需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-034",
+   "title": "30分钟内完成支付与超时未支付两种互斥条件的决策表验证",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-06",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "场景A：在订单提交后经过时间小于30分钟时完成支付，查询订单状态",
+    "场景B：在订单提交后经过时间超过30分钟且未支付，查询订单状态",
+    "对比两种场景下订单状态结果"
+   ],
+   "test_data": [
+    {
+     "name": "场景A订单提交后经过时间",
+     "value": "10分钟"
+    },
+    {
+     "name": "场景A支付操作",
+     "value": "完成支付"
+    },
+    {
+     "name": "场景B订单提交后经过时间",
+     "value": "31分钟"
+    },
+    {
+     "name": "场景B支付操作",
+     "value": "未支付"
+    }
+   ],
+   "expected_result": "当条件A（30分钟内完成支付）成立时订单进入已支付状态；当条件B（超过30分钟未支付）成立时订单自动取消。两种结果互斥，系统按实际经过时间与支付情况正确判定。",
+   "certainty": "confirmed",
+   "notes": "两种互斥条件的核心结论均由需求明确。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-035",
+   "title": "自动取消后订单状态迁移符合订单状态集合定义",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "在订单提交后经过时间超过30分钟且未支付",
+    "等待系统执行自动取消",
+    "查询订单当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "31分钟"
+    },
+    {
+     "name": "支付操作",
+     "value": "未支付"
+    }
+   ],
+   "expected_result": "订单状态变为已取消，符合订单状态集合中包括已取消的定义。",
+   "certainty": "confirmed",
+   "notes": "需求明确超时未支付订单自动取消，且订单状态集合包含已取消。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-036",
+   "title": "30分钟计时期间系统异常时超时取消逻辑的健壮性",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": "SC-004-08",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "在30分钟计时期间模拟系统重启或时钟漂移",
+    "恢复系统后查询订单状态及超时取消逻辑执行结果"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "异常类型",
+     "value": "系统重启或时钟漂移"
+    },
+    {
+     "name": "异常发生时订单提交后经过时间",
+     "value": "15分钟"
+    }
+   ],
+   "expected_result": "待确认：需求未规定计时起点（订单提交时间或其他时间）及异常情况下的处理方式，需确认计时基准与容错策略。",
+   "certainty": "to_confirm",
+   "notes": "计时起点与异常容错策略未明确，核心结论无法确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-037",
+   "title": "订单提交后29分59秒完成支付，验证时限内边界支付成功",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "记录订单提交时间",
+    "在订单提交后经过时间29分59秒时发起支付并完成支付",
+    "查询订单当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "29分59秒"
+    },
+    {
+     "name": "支付操作",
+     "value": "完成支付"
+    }
+   ],
+   "expected_result": "订单支付成功，订单状态由待支付变为已支付。",
+   "certainty": "confirmed",
+   "notes": "验证30分钟时限内下边界，需求明确30分钟内完成支付则订单进入已支付状态。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-038",
+   "title": "订单提交后30分钟内未支付，系统在超时时刻自动取消订单",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单已提交并处于待支付状态"
+   ],
+   "steps": [
+    "确认订单状态为待支付",
+    "记录订单提交时间",
+    "在订单提交后经过时间达到30分钟且用户未支付",
+    "查询订单当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "订单提交后经过时间",
+     "value": "30分钟"
+    },
+    {
+     "name": "支付操作",
+     "value": "未支付"
+    }
+   ],
+   "expected_result": "订单被系统自动取消，订单状态由待支付变为已取消。",
+   "certainty": "to_confirm",
+   "notes": "需求规定超时未支付自动取消，但30分钟整点是否算超时未明确，需确认自动取消触发时刻。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-039",
+   "title": "订单创建后处于待支付状态",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已提交订单且库存校验通过（REQ-002）",
+    "订单尚未完成支付"
+   ],
+   "steps": [
+    "用户提交订单并完成库存校验",
+    "查询该订单的当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240001"
+    },
+    {
+     "name": "库存校验结果",
+     "value": "通过"
+    },
+    {
+     "name": "支付状态",
+     "value": "未支付"
+    }
+   ],
+   "expected_result": "订单状态为“待支付”，属于五种合法状态（待支付、已支付、已发货、已完成、已取消）之一。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-040",
+   "title": "订单支付成功后状态变为已支付",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-004"
+   ],
+   "scenario_id": "SC-005-02",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单当前状态为待支付",
+    "订单提交时间在 30 分钟以内"
+   ],
+   "steps": [
+    "用户在订单提交后 30 分钟内完成支付",
+    "查询该订单的当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240002"
+    },
+    {
+     "name": "订单当前状态",
+     "value": "待支付"
+    },
+    {
+     "name": "支付完成时间",
+     "value": "提交后第 10 分钟"
+    },
+    {
+     "name": "支付结果",
+     "value": "成功"
+    }
+   ],
+   "expected_result": "订单状态变为“已支付”，仍属于五种合法状态之一。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-041",
+   "title": "超时未支付订单自动取消后状态为已取消",
+   "requirement_ids": [
+    "REQ-005",
+    "REQ-004"
+   ],
+   "scenario_id": "SC-005-03",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单当前状态为待支付",
+    "订单提交后超过 30 分钟仍未支付"
+   ],
+   "steps": [
+    "订单提交后保持未支付状态超过 30 分钟",
+    "等待系统自动取消处理",
+    "查询该订单的当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240003"
+    },
+    {
+     "name": "订单当前状态",
+     "value": "待支付"
+    },
+    {
+     "name": "未支付时长",
+     "value": "31 分钟"
+    }
+   ],
+   "expected_result": "订单状态变为“已取消”，属于五种合法状态之一。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-042",
+   "title": "订单状态取值仅限五种合法状态",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-04",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "系统为订单设置或存储状态值"
+   ],
+   "steps": [
+    "系统为订单设置状态值",
+    "检查订单状态取值是否落在五种合法状态集合内"
+   ],
+   "test_data": [
+    {
+     "name": "合法状态集合",
+     "value": "待支付、已支付、已发货、已完成、已取消"
+    },
+    {
+     "name": "订单编号",
+     "value": "ORD-20240004"
+    }
+   ],
+   "expected_result": "订单状态取值只能是待支付、已支付、已发货、已完成、已取消之一，不会出现五种之外的状态值。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-043",
+   "title": "订单生命周期内始终处于五种状态之一",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-05",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单已创建并处于生命周期中"
+   ],
+   "steps": [
+    "在订单生命周期的各阶段（待支付、已支付、已发货、已完成、已取消）分别查询订单状态",
+    "核对每个阶段的状态是否属于五种合法状态集合"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240005"
+    },
+    {
+     "name": "生命周期阶段",
+     "value": "待支付/已支付/已发货/已完成/已取消"
+    }
+   ],
+   "expected_result": "订单在生命周期中始终处于待支付、已支付、已发货、已完成、已取消五种状态之一。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-044",
+   "title": "订单状态集合的边界取值校验",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-06",
+   "type": "boundary",
+   "priority": "medium",
+   "preconditions": [
+    "系统可接收订单状态值输入或设置"
+   ],
+   "steps": [
+    "分别以“待支付”“已支付”“已发货”“已完成”“已取消”作为状态值提交",
+    "以集合外值“退款中”“待发货”作为状态值提交",
+    "检查各状态值的接受情况"
+   ],
+   "test_data": [
+    {
+     "name": "合法状态值1",
+     "value": "待支付"
+    },
+    {
+     "name": "合法状态值2",
+     "value": "已支付"
+    },
+    {
+     "name": "合法状态值3",
+     "value": "已发货"
+    },
+    {
+     "name": "合法状态值4",
+     "value": "已完成"
+    },
+    {
+     "name": "合法状态值5",
+     "value": "已取消"
+    },
+    {
+     "name": "集合外状态值1",
+     "value": "退款中"
+    },
+    {
+     "name": "集合外状态值2",
+     "value": "待发货"
+    }
+   ],
+   "expected_result": "五个合法状态值均被系统接受；集合外的未定义状态值不被接受为合法订单状态。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-045",
+   "title": "设置未定义状态值时的系统行为",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-07",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单已存在且当前状态为五种合法状态之一"
+   ],
+   "steps": [
+    "尝试将订单状态设置为五种合法状态之外的值“退款中”",
+    "查询该订单的当前状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240007"
+    },
+    {
+     "name": "订单当前状态",
+     "value": "已支付"
+    },
+    {
+     "name": "待设置状态值",
+     "value": "退款中"
+    }
+   ],
+   "expected_result": "系统拒绝该状态值，订单状态保持为五种合法状态之一（具体拒绝方式与提示文案待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未说明拒绝方式与提示文案，且 open_questions 指出是否存在其他状态（如退款中）未说明。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-046",
+   "title": "各状态与后续业务操作组合下的状态合法性",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": "SC-005-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已支付且未发货",
+    "订单状态为已发货且确认收货后 7 天内"
+   ],
+   "steps": [
+    "对已支付且未发货的订单申请全额退款（REQ-006）",
+    "查询该订单操作后的状态",
+    "对已发货且确认收货后 7 天内的订单申请退货退款（REQ-007）",
+    "查询该订单操作后的状态"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号1",
+     "value": "ORD-20240008"
+    },
+    {
+     "name": "订单1状态",
+     "value": "已支付且未发货"
+    },
+    {
+     "name": "订单1操作",
+     "value": "申请全额退款"
+    },
+    {
+     "name": "订单编号2",
+     "value": "ORD-20240009"
+    },
+    {
+     "name": "订单2状态",
+     "value": "已发货且确认收货后 7 天内"
+    },
+    {
+     "name": "订单2操作",
+     "value": "申请退货退款"
+    }
+   ],
+   "expected_result": "相关操作后订单状态仍为五种合法状态之一（如已取消或已完成）；具体流转到哪个状态待确认。",
+   "certainty": "to_confirm",
+   "notes": "REQ-005 未说明退款/退货后的状态流转规则。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-047",
+   "title": "已支付且未发货订单申请全额退款成功",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "用户已登录且为该订单所属用户"
+   ],
+   "steps": [
+    "用户进入该已支付未发货订单的详情页",
+    "用户点击“申请退款”按钮",
+    "用户提交全额退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240001"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "订单金额",
+     "value": "100.00元"
+    }
+   ],
+   "expected_result": "退款申请被接受，订单进入退款流程并全额退款100.00元（退款是否需要审核、到账时间、订单状态变化待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（申请被接受并全额退款）由需求业务规则与约束确定；审核、到账时间、状态变化细节未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-048",
+   "title": "订单状态非已支付时申请退款被拒绝",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "scenario_id": "SC-006-02",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为待支付/已发货/已完成/已取消之一",
+    "用户已登录且为该订单所属用户"
+   ],
+   "steps": [
+    "用户进入该订单的详情页",
+    "用户尝试发起退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240002"
+    },
+    {
+     "name": "订单状态",
+     "value": "待支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    }
+   ],
+   "expected_result": "退款申请被拒绝，系统给出相应提示（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（被拒绝）由前置条件“订单状态为已支付”确定；提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-049",
+   "title": "已支付但已发货订单申请退款被拒绝",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-03",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单已发货",
+    "用户已登录且为该订单所属用户"
+   ],
+   "steps": [
+    "用户进入该已支付已发货订单的详情页",
+    "用户尝试发起退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240003"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "已发货"
+    }
+   ],
+   "expected_result": "退款申请被拒绝，系统给出相应提示（提示文案待确认）",
+   "certainty": "confirmed",
+   "notes": "核心结论（被拒绝）由前置条件“订单尚未发货”确定；提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-050",
+   "title": "退款金额为订单全额不扣除任何费用",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-04",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "订单金额为任意正数"
+   ],
+   "steps": [
+    "用户进入该已支付未发货订单的详情页",
+    "用户发起全额退款申请",
+    "系统计算并执行退款"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240004"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "订单金额",
+     "value": "250.00元"
+    }
+   ],
+   "expected_result": "退款金额等于订单全额250.00元，不扣除手续费或运费",
+   "certainty": "confirmed",
+   "notes": "约束明确“退款金额为订单全额”。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-051",
+   "title": "已使用优惠券的已支付未发货订单退款金额为订单全额",
+   "requirement_ids": [
+    "REQ-006",
+    "REQ-005"
+   ],
+   "scenario_id": "SC-006-05",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "订单已使用优惠券"
+   ],
+   "steps": [
+    "用户进入该已支付未发货且已使用优惠券的订单详情页",
+    "用户发起全额退款申请",
+    "系统计算并执行退款"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240005"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "订单原价",
+     "value": "300.00元"
+    },
+    {
+     "name": "优惠券抵扣",
+     "value": "50.00元"
+    },
+    {
+     "name": "实际支付金额",
+     "value": "250.00元"
+    }
+   ],
+   "expected_result": "退款金额为订单全额（即优惠后实际支付金额250.00元），不扣除优惠券金额",
+   "certainty": "confirmed",
+   "notes": "约束明确退款金额为订单全额，即用户实际支付金额；优惠券返还方式未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-052",
+   "title": "退款申请后订单状态迁移至退款流程",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-06",
+   "type": "business_rule",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货"
+   ],
+   "steps": [
+    "用户进入该已支付未发货订单的详情页",
+    "用户发起全额退款申请",
+    "系统接受退款申请",
+    "观察订单状态变化"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240006"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "订单金额",
+     "value": "100.00元"
+    }
+   ],
+   "expected_result": "订单进入退款流程，最终订单状态变化待确认（可能变为已取消或新增退款状态）",
+   "certainty": "to_confirm",
+   "notes": "开放问题：退款后订单状态如何变化未说明，核心结论无法从需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-053",
+   "title": "退款申请是否需要审核及审核不通过的处理",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-07",
+   "type": "exception",
+   "priority": "low",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货"
+   ],
+   "steps": [
+    "用户进入该已支付未发货订单的详情页",
+    "用户发起全额退款申请",
+    "系统对退款申请进行审核（若需要）",
+    "观察审核结果及订单状态与资金处理"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240007"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "订单金额",
+     "value": "100.00元"
+    }
+   ],
+   "expected_result": "待确认：退款申请是否需要审核未说明；若需要审核，审核不通过时订单状态和资金处理方式待确认",
+   "certainty": "to_confirm",
+   "notes": "开放问题：退款申请是否需要审核未说明，核心结论无法从需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-054",
+   "title": "退款到账时间验证",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": "SC-006-08",
+   "type": "exception",
+   "priority": "low",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "退款申请已被接受"
+   ],
+   "steps": [
+    "用户进入该已支付未发货订单的详情页",
+    "用户发起全额退款申请",
+    "退款申请被接受",
+    "观察退款到账时间"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240008"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "订单金额",
+     "value": "100.00元"
+    }
+   ],
+   "expected_result": "待确认：退款到账时间未说明，无法确定具体到账时限",
+   "certainty": "to_confirm",
+   "notes": "开放问题：退款到账时间未说明，核心结论无法从需求确定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-055",
+   "title": "未登录用户申请已支付未发货订单退款被拒绝",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "用户未登录"
+   ],
+   "steps": [
+    "未登录用户进入该已支付未发货订单的详情页",
+    "用户尝试发起全额退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240009"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "登录状态",
+     "value": "未登录"
+    }
+   ],
+   "expected_result": "退款申请被拒绝，系统提示用户需登录后操作（提示文案待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求角色为“用户”，未明确未登录场景的处理方式，核心结论无法从需求确定。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-056",
+   "title": "非订单所属用户申请退款被拒绝",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已支付",
+    "订单尚未发货",
+    "当前登录用户非该订单所属用户"
+   ],
+   "steps": [
+    "其他用户登录后进入该已支付未发货订单的详情页",
+    "用户尝试发起全额退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单编号",
+     "value": "ORD-20240010"
+    },
+    {
+     "name": "订单状态",
+     "value": "已支付"
+    },
+    {
+     "name": "发货状态",
+     "value": "未发货"
+    },
+    {
+     "name": "当前用户",
+     "value": "非订单所属用户"
+    }
+   ],
+   "expected_result": "退款申请被拒绝，系统提示无权操作该订单（提示文案待确认）",
+   "certainty": "to_confirm",
+   "notes": "需求未明确非订单所属用户的操作权限，核心结论无法从需求确定。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-057",
+   "title": "订单已发货、已确认收货且在7天内申请退货退款成功",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-005"
+   ],
+   "scenario_id": "SC-007-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单状态为已发货",
+    "用户已确认收货",
+    "当前时间在确认收货后7天内"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已发货且已确认收货的订单详情页",
+    "点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "已确认收货"
+    },
+    {
+     "name": "确认收货时间",
+     "value": "2024-06-01 10:00:00"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-02 10:00:00（确认收货后第1天）"
+    }
+   ],
+   "expected_result": "系统接受用户的退货退款申请，退货退款流程正常发起（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "对应决策表规则1，全部条件满足。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-058",
+   "title": "确认收货后恰好第7天申请退货退款被接受",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单状态为已发货",
+    "用户已确认收货",
+    "当前时间距确认收货时间恰好7天"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已发货且已确认收货的订单详情页",
+    "点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "已确认收货"
+    },
+    {
+     "name": "确认收货时间",
+     "value": "2024-06-01 10:00:00"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-08 10:00:00（确认收货后第7天）"
+    }
+   ],
+   "expected_result": "系统接受退货退款申请，因处于“确认收货后7天内”的时限范围内。",
+   "certainty": "to_confirm",
+   "notes": "边界值分析取7天临界点。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-059",
+   "title": "确认收货后第8天申请退货退款超出时限",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单状态为已发货",
+    "用户已确认收货",
+    "当前时间距确认收货时间已超过7天"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已发货且已确认收货的订单详情页",
+    "点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "已确认收货"
+    },
+    {
+     "name": "确认收货时间",
+     "value": "2024-06-01 10:00:00"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-09 10:00:00（确认收货后第8天）"
+    }
+   ],
+   "expected_result": "待确认：系统应拒绝退货退款申请（因超出确认收货后7天时限），但需求未说明超期后系统具体如何处理（是否拒绝、是否提示、提示内容均未规定）。",
+   "certainty": "to_confirm",
+   "notes": "open_questions 明确“超过7天后系统如何处理未说明”。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-060",
+   "title": "订单未发货时申请退货退款被拒绝",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-005"
+   ],
+   "scenario_id": "SC-007-04",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已支付但未发货",
+    "用户未确认收货"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已支付未发货的订单详情页",
+    "尝试点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已支付未发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "未确认收货"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-02 10:00:00"
+    }
+   ],
+   "expected_result": "系统拒绝退货退款申请，因不满足“订单已发货”的前置条件（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "对应决策表规则2，仅不满足C1。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-061",
+   "title": "订单已发货但未确认收货时申请退货退款被拒绝",
+   "requirement_ids": [
+    "REQ-007",
+    "REQ-005"
+   ],
+   "scenario_id": "SC-007-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已发货",
+    "用户尚未确认收货"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已发货但未确认收货的订单详情页",
+    "尝试点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "未确认收货"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-02 10:00:00"
+    }
+   ],
+   "expected_result": "系统拒绝退货退款申请，因不满足“用户已确认收货”的前置条件（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "对应决策表规则3，仅不满足C2。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-062",
+   "title": "确认收货后7天内有效等价类申请退货退款成功",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-06",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单状态为已发货",
+    "用户已确认收货",
+    "申请时间处于确认收货后7天内的有效区间"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已发货且已确认收货的订单详情页",
+    "点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "已确认收货"
+    },
+    {
+     "name": "确认收货时间",
+     "value": "2024-06-01 10:00:00"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-04 10:00:00（确认收货后第3天）"
+    }
+   ],
+   "expected_result": "系统允许用户申请退货退款，业务规则“确认收货后7天内可申请”得到正确执行。",
+   "certainty": "confirmed",
+   "notes": "等价类划分取时限内有效等价类。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-063",
+   "title": "已发货且已确认收货但超出7天时限的组合决策",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-07",
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "订单状态为已发货",
+    "用户已确认收货",
+    "申请时间超出确认收货后7天"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已发货且已确认收货的订单详情页",
+    "点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "已确认收货"
+    },
+    {
+     "name": "确认收货时间",
+     "value": "2024-06-01 10:00:00"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-10 10:00:00（确认收货后第9天）"
+    }
+   ],
+   "expected_result": "待确认：系统应拒绝退货退款申请（因时限条件不满足），但需求未规定超期后的具体处理方式与提示内容。",
+   "certainty": "to_confirm",
+   "notes": "对应决策表规则4，仅不满足C3；open_questions 指出超期处理未说明。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-064",
+   "title": "订单未发货且未确认收货且超时限的组合决策",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": "SC-007-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "订单未发货",
+    "用户未确认收货",
+    "申请时间不在确认收货后7天内"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该未发货且未确认收货的订单详情页",
+    "尝试点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已支付未发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "未确认收货"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-10 10:00:00"
+    }
+   ],
+   "expected_result": "系统拒绝退货退款申请，因订单未发货、用户未确认收货等前置条件均不满足（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "对应决策表规则2/3/4组合，任一条件不满足即应被拒绝。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-065",
+   "title": "确认收货后7天内申请退货退款但商品不完好时的处理",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单状态为已发货",
+    "用户已确认收货",
+    "当前时间在确认收货后7天内",
+    "商品存在明显损坏或影响二次销售的情形"
+   ],
+   "steps": [
+    "以用户身份登录系统",
+    "进入该已发货且已确认收货的订单详情页",
+    "点击“申请退货退款”按钮",
+    "提交退货退款申请"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "已发货"
+    },
+    {
+     "name": "确认收货状态",
+     "value": "已确认收货"
+    },
+    {
+     "name": "确认收货时间",
+     "value": "2024-06-01 10:00:00"
+    },
+    {
+     "name": "当前申请时间",
+     "value": "2024-06-03 10:00:00（确认收货后第2天）"
+    },
+    {
+     "name": "商品状态",
+     "value": "已损坏/不完好"
+    }
+   ],
+   "expected_result": "待确认：需求未说明退货退款是否要求商品完好等条件，系统对商品不完好情形的处理方式（是否接受申请、是否提示）无法从需求确定。",
+   "certainty": "to_confirm",
+   "notes": "对应 open_questions 中“退货退款是否需要商品完好等条件未说明”，现有用例均未覆盖商品状态维度。",
+   "source": "review",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-066",
+   "title": "订单已生成且持有一张可用优惠券，抵扣后金额大于0元，正常抵扣成功",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-01",
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "订单原始金额大于优惠券抵扣金额"
+   ],
+   "steps": [
+    "进入订单结算页面",
+    "选择使用一张可用优惠券",
+    "提交订单并确认优惠券抵扣"
+   ],
+   "test_data": [
+    {
+     "name": "订单原始金额",
+     "value": "100.00 元"
+    },
+    {
+     "name": "优惠券抵扣金额",
+     "value": "20.00 元"
+    },
+    {
+     "name": "使用优惠券数量",
+     "value": "1 张"
+    }
+   ],
+   "expected_result": "订单成功使用该张优惠券，优惠后订单金额 = 100.00 - 20.00 = 80.00 元，结果大于 0 元，订单金额被正确更新为 80.00 元。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-067",
+   "title": "优惠券抵扣金额恰好等于订单金额，优惠后订单金额为0元（金额下限临界点）",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-02",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "优惠券抵扣金额等于订单原始金额"
+   ],
+   "steps": [
+    "进入订单结算页面",
+    "选择使用一张可用优惠券",
+    "提交订单并确认优惠券抵扣"
+   ],
+   "test_data": [
+    {
+     "name": "订单原始金额",
+     "value": "50.00 元"
+    },
+    {
+     "name": "优惠券抵扣金额",
+     "value": "50.00 元"
+    },
+    {
+     "name": "使用优惠券数量",
+     "value": "1 张"
+    }
+   ],
+   "expected_result": "订单成功使用该张优惠券，优惠后订单金额为 0 元，不低于 0 元下限，订单金额被正确更新为 0 元。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-068",
+   "title": "优惠券抵扣金额略小于订单金额，优惠后订单金额为1元（临界点以上）",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-03",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "优惠券抵扣金额比订单原始金额少 1 元"
+   ],
+   "steps": [
+    "进入订单结算页面",
+    "选择使用一张可用优惠券",
+    "提交订单并确认优惠券抵扣"
+   ],
+   "test_data": [
+    {
+     "name": "订单原始金额",
+     "value": "51.00 元"
+    },
+    {
+     "name": "优惠券抵扣金额",
+     "value": "50.00 元"
+    },
+    {
+     "name": "使用优惠券数量",
+     "value": "1 张"
+    }
+   ],
+   "expected_result": "订单成功使用该张优惠券，优惠后订单金额为 1 元，高于 0 元下限，订单金额被正确更新为 1 元。",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-069",
+   "title": "订单已使用1张优惠券（达到数量上限），再次尝试使用第二张优惠券被拒绝",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-04",
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成",
+    "订单已成功使用 1 张优惠券",
+    "用户持有另一张可用优惠券"
+   ],
+   "steps": [
+    "进入已使用一张优惠券的订单结算页面",
+    "尝试再选择使用第二张优惠券",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单原始金额",
+     "value": "100.00 元"
+    },
+    {
+     "name": "已使用优惠券数量",
+     "value": "1 张"
+    },
+    {
+     "name": "尝试新增使用优惠券数量",
+     "value": "1 张（累计 2 张）"
+    }
+   ],
+   "expected_result": "系统拒绝该订单使用第二张优惠券，订单仍只使用 1 张优惠券，订单金额不再变化（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "核心结论（拒绝使用第二张）由需求明确；提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-070",
+   "title": "订单尚未生成（前置条件不满足），用户尝试使用优惠券被拒绝",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-05",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单未生成",
+    "用户持有一张可用优惠券"
+   ],
+   "steps": [
+    "在无订单状态下尝试使用优惠券",
+    "提交优惠券使用操作"
+   ],
+   "test_data": [
+    {
+     "name": "订单状态",
+     "value": "未生成"
+    },
+    {
+     "name": "优惠券状态",
+     "value": "可用"
+    },
+    {
+     "name": "使用优惠券数量",
+     "value": "1 张"
+    }
+   ],
+   "expected_result": "系统拒绝优惠券使用操作，不产生任何优惠抵扣（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "前置条件为 inferred，但核心结论（拒绝操作）可由需求前置条件确定；提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-071",
+   "title": "用户不持有可用优惠券（前置条件不满足），尝试使用优惠券被拒绝",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-06",
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "订单已生成",
+    "用户不持有可用优惠券"
+   ],
+   "steps": [
+    "进入订单结算页面",
+    "尝试选择使用优惠券",
+    "提交订单"
+   ],
+   "test_data": [
+    {
+     "name": "订单原始金额",
+     "value": "100.00 元"
+    },
+    {
+     "name": "用户可用优惠券数量",
+     "value": "0 张"
+    },
+    {
+     "name": "尝试使用优惠券数量",
+     "value": "1 张"
+    }
+   ],
+   "expected_result": "系统拒绝优惠券使用操作，订单金额不发生变化（提示文案待确认）。",
+   "certainty": "confirmed",
+   "notes": "前置条件为 inferred，但核心结论（拒绝操作、金额不变）可由需求前置条件确定；提示文案未规定。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-072",
+   "title": "优惠券抵扣金额大于订单金额，验证优惠后订单金额不能低于0元的业务约束",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": "SC-008-07",
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "优惠券抵扣金额大于订单原始金额"
+   ],
+   "steps": [
+    "进入订单结算页面",
+    "选择使用一张可用优惠券",
+    "提交订单并确认优惠券抵扣"
+   ],
+   "test_data": [
+    {
+     "name": "订单原始金额",
+     "value": "30.00 元"
+    },
+    {
+     "name": "优惠券抵扣金额",
+     "value": "50.00 元"
+    },
+    {
+     "name": "使用优惠券数量",
+     "value": "1 张"
+    }
+   ],
+   "expected_result": "系统按优惠后订单金额不低于 0 元的约束处理，订单金额不会变为负数（具体处理方式如抵扣封顶至 0 元或拒绝使用，待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求仅规定优惠后金额不低于 0 元，未说明抵扣金额超过订单金额时的具体处理方式。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-073",
+   "title": "订单满99元免运费且使用一张优惠券，优惠券使用与运费规则共同作用",
+   "requirement_ids": [
+    "REQ-008",
+    "REQ-003"
+   ],
+   "scenario_id": "SC-008-08",
+   "type": "combination",
+   "priority": "medium",
+   "preconditions": [
+    "订单已生成",
+    "用户持有一张可用优惠券",
+    "订单原始金额满 99 元（满足免运费条件）"
+   ],
+   "steps": [
+    "进入订单结算页面",
+    "选择使用一张可用优惠券",
+    "提交订单并确认优惠券抵扣",
+    "查看运费计算结果"
+   ],
+   "test_data": [
+    {
+     "name": "订单原始金额",
+     "value": "120.00 元"
+    },
+    {
+     "name": "优惠券抵扣金额",
+     "value": "20.00 元"
+    },
+    {
+     "name": "使用优惠券数量",
+     "value": "1 张"
+    },
+    {
+     "name": "免运费门槛",
+     "value": "99.00 元"
+    }
+   ],
+   "expected_result": "订单成功使用一张优惠券，优惠后订单金额为 100.00 元，不低于 0 元；运费按 REQ-003 规则计算（满 99 元免运费），优惠券使用不影响运费判定（运费判定基准待确认）。",
+   "certainty": "to_confirm",
+   "notes": "需求未说明优惠券是否可叠加其他优惠及运费判定基准（按原金额还是优惠后金额）。",
+   "source": "generated",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": {
+  "total_requirements": 8,
+  "covered_requirements": 8,
+  "fully_covered_requirements": 8,
+  "uncovered_requirements": [],
+  "partial_requirements": [],
+  "coverage_rate": 100.0,
+  "type_coverage_rate": 100.0,
+  "total_cases": 73,
+  "valid_cases": 73,
+  "duplicate_cases": 0,
+  "to_confirm_cases": 25,
+  "type_distribution": {
+   "normal": 11,
+   "boundary": 19,
+   "exception": 21,
+   "business_rule": 13,
+   "combination": 9
+  },
+  "source_distribution": {
+   "generated": 66,
+   "review": 7
+  },
+  "items": [
+   {
+    "requirement_id": "REQ-001",
+    "title": "商品加入购物车",
+    "case_ids": [
+     "TC-001",
+     "TC-002",
+     "TC-003",
+     "TC-004",
+     "TC-005",
+     "TC-006",
+     "TC-007",
+     "TC-008",
+     "TC-009",
+     "TC-010",
+     "TC-011"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-002",
+    "title": "下单库存校验",
+    "case_ids": [
+     "TC-012",
+     "TC-013",
+     "TC-014",
+     "TC-015",
+     "TC-016",
+     "TC-017",
+     "TC-018",
+     "TC-019"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-003",
+    "title": "运费计算规则",
+    "case_ids": [
+     "TC-020",
+     "TC-021",
+     "TC-022",
+     "TC-023",
+     "TC-024",
+     "TC-025",
+     "TC-026",
+     "TC-027",
+     "TC-028",
+     "TC-073"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-004",
+    "title": "支付超时自动取消",
+    "case_ids": [
+     "TC-029",
+     "TC-030",
+     "TC-031",
+     "TC-032",
+     "TC-033",
+     "TC-034",
+     "TC-035",
+     "TC-036",
+     "TC-037",
+     "TC-038",
+     "TC-040",
+     "TC-041"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-005",
+    "title": "订单状态定义",
+    "case_ids": [
+     "TC-039",
+     "TC-040",
+     "TC-041",
+     "TC-042",
+     "TC-043",
+     "TC-044",
+     "TC-045",
+     "TC-046",
+     "TC-048",
+     "TC-051",
+     "TC-057",
+     "TC-060",
+     "TC-061"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "business_rule"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-006",
+    "title": "未发货订单全额退款",
+    "case_ids": [
+     "TC-047",
+     "TC-048",
+     "TC-049",
+     "TC-050",
+     "TC-051",
+     "TC-052",
+     "TC-053",
+     "TC-054",
+     "TC-055",
+     "TC-056"
+    ],
+    "covered_types": [
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-007",
+    "title": "已发货订单退货退款",
+    "case_ids": [
+     "TC-057",
+     "TC-058",
+     "TC-059",
+     "TC-060",
+     "TC-061",
+     "TC-062",
+     "TC-063",
+     "TC-064",
+     "TC-065"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   },
+   {
+    "requirement_id": "REQ-008",
+    "title": "优惠券使用规则",
+    "case_ids": [
+     "TC-066",
+     "TC-067",
+     "TC-068",
+     "TC-069",
+     "TC-070",
+     "TC-071",
+     "TC-072",
+     "TC-073"
+    ],
+    "covered_types": [
+     "boundary",
+     "business_rule",
+     "combination",
+     "exception",
+     "normal"
+    ],
+    "expected_types": [
+     "normal",
+     "boundary",
+     "exception",
+     "business_rule",
+     "combination"
+    ],
+    "missing_types": [],
+    "status": "full"
+   }
+  ]
+ },
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "analysis": 24.78,
+  "quality_check": 0.0,
+  "generation": 73.4
+ },
+ "total_seconds": 98.18,
+ "llm_calls": [
+  {
+   "stage": "analysis",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1567,
+   "completion_tokens": 2973,
+   "latency_ms": 24775,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1676,
+   "completion_tokens": 1279,
+   "latency_ms": 6792,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1573,
+   "completion_tokens": 1149,
+   "latency_ms": 9760,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1532,
+   "completion_tokens": 1507,
+   "latency_ms": 15912,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1299,
+   "completion_tokens": 1186,
+   "latency_ms": 10142,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1476,
+   "completion_tokens": 1156,
+   "latency_ms": 9825,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1734,
+   "completion_tokens": 1900,
+   "latency_ms": 21387,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2394,
+   "completion_tokens": 1237,
+   "latency_ms": 7559,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1508,
+   "completion_tokens": 1740,
+   "latency_ms": 12270,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2355,
+   "completion_tokens": 1504,
+   "latency_ms": 9826,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "scenario",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 1775,
+   "completion_tokens": 1603,
+   "latency_ms": 19646,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2609,
+   "completion_tokens": 1642,
+   "latency_ms": 9443,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2482,
+   "completion_tokens": 344,
+   "latency_ms": 4753,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2388,
+   "completion_tokens": 1659,
+   "latency_ms": 12996,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3033,
+   "completion_tokens": 1540,
+   "latency_ms": 9150,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2779,
+   "completion_tokens": 173,
+   "latency_ms": 1689,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2915,
+   "completion_tokens": 556,
+   "latency_ms": 3614,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2329,
+   "completion_tokens": 1597,
+   "latency_ms": 24542,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2846,
+   "completion_tokens": 1874,
+   "latency_ms": 13821,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "testcase",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2864,
+   "completion_tokens": 1775,
+   "latency_ms": 10175,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2856,
+   "completion_tokens": 457,
+   "latency_ms": 3293,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2907,
+   "completion_tokens": 598,
+   "latency_ms": 7572,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 2809,
+   "completion_tokens": 233,
+   "latency_ms": 4235,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3152,
+   "completion_tokens": 514,
+   "latency_ms": 3491,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  },
+  {
+   "stage": "review",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 3100,
+   "completion_tokens": 246,
+   "latency_ms": 17332,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

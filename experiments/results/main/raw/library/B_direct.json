@@ -1,0 +1,601 @@
+{
+ "options": {
+  "use_structuring": false,
+  "use_quality_check": false,
+  "use_review": false,
+  "use_coverage_feedback": false,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": null,
+ "source_verified": {},
+ "issues": [],
+ "scenarios": [],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "注册用户登录后成功借阅图书",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已注册并成功登录",
+    "目标图书库存大于0",
+    "用户当前在借图书少于5本",
+    "用户无未缴清罚款"
+   ],
+   "steps": [
+    "用户登录系统",
+    "选择目标图书",
+    "点击借阅按钮",
+    "确认借阅"
+   ],
+   "test_data": [
+    {
+     "name": "用户状态",
+     "value": "已登录注册用户"
+    },
+    {
+     "name": "图书库存",
+     "value": "3"
+    },
+    {
+     "name": "当前在借数量",
+     "value": "0"
+    }
+   ],
+   "expected_result": "借阅成功，系统记录借阅信息，借阅期限为30天，图书库存减1",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "借阅期限为30天的边界验证",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "图书库存大于0",
+    "用户可借阅"
+   ],
+   "steps": [
+    "用户借阅图书",
+    "查看借阅记录的应还日期"
+   ],
+   "test_data": [
+    {
+     "name": "借阅日期",
+     "value": "2024-01-01"
+    },
+    {
+     "name": "预期应还日期",
+     "value": "2024-01-31"
+    }
+   ],
+   "expected_result": "应还日期为借阅日期后30天",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "用户同时在借图书达到5本上限",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户当前在借图书为5本",
+    "目标图书库存大于0"
+   ],
+   "steps": [
+    "用户选择目标图书",
+    "点击借阅按钮"
+   ],
+   "test_data": [
+    {
+     "name": "当前在借数量",
+     "value": "5"
+    },
+    {
+     "name": "图书库存",
+     "value": "2"
+    }
+   ],
+   "expected_result": "借阅失败，系统提示已达到同时在借图书上限5本",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "用户同时在借图书为4本时可借阅第5本",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户当前在借图书为4本",
+    "目标图书库存大于0"
+   ],
+   "steps": [
+    "用户选择目标图书",
+    "点击借阅按钮"
+   ],
+   "test_data": [
+    {
+     "name": "当前在借数量",
+     "value": "4"
+    },
+    {
+     "name": "图书库存",
+     "value": "1"
+    }
+   ],
+   "expected_result": "借阅成功，当前在借数量变为5本",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "图书库存为0时不允许借阅",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "目标图书库存为0"
+   ],
+   "steps": [
+    "用户选择目标图书",
+    "点击借阅按钮"
+   ],
+   "test_data": [
+    {
+     "name": "图书库存",
+     "value": "0"
+    }
+   ],
+   "expected_result": "借阅失败，系统提示库存不足，不允许借阅",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "图书库存为0时可以进行预约",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "目标图书库存为0"
+   ],
+   "steps": [
+    "用户选择目标图书",
+    "点击预约按钮"
+   ],
+   "test_data": [
+    {
+     "name": "图书库存",
+     "value": "0"
+    }
+   ],
+   "expected_result": "预约成功，系统记录预约信息",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "用户归还已借阅图书后库存加1",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户有已借阅未归还的图书",
+    "图书当前库存为2"
+   ],
+   "steps": [
+    "用户选择已借阅图书",
+    "点击归还按钮",
+    "确认归还"
+   ],
+   "test_data": [
+    {
+     "name": "归还前库存",
+     "value": "2"
+    },
+    {
+     "name": "归还后预期库存",
+     "value": "3"
+    }
+   ],
+   "expected_result": "归还成功，图书库存加1变为3",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "逾期归还按逾期天数计算罚款",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户有已逾期未归还的图书",
+    "系统已配置罚款费率"
+   ],
+   "steps": [
+    "用户归还逾期图书",
+    "系统计算逾期天数",
+    "系统生成罚款金额"
+   ],
+   "test_data": [
+    {
+     "name": "应还日期",
+     "value": "2024-01-01"
+    },
+    {
+     "name": "实际归还日期",
+     "value": "2024-01-11"
+    },
+    {
+     "name": "逾期天数",
+     "value": "10"
+    }
+   ],
+   "expected_result": "系统按逾期10天计算罚款金额并生成罚款记录",
+   "certainty": "to_confirm",
+   "notes": "罚款费率未在需求中明确，需人工确认具体计算规则",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "存在未缴清罚款的用户不能借阅",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户存在未缴清罚款",
+    "目标图书库存大于0"
+   ],
+   "steps": [
+    "用户选择目标图书",
+    "点击借阅按钮"
+   ],
+   "test_data": [
+    {
+     "name": "未缴罚款金额",
+     "value": "20"
+    },
+    {
+     "name": "图书库存",
+     "value": "1"
+    }
+   ],
+   "expected_result": "借阅失败，系统提示存在未缴清罚款，不能借阅",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "用户在借阅期内续借一次成功",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户有在借且未逾期的图书",
+    "该图书未续借过"
+   ],
+   "steps": [
+    "用户选择在借图书",
+    "点击续借按钮",
+    "确认续借"
+   ],
+   "test_data": [
+    {
+     "name": "原应还日期",
+     "value": "2024-01-31"
+    },
+    {
+     "name": "续借后应还日期",
+     "value": "2024-02-15"
+    }
+   ],
+   "expected_result": "续借成功，借阅期限延长15天，应还日期变为原应还日期后15天",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "已续借过的图书不能再次续借",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "business_rule",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户有在借且未逾期的图书",
+    "该图书已续借过一次"
+   ],
+   "steps": [
+    "用户选择该图书",
+    "点击续借按钮"
+   ],
+   "test_data": [
+    {
+     "name": "已续借次数",
+     "value": "1"
+    }
+   ],
+   "expected_result": "续借失败，系统提示每本图书只能续借一次",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "已逾期的图书不能续借",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户有已逾期的在借图书"
+   ],
+   "steps": [
+    "用户选择已逾期图书",
+    "点击续借按钮"
+   ],
+   "test_data": [
+    {
+     "name": "应还日期",
+     "value": "2024-01-01"
+    },
+    {
+     "name": "当前日期",
+     "value": "2024-01-05"
+    }
+   ],
+   "expected_result": "续借失败，系统提示已逾期图书不能续借",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "图书可借时通知预约用户",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "图书存在预约用户",
+    "图书当前库存为0",
+    "图书被归还后库存变为1"
+   ],
+   "steps": [
+    "用户归还图书",
+    "系统检测到图书可借",
+    "系统向预约用户发送通知"
+   ],
+   "test_data": [
+    {
+     "name": "预约用户",
+     "value": "userA"
+    },
+    {
+     "name": "归还后库存",
+     "value": "1"
+    }
+   ],
+   "expected_result": "系统尽快向预约该书的用户发送可借通知",
+   "certainty": "to_confirm",
+   "notes": "通知方式与时效未在需求中明确，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "多条件组合：用户无罚款、在借4本、库存充足时借阅成功",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户无未缴清罚款",
+    "用户当前在借图书为4本",
+    "目标图书库存大于0"
+   ],
+   "steps": [
+    "用户选择目标图书",
+    "点击借阅按钮",
+    "确认借阅"
+   ],
+   "test_data": [
+    {
+     "name": "未缴罚款",
+     "value": "0"
+    },
+    {
+     "name": "当前在借数量",
+     "value": "4"
+    },
+    {
+     "name": "图书库存",
+     "value": "2"
+    }
+   ],
+   "expected_result": "借阅成功，当前在借数量变为5本，库存减1",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "多条件组合：用户有未缴罚款且库存为0时借阅失败",
+   "requirement_ids": [
+    "REQ-003",
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "combination",
+   "priority": "high",
+   "preconditions": [
+    "用户已登录",
+    "用户存在未缴清罚款",
+    "目标图书库存为0"
+   ],
+   "steps": [
+    "用户选择目标图书",
+    "点击借阅按钮"
+   ],
+   "test_data": [
+    {
+     "name": "未缴罚款金额",
+     "value": "50"
+    },
+    {
+     "name": "图书库存",
+     "value": "0"
+    }
+   ],
+   "expected_result": "借阅失败，系统提示库存不足且存在未缴清罚款",
+   "certainty": "to_confirm",
+   "notes": "多个失败条件同时存在时提示优先级未明确，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": null,
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "direct_generation": 37.47
+ },
+ "total_seconds": 37.47,
+ "llm_calls": [
+  {
+   "stage": "direct",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 725,
+   "completion_tokens": 2068,
+   "latency_ms": 37463,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

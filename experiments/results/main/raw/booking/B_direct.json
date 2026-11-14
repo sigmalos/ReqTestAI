@@ -1,0 +1,1854 @@
+{
+ "options": {
+  "use_structuring": false,
+  "use_quality_check": false,
+  "use_review": false,
+  "use_coverage_feedback": false,
+  "max_feedback_rounds": 2,
+  "max_repair": 2,
+  "fill_partial": true
+ },
+ "requirement_model": null,
+ "source_verified": {},
+ "issues": [],
+ "scenarios": [],
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "员工成功预约会议室（正常场景）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "目标会议室在所选时间段内空闲",
+    "所选日期在可预约范围内"
+   ],
+   "steps": [
+    "进入会议室预约页面",
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约成功，系统生成预约记录并显示预约详情",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-002",
+   "title": "预约时长为30分钟（边界值）",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "目标会议室在所选时间段内空闲"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（与开始时间相差30分钟）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:30"
+    }
+   ],
+   "expected_result": "预约成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-003",
+   "title": "预约时长为4小时（边界值）",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "目标会议室在所选时间段内空闲"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（与开始时间相差4小时）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "13:00"
+    }
+   ],
+   "expected_result": "预约成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-004",
+   "title": "预约时长小于30分钟（异常场景）",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（与开始时间相差小于30分钟）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:15"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时长必须在30分钟至4小时之间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-005",
+   "title": "预约时长大于4小时（异常场景）",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（与开始时间相差大于4小时）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "13:30"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时长必须在30分钟至4小时之间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-006",
+   "title": "预约时间不是30分钟整数倍（异常场景）",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（与开始时间相差不是30分钟的整数倍）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:45"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时间必须以30分钟为单位",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-007",
+   "title": "同一会议室同一时间段重复预约（异常场景）",
+   "requirement_ids": [
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工A已成功预约会议室A101在2025-06-10 10:00-11:00",
+    "员工B已登录系统"
+   ],
+   "steps": [
+    "员工B选择会议室A101",
+    "选择日期2025-06-10",
+    "选择开始时间10:00",
+    "选择结束时间11:00",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示该时间段已被预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-008",
+   "title": "预约未来14天内的会议室（边界值）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "当前日期为2025-06-01"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期为当前日期后第14天",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-15"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-009",
+   "title": "预约超过未来14天的会议室（异常场景）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "当前日期为2025-06-01"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期为当前日期后第15天",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-16"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示只能预约未来14天内的会议室",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-010",
+   "title": "员工取消自己的预约（正常场景）",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "员工存在一个未开始的预约",
+    "距离会议开始时间超过1小时"
+   ],
+   "steps": [
+    "进入我的预约列表",
+    "选择目标预约",
+    "点击取消预约",
+    "确认取消"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B001"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-06-10 14:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-10 12:00"
+    }
+   ],
+   "expected_result": "取消成功，预约状态更新为已取消",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-011",
+   "title": "会议开始前1小时内取消预约（异常场景）",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "员工存在一个未开始的预约",
+    "距离会议开始时间不足1小时"
+   ],
+   "steps": [
+    "进入我的预约列表",
+    "选择目标预约",
+    "点击取消预约",
+    "确认取消"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B001"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-06-10 14:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-10 13:30"
+    }
+   ],
+   "expected_result": "取消失败，系统提示会议开始前1小时内不能取消",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-012",
+   "title": "会议开始15分钟后未签到自动释放（正常场景）",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "high",
+   "preconditions": [
+    "员工存在一个已开始但未签到的预约",
+    "会议开始时间已过15分钟"
+   ],
+   "steps": [
+    "等待系统自动处理",
+    "查询该预约状态"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B002"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-06-10 10:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-10 10:16"
+    }
+   ],
+   "expected_result": "预约被自动释放，状态更新为已释放",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-013",
+   "title": "员工同时持有3个未开始的预约（边界值）",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "员工当前已持有2个未开始的预约"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约成功，员工持有3个未开始的预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-014",
+   "title": "员工同时持有超过3个未开始的预约（异常场景）",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "员工当前已持有3个未开始的预约"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示同时最多持有3个未开始的预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-015",
+   "title": "管理员调整预约（正常场景）",
+   "requirement_ids": [
+    "REQ-008"
+   ],
+   "scenario_id": null,
+   "type": "normal",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统",
+    "存在一个可调整的预约"
+   ],
+   "steps": [
+    "进入预约管理页面",
+    "选择目标预约",
+    "修改预约时间或会议室",
+    "提交调整"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B003"
+    },
+    {
+     "name": "新开始时间",
+     "value": "2025-06-10 15:00"
+    },
+    {
+     "name": "新结束时间",
+     "value": "2025-06-10 16:00"
+    }
+   ],
+   "expected_result": "调整成功，预约信息更新",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-016",
+   "title": "管理员调整预约导致时间冲突（异常场景）",
+   "requirement_ids": [
+    "REQ-008",
+    "REQ-003"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "管理员已登录系统",
+    "目标时间段已被其他预约占用"
+   ],
+   "steps": [
+    "进入预约管理页面",
+    "选择目标预约",
+    "修改预约时间至冲突时间段",
+    "提交调整"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B003"
+    },
+    {
+     "name": "新开始时间",
+     "value": "2025-06-10 10:00"
+    },
+    {
+     "name": "新结束时间",
+     "value": "2025-06-10 11:00"
+    }
+   ],
+   "expected_result": "调整失败，系统提示该时间段已被预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-017",
+   "title": "员工预约时选择过去日期（异常场景）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "当前日期为2025-06-01"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期为过去日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-05-31"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示只能预约未来14天内的会议室",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-018",
+   "title": "员工取消他人的预约（异常场景）",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工A已登录系统",
+    "存在员工B的未开始预约"
+   ],
+   "steps": [
+    "尝试取消员工B的预约"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B004"
+    },
+    {
+     "name": "预约所属员工",
+     "value": "员工B"
+    }
+   ],
+   "expected_result": "取消失败，系统提示只能取消自己的预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-019",
+   "title": "员工预约时选择开始时间晚于结束时间（异常场景）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（早于开始时间）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "11:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示结束时间必须晚于开始时间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-020",
+   "title": "员工预约时未选择会议室（异常场景）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "不选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": ""
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示请选择会议室",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-021",
+   "title": "员工预约时未选择日期（异常场景）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "不选择日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": ""
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示请选择日期",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-022",
+   "title": "员工预约时未选择开始时间（异常场景）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "不选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": ""
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示请选择开始时间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-023",
+   "title": "员工预约时未选择结束时间（异常场景）",
+   "requirement_ids": [
+    "REQ-001"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "medium",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "不选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": ""
+    }
+   ],
+   "expected_result": "预约失败，系统提示请选择结束时间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-024",
+   "title": "员工预约时选择开始时间等于结束时间（异常场景）",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（与开始时间相同）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时长必须在30分钟至4小时之间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-025",
+   "title": "员工预约时选择开始时间早于当前时间（异常场景）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "当前时间为2025-06-10 10:00"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期为当天",
+    "选择开始时间为当前时间之前",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示只能预约未来14天内的会议室",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-026",
+   "title": "员工预约时选择开始时间等于当前时间（边界值）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "当前时间为2025-06-10 10:00"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期为当天",
+    "选择开始时间为当前时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约成功",
+   "certainty": "to_confirm",
+   "notes": "需求未明确开始时间等于当前时间是否允许，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-027",
+   "title": "员工取消预约时距离会议开始正好1小时（边界值）",
+   "requirement_ids": [
+    "REQ-005"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "员工存在一个未开始的预约",
+    "距离会议开始时间正好1小时"
+   ],
+   "steps": [
+    "进入我的预约列表",
+    "选择目标预约",
+    "点击取消预约",
+    "确认取消"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B001"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-06-10 14:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-10 13:00"
+    }
+   ],
+   "expected_result": "取消成功",
+   "certainty": "to_confirm",
+   "notes": "需求未明确“会议开始前1小时内不能取消”是否包含正好1小时，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-028",
+   "title": "会议开始15分钟时未签到自动释放（边界值）",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工存在一个已开始但未签到的预约",
+    "会议开始时间已过15分钟"
+   ],
+   "steps": [
+    "等待系统自动处理",
+    "查询该预约状态"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B002"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-06-10 10:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-10 10:15"
+    }
+   ],
+   "expected_result": "预约被自动释放，状态更新为已释放",
+   "certainty": "to_confirm",
+   "notes": "需求未明确“会议开始15分钟后”是否包含正好15分钟，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-029",
+   "title": "会议开始14分钟未签到不自动释放（边界值）",
+   "requirement_ids": [
+    "REQ-006"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工存在一个已开始但未签到的预约",
+    "会议开始时间已过14分钟"
+   ],
+   "steps": [
+    "等待系统自动处理",
+    "查询该预约状态"
+   ],
+   "test_data": [
+    {
+     "name": "预约ID",
+     "value": "B002"
+    },
+    {
+     "name": "会议开始时间",
+     "value": "2025-06-10 10:00"
+    },
+    {
+     "name": "当前时间",
+     "value": "2025-06-10 10:14"
+    }
+   ],
+   "expected_result": "预约未被释放，状态仍为已预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-030",
+   "title": "员工同时持有2个未开始的预约（边界值）",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "员工当前已持有1个未开始的预约"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约成功，员工持有2个未开始的预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "duplicate",
+   "duplicate_of": "TC-013",
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-031",
+   "title": "员工同时持有1个未开始的预约（边界值）",
+   "requirement_ids": [
+    "REQ-007"
+   ],
+   "scenario_id": null,
+   "type": "boundary",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "员工当前没有未开始的预约"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "11:00"
+    }
+   ],
+   "expected_result": "预约成功，员工持有1个未开始的预约",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "duplicate",
+   "duplicate_of": "TC-013",
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-032",
+   "title": "员工预约时选择开始时间早于当前时间但日期为未来（异常场景）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "当前时间为2025-06-10 10:00"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期为未来日期",
+    "选择开始时间为过去时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-11"
+    },
+    {
+     "name": "开始时间",
+     "value": "09:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "预约成功",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-033",
+   "title": "员工预约时选择开始时间晚于当前时间但日期为过去（异常场景）",
+   "requirement_ids": [
+    "REQ-004"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统",
+    "当前时间为2025-06-10 10:00"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期为过去日期",
+    "选择开始时间为未来时间",
+    "选择结束时间",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-09"
+    },
+    {
+     "name": "开始时间",
+     "value": "11:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "12:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示只能预约未来14天内的会议室",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-034",
+   "title": "员工预约时选择开始时间等于结束时间且时长为0（异常场景）",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（与开始时间相同）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "10:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时长必须在30分钟至4小时之间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "duplicate",
+   "duplicate_of": "TC-024",
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-035",
+   "title": "员工预约时选择开始时间晚于结束时间且时长为负（异常场景）",
+   "requirement_ids": [
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（早于开始时间）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "11:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "10:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示结束时间必须晚于开始时间",
+   "certainty": "confirmed",
+   "notes": "",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-036",
+   "title": "员工预约时选择开始时间与结束时间跨天（异常场景）",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（次日）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "23:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "01:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时间必须在同一天内",
+   "certainty": "to_confirm",
+   "notes": "需求未明确是否允许跨天预约，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-037",
+   "title": "员工预约时选择开始时间与结束时间跨天且时长为2小时（异常场景）",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（次日）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "23:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "01:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时间必须在同一天内",
+   "certainty": "to_confirm",
+   "notes": "需求未明确是否允许跨天预约，需人工确认",
+   "source": "direct",
+   "status": "duplicate",
+   "duplicate_of": "TC-036",
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-038",
+   "title": "员工预约时选择开始时间与结束时间跨天且时长为4小时（异常场景）",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（次日）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "22:00"
+    },
+    {
+     "name": "结束时间",
+     "value": "02:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时间必须在同一天内",
+   "certainty": "to_confirm",
+   "notes": "需求未明确是否允许跨天预约，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-039",
+   "title": "员工预约时选择开始时间与结束时间跨天且时长为30分钟（异常场景）",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（次日）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "23:30"
+    },
+    {
+     "name": "结束时间",
+     "value": "00:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时间必须在同一天内",
+   "certainty": "to_confirm",
+   "notes": "需求未明确是否允许跨天预约，需人工确认",
+   "source": "direct",
+   "status": "active",
+   "duplicate_of": null,
+   "review_notes": [],
+   "round": 0
+  },
+  {
+   "id": "TC-040",
+   "title": "员工预约时选择开始时间与结束时间跨天且时长为4小时30分钟（异常场景）",
+   "requirement_ids": [
+    "REQ-001",
+    "REQ-002"
+   ],
+   "scenario_id": null,
+   "type": "exception",
+   "priority": "high",
+   "preconditions": [
+    "员工已登录系统"
+   ],
+   "steps": [
+    "选择会议室",
+    "选择日期",
+    "选择开始时间",
+    "选择结束时间（次日）",
+    "提交预约"
+   ],
+   "test_data": [
+    {
+     "name": "会议室",
+     "value": "A101"
+    },
+    {
+     "name": "日期",
+     "value": "2025-06-10"
+    },
+    {
+     "name": "开始时间",
+     "value": "21:30"
+    },
+    {
+     "name": "结束时间",
+     "value": "02:00"
+    }
+   ],
+   "expected_result": "预约失败，系统提示预约时间必须在同一天内",
+   "certainty": "to_confirm",
+   "notes": "需求未明确是否允许跨天预约，需人工确认",
+   "source": "direct",
+   "status": "duplicate",
+   "duplicate_of": "TC-039",
+   "review_notes": [],
+   "round": 0
+  }
+ ],
+ "coverage": null,
+ "feedback_rounds": 0,
+ "warnings": [],
+ "timings": {
+  "direct_generation": 71.63
+ },
+ "total_seconds": 71.63,
+ "llm_calls": [
+  {
+   "stage": "direct",
+   "model": "DeepSeek-V4.1-Flash",
+   "prompt_tokens": 712,
+   "completion_tokens": 8390,
+   "latency_ms": 71621,
+   "attempts": 1,
+   "success": true,
+   "error": ""
+  }
+ ]
+}

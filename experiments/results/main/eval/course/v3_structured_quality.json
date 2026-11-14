@@ -1,0 +1,907 @@
+{
+ "metrics": {
+  "total_cases": 63,
+  "valid_cases": 59,
+  "case_validity": 93.65,
+  "requirement_coverage": 100.0,
+  "test_point_coverage": 94.74,
+  "duplicate_rate": 3.17,
+  "to_confirm_rate": 61.9,
+  "uncovered_reference_requirements": [],
+  "uncovered_test_points": [
+   "R1-P3"
+  ],
+  "test_point_coverage_by_type": {
+   "normal": 80.0,
+   "boundary": 100.0,
+   "business_rule": 100.0,
+   "combination": 100.0,
+   "exception": 100.0
+  },
+  "extraction_accuracy": 100.0,
+  "extracted_requirements": 8,
+  "identified_issues": 21,
+  "issue_precision": 76.19,
+  "issue_precision_strict": 33.33,
+  "issue_recall": 100.0,
+  "design_seconds": 126.1,
+  "llm_calls": 26,
+  "llm_attempts": 26,
+  "llm_failed": 0,
+  "llm_prompt_tokens": 61283,
+  "llm_completion_tokens": 32828,
+  "llm_latency_s": 321.55,
+  "tool_reported_coverage": 100.0,
+  "tool_type_coverage": 100.0,
+  "feedback_rounds": 0,
+  "judge_calls": {
+   "calls": 7,
+   "attempts": 7,
+   "failed": 0,
+   "prompt_tokens": 18890,
+   "completion_tokens": 7328,
+   "latency_s": 144.23
+  }
+ },
+ "judgments": {
+  "cases": [
+   {
+    "case_id": "TC-001",
+    "valid": true,
+    "reason": "时间段内选课成功，步骤与数据明确，预期可判定，符合R1-P1",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-002",
+    "valid": true,
+    "reason": "时间段未设置场景需求未规定，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-003",
+    "valid": true,
+    "reason": "时间段外选课场景对应R1-P2，预期标为待确认但仍有效",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-004",
+    "valid": true,
+    "reason": "学生设置时间段的需求未规定，已标记待确认，视为有效；不对应任何测试点",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-005",
+    "valid": true,
+    "reason": "时间段内但容量已满选课应被拒绝对应R2-P2，预期待确认但仍有效",
+    "requirement_ids": [
+     "R1",
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-006",
+    "valid": true,
+    "reason": "起始时刻边界行为需求未明确，已标记待确认，视为有效；不精确对应现有测试点",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-007",
+    "valid": true,
+    "reason": "结束时刻边界行为需求未明确，已标记待确认，视为有效；不精确对应现有测试点",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-008",
+    "valid": true,
+    "reason": "容量未满时选课成功，预期可判定且符合需求；不精确对应R2-P1（容量-1）测试点",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-009",
+    "valid": true,
+    "reason": "容量-1时选课成功，精确对应R2-P1边界测试点",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-010",
+    "valid": true,
+    "reason": "容量已满时选课被拒绝，对应R2-P2，预期明确且不捏造提示文案",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-011",
+    "valid": true,
+    "reason": "未设置容量上限的场景需求未规定，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-012",
+    "valid": true,
+    "reason": "未选择课程提交请求的异常场景超出原始需求范围，已标记待确认，视为有效；与参考需求无关",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-013",
+    "valid": true,
+    "reason": "容量已满阻止超选，对应R2-P2，预期可判定且不捏造文案",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-014",
+    "valid": true,
+    "reason": "与TC-013重复的容量已满拒绝场景，对应R2-P2，有效",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-015",
+    "valid": true,
+    "reason": "时间冲突拒绝对应R4-P1，预期虽标记待确认但场景有效",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-016",
+    "valid": true,
+    "reason": "验证总学分在有效区间内选课成功，数据明确（20学分），预期可判定且符合需求。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-017",
+    "valid": true,
+    "reason": "下限边界12学分选课成功，符合'不少于12学分'，预期可判定。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-018",
+    "valid": true,
+    "reason": "上限边界25学分选课成功，符合'不超过25学分'，预期可判定。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-019",
+    "valid": true,
+    "reason": "超上限26学分被拒绝，预期标记待确认（具体拒绝行为需求未说明），视为有效。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-020",
+    "valid": true,
+    "reason": "低于下限11学分的行为需求未明确，用例已标记待确认，视为有效；与TC-024重复。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-021",
+    "valid": false,
+    "reason": "步骤不可执行：'在未选课程且未准备选课的情况下直接触发学分校验'不是系统提供的可执行操作，与选课业务流程无关。",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-022",
+    "valid": true,
+    "reason": "同时满足上下限约束的常规场景，数据明确，预期可判定，符合需求3。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-023",
+    "valid": true,
+    "reason": "退课后学分低于12的组合场景需求未规定，用例已标记待确认，视为有效；涉及退课与学分约束组合。",
+    "requirement_ids": [
+     "R3",
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-024",
+    "valid": true,
+    "reason": "下限外相邻值11学分，预期标记待确认，视为有效；与TC-020重复。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-025",
+    "valid": true,
+    "reason": "上限外相邻值26学分被拒绝，预期标记待确认，视为有效；与TC-019重复。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-026",
+    "valid": true,
+    "reason": "远超上限30学分被拒绝，预期标记待确认，视为有效。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-027",
+    "valid": true,
+    "reason": "时间不重叠时选课成功，验证时间冲突规则的正向场景，数据明确，预期可判定。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-028",
+    "valid": true,
+    "reason": "首尾相接的边界情形判定规则需求未明确，用例已标记待确认，视为有效。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-029",
+    "valid": true,
+    "reason": "部分重叠场景，预期结果标明待确认（需求未明确部分重叠是否算冲突），视为有效。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-030",
+    "valid": true,
+    "reason": "完全重叠时选课被拒绝，结论由需求4支持，具体提示方式已标注待确认，视为有效。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-031",
+    "valid": false,
+    "reason": "前置条件“未处于准备选课状态”系原始需求中不存在的概念，验证的并非需求规定的功能，虽标记待确认但缺乏对应参考需求与测试点。",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-032",
+    "valid": false,
+    "reason": "“课程缺少上课时间信息”为原始需求未规定的异常场景，且课程未配置时间不在任何参考需求范围内，虽标记待确认但不验证任何需求功能。",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-033",
+    "valid": true,
+    "reason": "验证时间不冲突且时间段、容量、学分条件均满足时选课成功，输入明确、预期可判定，符合 R1/R4 的正常流程。",
+    "requirement_ids": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "test_points": [
+     "R1-P1",
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-034",
+    "valid": true,
+    "reason": "验证上课时间冲突时选课被拒绝，输入明确（完全重叠时间），预期可判定，且提示细节已标注待确认。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-035",
+    "valid": true,
+    "reason": "验证已修完先修课程时选课成功，步骤与数据明确，预期可判定，符合 R5。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-036",
+    "valid": true,
+    "reason": "验证未修完先修课程时选课被拒绝，输入明确，核心预期（拒绝）可由需求支持，细节已标注待确认。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-037",
+    "valid": true,
+    "reason": "针对先修课程完成标准未明确的问题，已标记待确认，属于对 R5 的合理澄清性用例，但无具体可对应的参考测试点。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-038",
+    "valid": true,
+    "reason": "课程未设置先修要求时选课成功，是 R5 先修校验的适用性反例，输入与预期明确。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-039",
+    "valid": true,
+    "reason": "验证已满足先修条件但不在选课时间段内时选课被拒绝，支持 R1 的时间段限制规则，预期可判定。",
+    "requirement_ids": [
+     "R1",
+     "R5"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-040",
+    "valid": true,
+    "reason": "针对先修课程配置缺失的场景，已标记待确认，属 R5 相关的澄清性用例，但无具体可对应的参考测试点。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-041",
+    "valid": true,
+    "reason": "验证开课两周内退课成功且名额释放，符合 R6，输入数据明确，释放时机细节已标注待确认。",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-042",
+    "valid": true,
+    "reason": "验证恰好两周的边界时刻退课，边界场景设计合理，需求确实未明确该边界，已正确标记待确认。",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-043",
+    "valid": true,
+    "reason": "验证未选课程时退课被拒绝，属逻辑上必然成立的推论，未捏造具体业务数值，提示文案已标注待确认。",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-044",
+    "valid": true,
+    "reason": "验证开课超过两周退课，对应 R6 的边界规则；“超过两周被拒绝”可由需求“两周内可退课”合理推出，且已标注待确认。",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-045",
+    "valid": true,
+    "reason": "验证退课后名额释放并使其他学生可补选，输入明确（满员50人），核心预期由 R6 支持，释放机制细节已标注待确认。",
+    "requirement_ids": [
+     "R6",
+     "R2"
+    ],
+    "test_points": [
+     "R6-P1",
+     "R6-P3"
+    ]
+   },
+   {
+    "case_id": "TC-046",
+    "valid": true,
+    "reason": "验证开课两周内退课成功且名额释放，与R6一致；名额释放时机已标记待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-047",
+    "valid": true,
+    "reason": "9人满足少于10人的取消条件，需求未规定取消决策者，已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-048",
+    "valid": true,
+    "reason": "9人边界判定，预期结果待确认处理恰当",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-049",
+    "valid": true,
+    "reason": "10人为边界值，不满足少于10人条件，课程不应因该规则被取消，结论可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-050",
+    "valid": true,
+    "reason": "11人不满足取消条件，不应因该规则被取消，结论可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-051",
+    "valid": true,
+    "reason": "选课人数未确定为需求外场景，需求未规定该行为，已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-052",
+    "valid": true,
+    "reason": "5人满足少于10人条件，需求未规定是否必然取消，已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-053",
+    "valid": true,
+    "reason": "15人不满足取消条件，不应因该规则被取消，结论可判定",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-054",
+    "valid": true,
+    "reason": "8人满足少于10人条件，容量因素对取消决策的影响需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-055",
+    "valid": true,
+    "reason": "课程取消后学生选课状态处理需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-056",
+    "valid": true,
+    "reason": "任课教师查看本课程学生名单，验证R8正常场景，名单字段待确认不影响有效性",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-057",
+    "valid": true,
+    "reason": "未登录访问被拒绝为通用系统安全行为，与需求不矛盾，提示文案已注明待确认",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-058",
+    "valid": true,
+    "reason": "非任课教师查看被拒绝，与R8-P2一致，结论可判定",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P2"
+    ]
+   },
+   {
+    "case_id": "TC-059",
+    "valid": true,
+    "reason": "教师仅能查看本人所授课程名单，与R8需求一致，字段及导出细节待确认不影响有效性",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1",
+     "R8-P2"
+    ]
+   },
+   {
+    "case_id": "TC-060",
+    "valid": true,
+    "reason": "无效课程编号的处理方式需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-061",
+    "valid": true,
+    "reason": "验证任课教师查看本课程学生名单，属R8范畴；预期结果已明确标记待确认（空名单或提示），视为有效。",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-062",
+    "valid": false,
+    "reason": "会话失效后请求被拒绝属于登录/会话管理行为，原始需求未规定；且该用例未标记为待确认（marked_to_confirm=false），把需求外规则当作确定预期，无效。",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-063",
+    "valid": true,
+    "reason": "对应R8-P2非任课教师查看其他课程名单被拒绝的测试点；预期结果已标记待确认（拒绝或返回空），有效。",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P2"
+    ]
+   }
+  ],
+  "extraction": {
+   "matches": [
+    {
+     "reference_id": "R1",
+     "matched_ids": [
+      "REQ-001"
+     ],
+     "correct": true,
+     "reason": "正确提取管理员设置时间段约束"
+    },
+    {
+     "reference_id": "R2",
+     "matched_ids": [
+      "REQ-002"
+     ],
+     "correct": true,
+     "reason": "容量上限约束正确"
+    },
+    {
+     "reference_id": "R3",
+     "matched_ids": [
+      "REQ-003"
+     ],
+     "correct": true,
+     "reason": "12/25学分上下限正确"
+    },
+    {
+     "reference_id": "R4",
+     "matched_ids": [
+      "REQ-004"
+     ],
+     "correct": true,
+     "reason": "时间冲突约束正确"
+    },
+    {
+     "reference_id": "R5",
+     "matched_ids": [
+      "REQ-005"
+     ],
+     "correct": true,
+     "reason": "先修课程约束正确"
+    },
+    {
+     "reference_id": "R6",
+     "matched_ids": [
+      "REQ-006"
+     ],
+     "correct": true,
+     "reason": "两周内退课及名额释放均正确"
+    },
+    {
+     "reference_id": "R7",
+     "matched_ids": [
+      "REQ-007"
+     ],
+     "correct": true,
+     "reason": "少于10人可能被取消约束正确"
+    },
+    {
+     "reference_id": "R8",
+     "matched_ids": [
+      "REQ-008"
+     ],
+     "correct": true,
+     "reason": "任课教师查看名单约束正确"
+    }
+   ]
+  },
+  "issues": {
+   "judgments": [
+    {
+     "issue_id": "ISS-001",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "时间段外选课的失败行为未定义，确实是影响失败路径测试的真实缺口"
+    },
+    {
+     "issue_id": "ISS-002",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "时间段由管理员设置属于运行时数据，测试时可直接获取具体值，'设置方式未说明'属吹毛求疵"
+    },
+    {
+     "issue_id": "ISS-003",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "满员后选课的预期行为（提示、拒绝方式）未说明，影响失败路径测试设计"
+    },
+    {
+     "issue_id": "ISS-004",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "容量上限为课程运行时数据，非需求必须给定的数值，属吹毛求疵"
+    },
+    {
+     "issue_id": "ISS-005",
+     "matched_reference": "I1",
+     "valid": true,
+     "reason": "学分口径与校验时机不明确，与I1（校验时机不明确）实质相同"
+    },
+    {
+     "issue_id": "ISS-006",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "学分越界时的系统行为未定义，影响失败路径测试"
+    },
+    {
+     "issue_id": "ISS-007",
+     "matched_reference": "I1",
+     "valid": true,
+     "reason": "综合列出校验口径、失败行为与退课冲突，核心为校验时机/口径问题，与I1实质相同"
+    },
+    {
+     "issue_id": "ISS-008",
+     "matched_reference": "I2",
+     "valid": true,
+     "reason": "退课导致学分低于下限的规则冲突，与I2实质相同"
+    },
+    {
+     "issue_id": "ISS-009",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "冲突判定规则（时段重叠粒度等）未定义，确实影响冲突用例设计"
+    },
+    {
+     "issue_id": "ISS-010",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "冲突时系统行为未说明，影响失败路径测试"
+    },
+    {
+     "issue_id": "ISS-011",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "与ISS-009/010内容一致，均为真实缺失信息，有效"
+    },
+    {
+     "issue_id": "ISS-012",
+     "matched_reference": "I4",
+     "valid": true,
+     "reason": "'修完'的判定标准（及格、在修是否算）不明确，与I4实质相同"
+    },
+    {
+     "issue_id": "ISS-013",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "未满足先修条件时的行为未定义，影响失败路径测试"
+    },
+    {
+     "issue_id": "ISS-014",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "哪些课程有先修要求属于运行时配置数据，测试时可获取，属吹毛求疵"
+    },
+    {
+     "issue_id": "ISS-015",
+     "matched_reference": "I5",
+     "valid": true,
+     "reason": "涉及退课时间窗口边界的起算与边界行为，与I5'开课后两周起算点不明确'实质相关"
+    },
+    {
+     "issue_id": "ISS-016",
+     "matched_reference": "I6",
+     "valid": true,
+     "reason": "名额释放机制与候补分配未说明，与I6实质相同"
+    },
+    {
+     "issue_id": "ISS-017",
+     "matched_reference": "I3",
+     "valid": true,
+     "reason": "'可能被取消'的决策方与触发条件不明确，与I3实质相同"
+    },
+    {
+     "issue_id": "ISS-018",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "取消后学生处理未说明，是影响后续测试设计的真实缺失"
+    },
+    {
+     "issue_id": "ISS-019",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "名单字段属于界面/数据细节，不影响核心测试设计，属吹毛求疵"
+    },
+    {
+     "issue_id": "ISS-020",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "原文已限定'所授课程'，权限范围已基本明确，属吹毛求疵"
+    },
+    {
+     "issue_id": "ISS-021",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "约束不满足时的系统响应普遍未定义，是真实问题；但与ISS-001/003/006/010/013重复"
+    }
+   ]
+  }
+ }
+}

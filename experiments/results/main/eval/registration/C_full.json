@@ -1,0 +1,1030 @@
+{
+ "metrics": {
+  "total_cases": 79,
+  "valid_cases": 78,
+  "case_validity": 98.73,
+  "requirement_coverage": 100.0,
+  "test_point_coverage": 100.0,
+  "duplicate_rate": 1.27,
+  "to_confirm_rate": 53.16,
+  "uncovered_reference_requirements": [],
+  "uncovered_test_points": [],
+  "test_point_coverage_by_type": {
+   "normal": 100.0,
+   "boundary": 100.0,
+   "exception": 100.0,
+   "business_rule": 100.0,
+   "combination": 100.0
+  },
+  "extraction_accuracy": 100.0,
+  "extracted_requirements": 8,
+  "identified_issues": 15,
+  "issue_precision": 66.67,
+  "issue_precision_strict": 46.67,
+  "issue_recall": 71.43,
+  "design_seconds": 119.4,
+  "llm_calls": 26,
+  "llm_attempts": 26,
+  "llm_failed": 0,
+  "llm_prompt_tokens": 62500,
+  "llm_completion_tokens": 34312,
+  "llm_latency_s": 320.58,
+  "tool_reported_coverage": 100.0,
+  "tool_type_coverage": 100.0,
+  "feedback_rounds": 0,
+  "judge_calls": {
+   "calls": 8,
+   "attempts": 8,
+   "failed": 0,
+   "prompt_tokens": 20835,
+   "completion_tokens": 7946,
+   "latency_s": 196.97
+  }
+ },
+ "judgments": {
+  "cases": [
+   {
+    "case_id": "TC-001",
+    "valid": true,
+    "reason": "验证11位未注册手机号注册，符合R1需求，步骤与预期明确可判定",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-002",
+    "valid": true,
+    "reason": "10位手机号边界拒绝，符合R1-P2",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-003",
+    "valid": true,
+    "reason": "11位下边界手机号被接受，符合R1-P1",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-004",
+    "valid": true,
+    "reason": "12位手机号边界拒绝，符合R1-P2",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-005",
+    "valid": true,
+    "reason": "手机号为空必然不满足11位数字要求，拒绝为合理推论，未捏造具体提示文案",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-006",
+    "valid": true,
+    "reason": "11位含字母的手机号违反纯数字要求，符合R1-P3",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P3"
+    ]
+   },
+   {
+    "case_id": "TC-007",
+    "valid": true,
+    "reason": "已注册手机号拒绝对应R1-P4，且已标记待确认，视为有效",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P4"
+    ]
+   },
+   {
+    "case_id": "TC-008",
+    "valid": true,
+    "reason": "长度不足且含非数字字符的输入被拒绝，覆盖R1-P2与R1-P3两个测试点的拒绝结论",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2",
+     "R1-P3"
+    ]
+   },
+   {
+    "case_id": "TC-009",
+    "valid": true,
+    "reason": "以0开头的11位数字需求未明确规定，已标记待确认，视为有效",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-010",
+    "valid": true,
+    "reason": "8位且同时含字母和数字的合法密码设置成功，符合R2",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-011",
+    "valid": true,
+    "reason": "7位密码低于下限被拒绝，符合R2-P1",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-012",
+    "valid": true,
+    "reason": "8位下边界合法密码设置成功，符合R2-P2",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-013",
+    "valid": true,
+    "reason": "20位上边界合法密码设置成功，符合R2-P2",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-014",
+    "valid": true,
+    "reason": "21位密码超出上限被拒绝，符合R2-P3",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-015",
+    "valid": true,
+    "reason": "空密码不满足长度8-20位要求，拒绝为合理推论，未捏造具体提示文案",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-016",
+    "valid": true,
+    "reason": "纯字母密码被拒绝符合R2要求，输入明确、预期可判定",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P4"
+    ]
+   },
+   {
+    "case_id": "TC-017",
+    "valid": true,
+    "reason": "纯数字密码被拒绝符合R2要求，输入明确、预期可判定",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P4"
+    ]
+   },
+   {
+    "case_id": "TC-018",
+    "valid": true,
+    "reason": "10位纯数字密码被拒绝，符合R2字符组成要求",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P4"
+    ]
+   },
+   {
+    "case_id": "TC-019",
+    "valid": true,
+    "reason": "21位密码被拒绝符合R2长度约束，输入明确",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-020",
+    "valid": true,
+    "reason": "非注册流程下设置密码需求未规定，已标记待确认，视为有效",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-021",
+    "valid": true,
+    "reason": "密码是否允许特殊字符需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-022",
+    "valid": true,
+    "reason": "大小写规则需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-023",
+    "valid": true,
+    "reason": "5分钟内正确验证码通过验证，符合R3-P1",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-024",
+    "valid": true,
+    "reason": "恰好5分钟边界需求未明确，已标记待确认",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-025",
+    "valid": true,
+    "reason": "超过5分钟验证码失效，符合R3-P2，提示文案已注明待确认",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-026",
+    "valid": true,
+    "reason": "空验证码提交被拒绝属错误验证码被拒的合理延伸，预期可判定",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-027",
+    "valid": true,
+    "reason": "非注册流程提交验证码需求未规定，已标记待确认",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-028",
+    "valid": true,
+    "reason": "未发送验证码时提交的处理需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-029",
+    "valid": true,
+    "reason": "验证码能否重复使用需求未规定，已标记待确认",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-030",
+    "valid": true,
+    "reason": "与重置密码流程验证码共用问题与R3验证目的不符，且涉及未规定行为，仅标记待确认；虽标记待确认但未验证R3本身功能点",
+    "requirement_ids": [
+     "R3",
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-031",
+    "valid": true,
+    "reason": "5分钟内输入错误验证码被拒绝，与需求3一致，步骤明确，预期可判定",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-032",
+    "valid": true,
+    "reason": "8位合法用户名被接受，与需求4一致，步骤与预期明确；但8个字符非2/16边界，不精确覆盖任何测试点",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-033",
+    "valid": true,
+    "reason": "2个字符下边界用户名被接受，对应R4-P2，步骤与数据明确",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-034",
+    "valid": true,
+    "reason": "16个字符上边界用户名被接受，对应R4-P2，步骤与数据明确",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-035",
+    "valid": true,
+    "reason": "1个字符用户名低于下限被拒绝，对应R4-P1，预期可判定，提示文案已标待确认",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-036",
+    "valid": true,
+    "reason": "17个字符用户名超上限被拒绝，对应R4-P3，预期可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P3"
+    ]
+   },
+   {
+    "case_id": "TC-037",
+    "valid": true,
+    "reason": "空用户名长度为0低于下限2，被拒绝可由需求4支持（提示文案待确认）",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-038",
+    "valid": true,
+    "reason": "长度合法但含@特殊字符的用户名被拒绝，对应R4-P4，预期可判定",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P4"
+    ]
+   },
+   {
+    "case_id": "TC-039",
+    "valid": true,
+    "reason": "需求未明确中文是否为特殊字符，用例已标记待确认，视为有效",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-040",
+    "valid": false,
+    "reason": "场景定义模糊：非注册流程下提交用户名无明确可执行步骤，操作对象和入口均不清晰",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-041",
+    "valid": true,
+    "reason": "需求未明确空格是否属于特殊字符，预期标记待确认，视为有效",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-042",
+    "valid": true,
+    "reason": "需求未明确下划线是否属于特殊字符，预期标记待确认，视为有效",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-043",
+    "valid": true,
+    "reason": "正确手机号和密码登录成功并跳转首页，对应R5-P1，预期可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-044",
+    "valid": true,
+    "reason": "10位手机号登录被拒绝；手机号11位规则来自需求1，登录场景下拒绝属合理推断，提示文案已标待确认",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-045",
+    "valid": true,
+    "reason": "11位有效手机号正确密码登录成功跳转首页，对应R5-P1，与TC-043重复但用例本身有效",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-046",
+    "valid": true,
+    "reason": "步骤可执行、数据明确；12位手机号不满足11位手机号规则，拒绝登录的预期合理且与需求不矛盾，提示文案已注明待确认",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-047",
+    "valid": true,
+    "reason": "手机号为空时拒绝登录，步骤与数据明确，预期可判定，与需求不矛盾，提示文案已注明待确认",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-048",
+    "valid": true,
+    "reason": "密码为空时拒绝登录，步骤与数据明确，预期可判定，与需求不矛盾，提示文案已注明待确认",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-051",
+    "valid": true,
+    "reason": "该密码实际为错误密码，核心结论“登录失败”可由R5-P2支持，属于错误密码登录的变体；标记待确认不影响有效性",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-052",
+    "valid": true,
+    "reason": "密码格式合法但凭据错误，本质仍是密码错误登录失败，可由R5-P2支持；是否额外校验格式的歧义已注明待确认",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-049",
+    "valid": true,
+    "reason": "未注册手机号登录失败在R5-P3中有规定，预期可判定；用例标记待确认仅针对提示细节，不影响有效性",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P3"
+    ]
+   },
+   {
+    "case_id": "TC-050",
+    "valid": true,
+    "reason": "密码错误登录失败在R5-P2中有明确规定，预期可判定；标记待确认过于保守但不导致无效",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P2"
+    ]
+   },
+   {
+    "case_id": "TC-053",
+    "valid": true,
+    "reason": "包含非数字字符的手机号不满足11位数字规则，拒绝登录的预期合理可判定，与需求不矛盾，提示文案已注明待确认",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-054",
+    "valid": true,
+    "reason": "连续输错5次触发锁定30分钟，直接对应需求第6条，步骤与数据明确，预期可判定（起算时间歧义已注明待确认）",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-055",
+    "valid": true,
+    "reason": "连续输错4次未达阈值仍可尝试登录，对应R6-P1，步骤与数据明确，预期可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-056",
+    "valid": true,
+    "reason": "与TC-054重复覆盖同一边界点，但用例本身有效：步骤、数据明确，预期可判定且由需求支持",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-057",
+    "valid": true,
+    "reason": "需求未规定“无登录会话时的密码校验计数”场景，属于凭空构造的测试场景；步骤抽象不可执行（如何‘尝试触发密码校验计数’未说明），预期结果不可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-058",
+    "valid": true,
+    "reason": "锁定期间使用正确密码无法登录，直接对应需求第6条及R6-P3，前置条件与步骤明确，预期可判定",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P3"
+    ]
+   },
+   {
+    "case_id": "TC-059",
+    "valid": true,
+    "reason": "锁定30分钟后可重新登录，直接对应需求第6条及R6-P4，步骤与数据明确，预期可判定（自动解除方式歧义已注明待确认）",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P4"
+    ]
+   },
+   {
+    "case_id": "TC-060",
+    "valid": true,
+    "reason": "需求未规定成功登录后错误计数是否重置，用例已明确标记待确认，预期未将该未规定规则当作确定结论；步骤可执行、数据明确，视为有效",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-061",
+    "valid": true,
+    "reason": "锁定期间继续输错仍被拒绝，与R6锁定规则一致，未确定细节均标注待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2",
+     "R6-P3"
+    ]
+   },
+   {
+    "case_id": "TC-062",
+    "valid": true,
+    "reason": "连续输错6次（含第5次）后账号保持锁定，验证R6-P2锁定触发，行为与需求一致且待确认项已标注",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-063",
+    "valid": true,
+    "reason": "锁定30分钟后的重新尝试场景对应R6-P4输入条件，但计数是否重置需求未规定，预期结果已标注待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P4"
+    ]
+   },
+   {
+    "case_id": "TC-064",
+    "valid": true,
+    "reason": "验证码正确且新密码与旧密码不同时重置成功，完全符合R7-P1",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-065",
+    "valid": true,
+    "reason": "验证码为空被拒绝可由R7验证码要求合理推出，提示文案待确认已标注；无完全对应测试点",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-066",
+    "valid": true,
+    "reason": "新密码为空不满足R2密码规则（8-20位含字母数字），被拒绝对应R7-P3",
+    "requirement_ids": [
+     "R7",
+     "R2"
+    ],
+    "test_points": [
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-067",
+    "valid": true,
+    "reason": "新密码与旧密码相同被拒绝，对应R7-P2业务规则",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-068",
+    "valid": true,
+    "reason": "未注册用户重置密码的需求未规定，预期结果已标注待确认，步骤可执行",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-069",
+    "valid": true,
+    "reason": "无法接收验证码时提交无效验证码被拒绝，可由R7需验证码验证身份合理推出，待确认已标注；无精确对应测试点",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-070",
+    "valid": true,
+    "reason": "组合场景（验证码错误+新旧密码相同）被拒绝，覆盖R7-P2的新旧密码相同拒绝规则",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-071",
+    "valid": true,
+    "reason": "新密码不满足密码复杂度规则（abc不足8位）被拒绝，对应R7-P3",
+    "requirement_ids": [
+     "R7",
+     "R2"
+    ],
+    "test_points": [
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-072",
+    "valid": true,
+    "reason": "错误验证码时重置被拒绝，可由R7需验证码正确合理推出，待确认已标注；无精确对应测试点",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-073",
+    "valid": true,
+    "reason": "过期验证码被拒绝与R3验证码5分钟有效期规则一致（应用于重置场景），待确认已标注",
+    "requirement_ids": [
+     "R7",
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-074",
+    "valid": true,
+    "reason": "验证注册后密码不以明文存储，对应R8-P1；安全存储具体标准未定义已标注待确认",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-075",
+    "valid": true,
+    "reason": "验证重置后的新密码不以明文存储，对应R8-P1；安全存储标准未定义已标注待确认",
+    "requirement_ids": [
+     "R8",
+     "R7"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-076",
+    "valid": true,
+    "reason": "针对R8安全存储，预期明确判定非明文即通过，存储形式标准已标记待确认，步骤可执行",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-077",
+    "valid": true,
+    "reason": "验证R8在注册与重置两条路径上不以明文存储，预期可判定且一致性部分已标记待确认",
+    "requirement_ids": [
+     "R7",
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-078",
+    "valid": true,
+    "reason": "超出需求明文范围（日志输出），但预期结果已明确写明需需求方确认，视为有效",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-079",
+    "valid": true,
+    "reason": "组合验证合规与不合规密码的存储处理，安全存储标准与被拒密码持久化行为已标记待确认，步骤与数据明确",
+    "requirement_ids": [
+     "R2",
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   }
+  ],
+  "extraction": {
+   "matches": [
+    {
+     "reference_id": "R1",
+     "matched_ids": [
+      "REQ-001"
+     ],
+     "correct": true,
+     "reason": "11位数字、未注册约束均正确提取"
+    },
+    {
+     "reference_id": "R2",
+     "matched_ids": [
+      "REQ-002"
+     ],
+     "correct": true,
+     "reason": "密码长度8-20位、包含字母和数字约束完整"
+    },
+    {
+     "reference_id": "R3",
+     "matched_ids": [
+      "REQ-003"
+     ],
+     "correct": true,
+     "reason": "短信验证码及5分钟有效期约束正确"
+    },
+    {
+     "reference_id": "R4",
+     "matched_ids": [
+      "REQ-004"
+     ],
+     "correct": true,
+     "reason": "用户名长度2-16字符、不含特殊字符约束完整"
+    },
+    {
+     "reference_id": "R5",
+     "matched_ids": [
+      "REQ-005"
+     ],
+     "correct": true,
+     "reason": "手机号+密码登录及成功后跳转首页均正确"
+    },
+    {
+     "reference_id": "R6",
+     "matched_ids": [
+      "REQ-006"
+     ],
+     "correct": true,
+     "reason": "5次输错阈值与30分钟锁定时长正确"
+    },
+    {
+     "reference_id": "R7",
+     "matched_ids": [
+      "REQ-007"
+     ],
+     "correct": true,
+     "reason": "验证码重置密码及新密码不得与旧密码相同约束正确"
+    },
+    {
+     "reference_id": "R8",
+     "matched_ids": [
+      "REQ-008"
+     ],
+     "correct": true,
+     "reason": "密码安全存储需求对应正确"
+    }
+   ]
+  },
+  "issues": {
+   "judgments": [
+    {
+     "issue_id": "ISS-001",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "手机号已注册时的处理（拒绝/提示/引导登录）未说明，直接影响注册边界用例的预期结果。"
+    },
+    {
+     "issue_id": "ISS-002",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "原文已明确“11位数字”，号段规则属于过度推敲，不影响基本测试设计。"
+    },
+    {
+     "issue_id": "ISS-003",
+     "matched_reference": "I7",
+     "valid": true,
+     "reason": "指出了密码是否允许特殊字符未说明，与参考问题I7实质相同。"
+    },
+    {
+     "issue_id": "ISS-004",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "验证码位数、是否可重复使用等校验规则缺失，确实影响验证码校验用例设计（但未覆盖参考问题I4的发送频率限制）。"
+    },
+    {
+     "issue_id": "ISS-005",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "注册验证码与重置密码验证码本为两个独立流程，不存在所谓“逻辑冲突风险”，属于臆造的问题。"
+    },
+    {
+     "issue_id": "ISS-006",
+     "matched_reference": "I1",
+     "valid": true,
+     "reason": "特殊字符范围未定义、中文是否允许未说明，与I1实质相同（ uniqueness部分还与I3相关）。"
+    },
+    {
+     "issue_id": "ISS-007",
+     "matched_reference": "I3",
+     "valid": true,
+     "reason": "与ISS-006重复，但用户名是否唯一未说明与I3实质相同，且特殊字符/中文问题对应I1。"
+    },
+    {
+     "issue_id": "ISS-008",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "首页跳转已明确，登录失败提示与页面标识属于吹毛求疵，不构成影响测试设计的关键缺失。"
+    },
+    {
+     "issue_id": "ISS-009",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "登录是否校验密码格式并非需求矛盾，属于臆测的不一致，不构成真实问题。"
+    },
+    {
+     "issue_id": "ISS-010",
+     "matched_reference": "I5",
+     "valid": true,
+     "reason": "“连续输错5次”的判定口径不清，与I5的“连续”判定规则不明确实质相同。"
+    },
+    {
+     "issue_id": "ISS-011",
+     "matched_reference": "I5",
+     "valid": true,
+     "reason": "与ISS-010重复，锁定起算时间、自动解除等缺失与I5实质相同。"
+    },
+    {
+     "issue_id": "ISS-012",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "新密码是否需满足复杂度规则未说明，确实影响重置密码用例的约束设计。"
+    },
+    {
+     "issue_id": "ISS-013",
+     "matched_reference": "I6",
+     "valid": true,
+     "reason": "安全存储无可验证标准（算法/哈希/加盐），与I6实质相同。"
+    },
+    {
+     "issue_id": "ISS-014",
+     "matched_reference": "I6",
+     "valid": true,
+     "reason": "与ISS-013重复，同样对应I6的可验证标准缺失。"
+    },
+    {
+     "issue_id": "ISS-015",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "笼统的全局性“错误提示未说明”问题，多数场景下预期行为可合理推断，属于过度泛化的吹毛求疵。"
+    }
+   ]
+  }
+ }
+}

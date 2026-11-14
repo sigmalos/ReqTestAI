@@ -1,0 +1,994 @@
+{
+ "metrics": {
+  "total_cases": 76,
+  "valid_cases": 71,
+  "case_validity": 93.42,
+  "requirement_coverage": 100.0,
+  "test_point_coverage": 95.65,
+  "duplicate_rate": 1.32,
+  "to_confirm_rate": 47.37,
+  "uncovered_reference_requirements": [],
+  "uncovered_test_points": [
+   "R5-P2"
+  ],
+  "test_point_coverage_by_type": {
+   "boundary": 100.0,
+   "normal": 100.0,
+   "business_rule": 100.0,
+   "exception": 75.0
+  },
+  "extraction_accuracy": 100.0,
+  "extracted_requirements": 8,
+  "identified_issues": 17,
+  "issue_precision": 88.24,
+  "issue_precision_strict": 35.29,
+  "issue_recall": 83.33,
+  "design_seconds": 146.9,
+  "llm_calls": 26,
+  "llm_attempts": 26,
+  "llm_failed": 0,
+  "llm_prompt_tokens": 64036,
+  "llm_completion_tokens": 35119,
+  "llm_latency_s": 377.87,
+  "tool_reported_coverage": 100.0,
+  "tool_type_coverage": 100.0,
+  "feedback_rounds": 0,
+  "judge_calls": {
+   "calls": 8,
+   "attempts": 8,
+   "failed": 0,
+   "prompt_tokens": 21222,
+   "completion_tokens": 9452,
+   "latency_s": 286.84
+  }
+ },
+ "judgments": {
+  "cases": [
+   {
+    "case_id": "TC-001",
+    "valid": true,
+    "reason": "数量2在1-99范围内，加入购物车成功，符合需求1；但2件属于普通值，未覆盖参考测试点列举的边界场景",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-002",
+    "valid": true,
+    "reason": "下边界值1件被接受，对应R1-P2",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-003",
+    "valid": true,
+    "reason": "上边界值99件被接受，对应R1-P2",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P2"
+    ]
+   },
+   {
+    "case_id": "TC-004",
+    "valid": true,
+    "reason": "数量100超出上限应被拒绝，预期结果已标明待确认且不捏造具体处理方式，对应R1-P3",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P3"
+    ]
+   },
+   {
+    "case_id": "TC-005",
+    "valid": true,
+    "reason": "数量0低于下限应被拒绝，预期结果已标记待确认，对应R1-P1",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": [
+     "R1-P1"
+    ]
+   },
+   {
+    "case_id": "TC-006",
+    "valid": true,
+    "reason": "数量为空的异常场景与购买数量限制相关，预期结果待确认且未捏造规则",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-007",
+    "valid": false,
+    "reason": "未登录时的加购行为在原始需求中完全没有规定，属于需求范围之外的凭空扩展场景，无法从原始需求得到支持",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-008",
+    "valid": false,
+    "reason": "商品不存在或不可购买时的处理在原始需求中未规定，超出需求范围，虽标记待确认但用例本身与需求功能无对应",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-009",
+    "valid": true,
+    "reason": "数量50在合法范围内，加入购物车成功，符合需求1；但为普通值，未对应参考测试点",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-010",
+    "valid": true,
+    "reason": "重复加购的累加/覆盖规则需求未定义，用例已明确标记待确认且未捏造规则，与购物车数量限制相关",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-011",
+    "valid": true,
+    "reason": "非整数数量与数量为件数（整数1-99）的限制相关，预期结果待确认且未捏造具体处理方式",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-012",
+    "valid": true,
+    "reason": "非数字输入异常场景与购买数量输入校验相关，预期结果待确认，未捏造具体提示",
+    "requirement_ids": [
+     "R1"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-013",
+    "valid": true,
+    "reason": "库存充足（10>2，5>1）时下单成功，对应R2-P1，步骤与数据明确",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P1"
+    ]
+   },
+   {
+    "case_id": "TC-014",
+    "valid": true,
+    "reason": "库存恰好等于购买数量（3=3）时下单成功，对应边界点R2-P3",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P3"
+    ]
+   },
+   {
+    "case_id": "TC-015",
+    "valid": true,
+    "reason": "库存比购买数量少1件（2<3）时不能下单，对应R2-P2；整单失败还是移除商品后继续提交的细节需求未定义，已标记待确认",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-016",
+    "valid": true,
+    "reason": "验证库存不足不能下单，符合需求2，步骤与数据明确，整单还是部分提交未定义已标记待确认，有效",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-017",
+    "valid": true,
+    "reason": "库存不足商品不能下单符合需求2，多商品场景处理方式未定义已标记待确认，有效",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-018",
+    "valid": true,
+    "reason": "购物车为空提交订单属需求未规定场景，已标记待确认（提示文案待确认），可执行且结果可确认，视为有效",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-019",
+    "valid": true,
+    "reason": "未进入提交环节直接触发提交属需求未规定场景，已标记待确认，视为有效",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-020",
+    "valid": true,
+    "reason": "多商品库存不足时不能下单符合需求2，整单处理方式未定义已标记待确认，有效",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-021",
+    "valid": true,
+    "reason": "提交订单时执行库存校验直接对应需求2，数据明确（商品B购买3库存1），预期可判定",
+    "requirement_ids": [
+     "R2"
+    ],
+    "test_points": [
+     "R2-P2"
+    ]
+   },
+   {
+    "case_id": "TC-022",
+    "valid": true,
+    "reason": "订单金额100元大于99元免运费，符合需求3，预期运费0元可判定",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-023",
+    "valid": true,
+    "reason": "订单金额50元低于99元收10元运费，符合需求3，预期可判定；但50元非任何参考测试点规定的具体输入条件",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-024",
+    "valid": true,
+    "reason": "订单金额98元低于99元收10元运费，符合需求3，预期可判定；但参考测试点R3-P1规定的边界输入为98.99元，98元与其不完全对应",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-025",
+    "valid": true,
+    "reason": "99元边界场景，虽需求'满99元'通常含等于99元，但用例已标记待确认，按规则视为有效；输入对应R3-P2边界",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P2"
+    ]
+   },
+   {
+    "case_id": "TC-026",
+    "valid": true,
+    "reason": "订单金额100元免运费，符合需求3，预期运费0元可判定，与TC-022重复但仍有效",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P3"
+    ]
+   },
+   {
+    "case_id": "TC-027",
+    "valid": true,
+    "reason": "前置条件不满足时系统行为属需求未规定场景，已标记待确认，视为有效；不对应任何参考测试点",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-028",
+    "valid": true,
+    "reason": "运费计算基数口径需求未明确，用例标记待确认，视为有效；不对应任何具体参考测试点",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-029",
+    "valid": true,
+    "reason": "免运费门槛基于原价还是优惠后金额需求未明确，用例标记待确认，视为有效；与运费规则相关但不对应具体测试点",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-030",
+    "valid": true,
+    "reason": "80元订单用10元优惠券后70元，运费10元、总额80元，与需求3和需求8一致且两种运费基数口径下运费结论相同，预期可判定",
+    "requirement_ids": [
+     "R3",
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-031",
+    "valid": true,
+    "reason": "验证满99免运费规则的边界（0元订单收取10元运费），步骤清晰可执行，预期可从需求3推出。",
+    "requirement_ids": [
+     "R3"
+    ],
+    "test_points": [
+     "R3-P1"
+    ]
+   },
+   {
+    "case_id": "TC-032",
+    "valid": true,
+    "reason": "30分钟内支付成功状态变更为已支付，对应需求4的正常场景，数据明确、结果可判定。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-033",
+    "valid": true,
+    "reason": "恰好30分钟临界点需求未明确，已标记待确认，视为有效。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1"
+    ]
+   },
+   {
+    "case_id": "TC-034",
+    "valid": true,
+    "reason": "超时30分钟未支付订单自动取消，对应需求4，可执行且预期明确。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-035",
+    "valid": true,
+    "reason": "验证订单未提交时不存在待支付订单，属于超时取消场景的前提推理，需求未直接规定但属合理工程常识；步骤可执行，但订单提交失败原因不明确（如库存不足），预期为否定性断言可判定，视为待确认类弱覆盖，判定为有效（偏边缘）。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-036",
+    "valid": true,
+    "reason": "非待支付状态订单不能支付，对应需求4/5的状态约束，预期可判定。",
+    "requirement_ids": [
+     "R4",
+     "R5"
+    ],
+    "test_points": [
+     "R4-P3"
+    ]
+   },
+   {
+    "case_id": "TC-037",
+    "valid": true,
+    "reason": "已取消订单无法再支付，对应R4-P3异常场景，步骤与数据明确。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P3"
+    ]
+   },
+   {
+    "case_id": "TC-038",
+    "valid": true,
+    "reason": "组合验证30分钟内支付与超时取消两个分支，分别对应R4-P1与R4-P2，可执行可判定。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1",
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-039",
+    "valid": true,
+    "reason": "取消后库存释放与通知行为需求未规定，已标记待确认，视为有效。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-040",
+    "valid": true,
+    "reason": "未超时期间订单保持待支付且可继续支付，与需求4一致，数据明确、预期可判定。",
+    "requirement_ids": [
+     "R4"
+    ],
+    "test_points": [
+     "R4-P1",
+     "R4-P2"
+    ]
+   },
+   {
+    "case_id": "TC-041",
+    "valid": true,
+    "reason": "验证待支付为合法状态，对应需求5的状态定义。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-042",
+    "valid": true,
+    "reason": "验证已支付为合法状态，对应需求5。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-043",
+    "valid": true,
+    "reason": "验证已发货为合法状态，对应需求5的状态流转。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-044",
+    "valid": true,
+    "reason": "验证已完成状态（确认收货后），对应需求5的状态流转。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-045",
+    "valid": true,
+    "reason": "验证已取消为合法状态，对应需求5（取消操作具体触发条件需求未详述，但取消后状态可判定）。",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": [
+     "R5-P1"
+    ]
+   },
+   {
+    "case_id": "TC-046",
+    "valid": true,
+    "reason": "验证订单状态枚举恰好为需求规定的五种，与R5一致，步骤可执行、预期可判定",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-047",
+    "valid": true,
+    "reason": "已支付未发货申请退款后的状态归属需求未定义，用例已明确标记待确认，视为有效",
+    "requirement_ids": [
+     "R5",
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-048",
+    "valid": true,
+    "reason": "退货退款申请后的状态归属需求未定义，用例已标记待确认，视为有效",
+    "requirement_ids": [
+     "R5",
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-049",
+    "valid": true,
+    "reason": "需求仅定义状态枚举未定义流转规则，用例如实标记待确认，有效",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-050",
+    "valid": false,
+    "reason": "需求未规定系统需拒绝非法状态取值的设置，预期结果无需求支持且未标记待确认；且'尝试将订单状态设置为'的操作方式不明确，步骤可执行性不足",
+    "requirement_ids": [
+     "R5"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-051",
+    "valid": true,
+    "reason": "已支付未发货订单申请全额退款被受理并全额退款，符合R6-P1；退款流程细节已标记待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-052",
+    "valid": true,
+    "reason": "待支付订单不满足R6退款条件，拒绝申请可从需求推出；提示文案已标待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P2"
+    ]
+   },
+   {
+    "case_id": "TC-053",
+    "valid": true,
+    "reason": "已发货订单不属于'已支付未发货'，申请全额退款被拒符合R6-P3；已提示走退货退款流程",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P3"
+    ]
+   },
+   {
+    "case_id": "TC-054",
+    "valid": true,
+    "reason": "验证退款金额为全额100元且不扣减，直接覆盖R6-P1的退款金额结论；到账时间已标待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-055",
+    "valid": true,
+    "reason": "重复退款申请的处理规则需求未定义，用例已标记待确认，有效",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-056",
+    "valid": true,
+    "reason": "支付后立即申请退款，符合已支付未发货可全额退款的需求；退款后状态已标待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-057",
+    "valid": true,
+    "reason": "已取消（未支付）订单不属于可退款范围，拒绝申请可从R6推出；提示文案已标待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-058",
+    "valid": true,
+    "reason": "已支付未发货最早时刻申请退款，覆盖R6-P1正常受理与全额退款；审核与到账时间已标待确认",
+    "requirement_ids": [
+     "R6"
+    ],
+    "test_points": [
+     "R6-P1"
+    ]
+   },
+   {
+    "case_id": "TC-059",
+    "valid": true,
+    "reason": "确认收货后第3天申请退货退款，在7天时限内，符合R7-P1；未规定细节已注明待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-060",
+    "valid": true,
+    "reason": "第7天边界申请，时限计算口径（自然日/工作日）需求未明确，用例已标记待确认，有效",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-061",
+    "valid": true,
+    "reason": "超7天申请退货的边界用例，输入数据明确；预期结果已标记待确认，符合规则，视为有效",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-062",
+    "valid": true,
+    "reason": "已支付未发货时申请退货退款，拒绝结论可由R7适用条件（已发货且确认收货）推出，未虚构具体文案；但与R7各测试点的输入条件均不完全对应",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-063",
+    "valid": true,
+    "reason": "对应已发货未确认收货的异常场景，拒绝结论可由R7推出，文案待确认处理恰当",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-064",
+    "valid": true,
+    "reason": "与TC-061场景重复（第9天），输入明确且标记待确认，有效；重复不影响有效性",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P2"
+    ]
+   },
+   {
+    "case_id": "TC-065",
+    "valid": true,
+    "reason": "三条件均满足时申请退货退款成功，输入明确，结论由R7支持；退款细节已标注待确认",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P1"
+    ]
+   },
+   {
+    "case_id": "TC-066",
+    "valid": true,
+    "reason": "未确认收货叠加超时场景，拒绝结论可由R7推出，文案待确认处理恰当；覆盖已发货未确认收货的异常场景",
+    "requirement_ids": [
+     "R7"
+    ],
+    "test_points": [
+     "R7-P3"
+    ]
+   },
+   {
+    "case_id": "TC-067",
+    "valid": true,
+    "reason": "单张优惠券正常扣减（100-20=80），输入明确，预期80元可判定且由R8支持",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-068",
+    "valid": true,
+    "reason": "面额等于订单金额、优惠后为0的临界用例，输入明确、预期可判定且不违反'不低于0元'约束；但R8-P3输入条件为面额大于订单金额，此用例为等于，不构成对该测试点的覆盖",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-069",
+    "valid": true,
+    "reason": "优惠后金额为1元的正常扣减用例，输入明确、预期可判定，由R8支持",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P1"
+    ]
+   },
+   {
+    "case_id": "TC-070",
+    "valid": false,
+    "reason": "前置条件不满足时如何'尝试使用优惠券'步骤不可执行、输入含糊，且'系统不执行优惠券使用逻辑'属平凡断言，未对应任何原始需求规则或测试点",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-071",
+    "valid": true,
+    "reason": "同一订单使用两张优惠券被拒绝，输入明确，结论由需求8'每单只能使用一张优惠券'支持",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P2"
+    ]
+   },
+   {
+    "case_id": "TC-072",
+    "valid": true,
+    "reason": "面额大于订单金额的边界用例；预期标记待确认故有效，且实付0元结论实际可由需求8'不低于0元'推出",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P3"
+    ]
+   },
+   {
+    "case_id": "TC-073",
+    "valid": true,
+    "reason": "优惠券与免运费叠加关系需求确未规定，标记待确认故有效；但该交互不属于任何参考测试点",
+    "requirement_ids": [
+     "R3",
+     "R8"
+    ],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-074",
+    "valid": true,
+    "reason": "优惠券门槛与有效期确为需求未规定内容，标记待确认故有效；但与参考需求的测试点无对应",
+    "requirement_ids": [],
+    "test_points": []
+   },
+   {
+    "case_id": "TC-075",
+    "valid": true,
+    "reason": "面额大于订单金额按0元下限处理，该结论实际可由需求8'优惠后金额不能低于0元'支持，预期可判定，有效；覆盖R8-P3边界",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": [
+     "R8-P3"
+    ]
+   },
+   {
+    "case_id": "TC-076",
+    "valid": false,
+    "reason": "原始需求第8条规定优惠后金额不能低于0元，参考测试点R8-P3明确面额大于订单金额时实付金额应为0元，而用例预期系统拒绝使用该优惠券，与需求相矛盾；步骤和标记待确认无法弥补预期结果与需求的冲突",
+    "requirement_ids": [
+     "R8"
+    ],
+    "test_points": []
+   }
+  ],
+  "extraction": {
+   "matches": [
+    {
+     "reference_id": "R1",
+     "matched_ids": [
+      "REQ-001"
+     ],
+     "correct": true,
+     "reason": "数值约束1-99件正确提取"
+    },
+    {
+     "reference_id": "R2",
+     "matched_ids": [
+      "REQ-002"
+     ],
+     "correct": true,
+     "reason": "提交订单时校验库存、库存不足不能下单的语义与条件均正确"
+    },
+    {
+     "reference_id": "R3",
+     "matched_ids": [
+      "REQ-003"
+     ],
+     "correct": true,
+     "reason": "满99元免运费、否则10元运费的数值与条件均正确"
+    },
+    {
+     "reference_id": "R4",
+     "matched_ids": [
+      "REQ-004"
+     ],
+     "correct": true,
+     "reason": "30分钟支付时限、超时自动取消均正确提取"
+    },
+    {
+     "reference_id": "R5",
+     "matched_ids": [
+      "REQ-005"
+     ],
+     "correct": true,
+     "reason": "五种订单状态枚举完整且准确"
+    },
+    {
+     "reference_id": "R6",
+     "matched_ids": [
+      "REQ-006"
+     ],
+     "correct": true,
+     "reason": "已支付未发货可全额退款的语义与条件正确"
+    },
+    {
+     "reference_id": "R7",
+     "matched_ids": [
+      "REQ-007"
+     ],
+     "correct": true,
+     "reason": "确认收货后7天内可退货退款的时限与条件正确"
+    },
+    {
+     "reference_id": "R8",
+     "matched_ids": [
+      "REQ-008"
+     ],
+     "correct": true,
+     "reason": "每单一张优惠券、优惠后金额不低于0元的约束均正确"
+    }
+   ]
+  },
+  "issues": {
+   "judgments": [
+    {
+     "issue_id": "ISS-001",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "超出1-99范围时加入购物车的处理未定义，影响边界测试预期结果，真实存在。"
+    },
+    {
+     "issue_id": "ISS-002",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "重复加购的累加/覆盖行为及累加后是否仍受1-99约束未说明，影响测试设计。"
+    },
+    {
+     "issue_id": "ISS-003",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "库存不足时整单失败还是部分下单未定义，影响订单提交测试的预期结果。"
+    },
+    {
+     "issue_id": "ISS-004",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "库存不足的提示信息未定义，属影响验证的错误处理缺失。"
+    },
+    {
+     "issue_id": "ISS-005",
+     "matched_reference": "I1",
+     "valid": true,
+     "reason": "与I1实质相同：满99元按优惠前还是优惠后金额计算不明确（还提及含运费、含等于99的歧义）。"
+    },
+    {
+     "issue_id": "ISS-006",
+     "matched_reference": "I1",
+     "valid": true,
+     "reason": "与ISS-005/I1实质相同的口径不明确问题，虽然表述为incompleteness但问题真实存在。"
+    },
+    {
+     "issue_id": "ISS-007",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "原文已明确“订单提交后”起算30分钟，属把已明确内容当作问题。"
+    },
+    {
+     "issue_id": "ISS-008",
+     "matched_reference": "I2",
+     "valid": true,
+     "reason": "超时取消后是否释放库存与I2实质相同（是否通知用户为补充）。"
+    },
+    {
+     "issue_id": "ISS-009",
+     "matched_reference": "I3",
+     "valid": true,
+     "reason": "状态流转规则未定义，与I3实质相同。"
+    },
+    {
+     "issue_id": "ISS-010",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "状态枚举缺少退款中/退货中等状态，退款流程无对应状态，真实影响状态测试。"
+    },
+    {
+     "issue_id": "ISS-011",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "退款审核、到账时间、退款后状态变更未定义，影响退款流程测试。"
+    },
+    {
+     "issue_id": "ISS-012",
+     "matched_reference": "I4",
+     "valid": true,
+     "reason": "与I4实质相同：7天按自然日还是其他口径计算未说明（还提及超期处理）。"
+    },
+    {
+     "issue_id": "ISS-013",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "退货退款金额是否全额、是否需审核未定义，影响退款金额测试预期。"
+    },
+    {
+     "issue_id": "ISS-014",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "优惠后金额低于0时如何处理（封顶为0还是拒绝使用）未定义，影响优惠券边界测试。"
+    },
+    {
+     "issue_id": "ISS-015",
+     "matched_reference": "I5",
+     "valid": true,
+     "reason": "与I5实质相同：优惠券与免运费门槛的计算顺序/叠加关系冲突未定义。"
+    },
+    {
+     "issue_id": "ISS-016",
+     "matched_reference": null,
+     "valid": true,
+     "reason": "优惠券使用门槛与有效期未定义，影响优惠券可用性测试，真实存在的缺失。"
+    },
+    {
+     "issue_id": "ISS-017",
+     "matched_reference": null,
+     "valid": false,
+     "reason": "笼统的全局性提示信息缺失，过于宽泛且与ISS-004等重复，属吹毛求疵。"
+    }
+   ]
+  }
+ }
+}
