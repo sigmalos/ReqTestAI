@@ -75,7 +75,10 @@ async def _emit(progress: ProgressFn | None, pct: float, msg: str) -> None:
 async def run_generation(
     llm: ChatModel, requirements: list[Requirement], issues: list[RequirementIssue], opts: PipelineOptions,
     progress: ProgressFn | None = None, *, start_no: int = 1, pct_range: tuple[float, float] = (35, 85),
+    targets: list[Requirement] | None = None,
 ) -> tuple[list[TestScenario], list[TestCaseRecord], list[str]]:
+    """为 targets（默认全部需求）生成场景与用例；requirements 作为上下文与引用校验集合。"""
+    targets = targets if targets is not None else requirements
     by_req: dict[str, list[RequirementIssue]] = defaultdict(list)
     for i in issues:
         if i.requirement_id:
@@ -90,14 +93,14 @@ async def run_generation(
             use_review=opts.use_review, max_repair=opts.max_repair,
         )
         done += 1
-        await _emit(progress, lo + (hi - lo) * done / len(requirements),
-                    f"{req.id} 已生成 {len(g.scenarios)} 个场景、{len(g.cases)} 条用例（{done}/{len(requirements)}）")
+        await _emit(progress, lo + (hi - lo) * done / len(targets),
+                    f"{req.id} 已生成 {len(g.scenarios)} 个场景、{len(g.cases)} 条用例（{done}/{len(targets)}）")
         return g
 
-    await _emit(progress, lo, f"开始为 {len(requirements)} 条需求生成测试场景与用例")
-    results = await asyncio.gather(*(one(r) for r in requirements), return_exceptions=True)
+    await _emit(progress, lo, f"开始为 {len(targets)} 条需求生成测试场景与用例")
+    results = await asyncio.gather(*(one(r) for r in targets), return_exceptions=True)
     scenarios, cases, warnings = [], [], []
-    for req, g in zip(requirements, results):
+    for req, g in zip(targets, results):
         if isinstance(g, BaseException):
             warnings.append(f"{req.id} 生成失败：{g}")
             continue
