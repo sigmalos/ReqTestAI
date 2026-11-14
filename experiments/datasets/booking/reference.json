@@ -1,0 +1,46 @@
+{
+  "name": "预约管理系统",
+  "description": "会议室预约、时长、时间冲突、取消、签到释放与预约数量",
+  "focus": "时间冲突、状态约束",
+  "reference_requirements": [
+    {"id": "R1", "description": "员工选择会议室、日期、开始与结束时间进行预约", "test_points": [
+      {"id": "R1-P1", "type": "normal", "description": "填写完整信息预约成功"},
+      {"id": "R1-P2", "type": "exception", "description": "缺少会议室或时间等必填信息时预约失败"},
+      {"id": "R1-P3", "type": "exception", "description": "结束时间早于或等于开始时间被拒绝"}]},
+    {"id": "R2", "description": "单次预约 30 分钟至 4 小时，以 30 分钟为单位", "test_points": [
+      {"id": "R2-P1", "type": "boundary", "description": "预约时长 30 分钟与 4 小时被接受"},
+      {"id": "R2-P2", "type": "boundary", "description": "预约时长 4.5 小时被拒绝"},
+      {"id": "R2-P3", "type": "exception", "description": "时长不是 30 分钟整数倍（如 45 分钟）被拒绝"}]},
+    {"id": "R3", "description": "同一会议室同一时间段不能重复预约", "test_points": [
+      {"id": "R3-P1", "type": "business_rule", "description": "与已有预约时间重叠时预约被拒绝"},
+      {"id": "R3-P2", "type": "boundary", "description": "与已有预约首尾相接（前一个结束即后一个开始）时的处理"},
+      {"id": "R3-P3", "type": "normal", "description": "不同会议室同一时间段可以分别预约"}]},
+    {"id": "R4", "description": "只能预约未来 14 天内的会议室", "test_points": [
+      {"id": "R4-P1", "type": "boundary", "description": "预约第 14 天的会议室成功"},
+      {"id": "R4-P2", "type": "boundary", "description": "预约第 15 天的会议室被拒绝"},
+      {"id": "R4-P3", "type": "exception", "description": "预约过去的时间被拒绝"}]},
+    {"id": "R5", "description": "员工可取消自己的预约，会议开始前 1 小时内不能取消", "test_points": [
+      {"id": "R5-P1", "type": "normal", "description": "会议开始前超过 1 小时取消成功"},
+      {"id": "R5-P2", "type": "boundary", "description": "会议开始前 1 小时内取消被拒绝"},
+      {"id": "R5-P3", "type": "exception", "description": "取消他人的预约被拒绝"}]},
+    {"id": "R6", "description": "会议开始 15 分钟后未签到的预约自动释放", "test_points": [
+      {"id": "R6-P1", "type": "boundary", "description": "开始后 15 分钟内签到成功，预约保留"},
+      {"id": "R6-P2", "type": "boundary", "description": "开始后超过 15 分钟未签到，预约被释放"},
+      {"id": "R6-P3", "type": "combination", "description": "预约释放后该时间段可被他人重新预约"}]},
+    {"id": "R7", "description": "每名员工最多同时持有 3 个未开始的预约", "test_points": [
+      {"id": "R7-P1", "type": "boundary", "description": "已持有 2 个未开始预约时再预约成功"},
+      {"id": "R7-P2", "type": "boundary", "description": "已持有 3 个未开始预约时再预约被拒绝"},
+      {"id": "R7-P3", "type": "combination", "description": "取消或会议开始后，持有数量减少，可以再次预约"}]},
+    {"id": "R8", "description": "管理员可以调整预约", "test_points": [
+      {"id": "R8-P1", "type": "normal", "description": "管理员修改预约时间或会议室成功"},
+      {"id": "R8-P2", "type": "exception", "description": "普通员工无法调整他人预约"}]}
+  ],
+  "reference_issues": [
+    {"id": "I1", "requirement_id": "R8", "type": "ambiguity", "description": "“适当调整”的范围与限制未定义，调整后是否通知预约人未说明"},
+    {"id": "I2", "requirement_id": "R4", "type": "ambiguity", "description": "“未来 14 天”是否包含当天、按日期还是按小时计算不明确"},
+    {"id": "I3", "requirement_id": "R3", "type": "ambiguity", "description": "首尾相接的时间段是否算冲突不明确"},
+    {"id": "I4", "requirement_id": "R6", "type": "incompleteness", "description": "签到方式、释放后是否通知或记录违约未说明"},
+    {"id": "I5", "requirement_id": "R5", "type": "ambiguity", "description": "“1 小时内”的边界（恰好 1 小时是否允许取消）不明确"},
+    {"id": "I6", "requirement_id": "R2", "type": "incompleteness", "description": "是否允许跨天预约、可预约的时间范围（工作时间）未说明"}
+  ]
+}

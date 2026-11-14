@@ -1,0 +1,46 @@
+{
+  "name": "在线购物系统",
+  "description": "购物车、下单、运费、支付超时、订单状态与退款",
+  "focus": "状态转换、金额约束",
+  "reference_requirements": [
+    {"id": "R1", "description": "单个商品购买数量为 1-99 件", "test_points": [
+      {"id": "R1-P1", "type": "boundary", "description": "购买数量为 0 被拒绝"},
+      {"id": "R1-P2", "type": "boundary", "description": "购买数量为 1 和 99 被接受"},
+      {"id": "R1-P3", "type": "boundary", "description": "购买数量为 100 被拒绝"}]},
+    {"id": "R2", "description": "提交订单时校验库存，库存不足不能下单", "test_points": [
+      {"id": "R2-P1", "type": "normal", "description": "库存充足时下单成功"},
+      {"id": "R2-P2", "type": "business_rule", "description": "购买数量大于库存时下单失败"},
+      {"id": "R2-P3", "type": "boundary", "description": "购买数量等于库存时下单成功"}]},
+    {"id": "R3", "description": "订单满 99 元免运费，否则收 10 元运费", "test_points": [
+      {"id": "R3-P1", "type": "boundary", "description": "订单金额 98.99 元收取 10 元运费"},
+      {"id": "R3-P2", "type": "boundary", "description": "订单金额恰好 99 元免运费"},
+      {"id": "R3-P3", "type": "normal", "description": "订单金额大于 99 元免运费"}]},
+    {"id": "R4", "description": "订单提交后 30 分钟内需完成支付，超时自动取消", "test_points": [
+      {"id": "R4-P1", "type": "normal", "description": "30 分钟内支付成功，订单变为已支付"},
+      {"id": "R4-P2", "type": "boundary", "description": "超过 30 分钟未支付订单自动取消"},
+      {"id": "R4-P3", "type": "exception", "description": "已取消订单无法再支付"}]},
+    {"id": "R5", "description": "订单状态：待支付、已支付、已发货、已完成、已取消", "test_points": [
+      {"id": "R5-P1", "type": "normal", "description": "订单按 待支付→已支付→已发货→已完成 的顺序流转"},
+      {"id": "R5-P2", "type": "exception", "description": "非法的状态跳转被拒绝（如待支付直接变为已发货）"}]},
+    {"id": "R6", "description": "已支付未发货订单可申请全额退款", "test_points": [
+      {"id": "R6-P1", "type": "normal", "description": "已支付未发货订单退款成功，退款金额为实付金额"},
+      {"id": "R6-P2", "type": "exception", "description": "待支付订单不能申请退款"},
+      {"id": "R6-P3", "type": "business_rule", "description": "已发货订单不能申请全额退款（仅退款）"}]},
+    {"id": "R7", "description": "确认收货后 7 天内可申请退货退款", "test_points": [
+      {"id": "R7-P1", "type": "boundary", "description": "确认收货第 7 天内申请退货退款成功"},
+      {"id": "R7-P2", "type": "boundary", "description": "确认收货超过 7 天申请被拒绝"},
+      {"id": "R7-P3", "type": "exception", "description": "已发货但未确认收货时申请退货退款的处理"}]},
+    {"id": "R8", "description": "每单只能使用一张优惠券，优惠后金额不低于 0", "test_points": [
+      {"id": "R8-P1", "type": "normal", "description": "使用一张优惠券下单成功，金额正确扣减"},
+      {"id": "R8-P2", "type": "business_rule", "description": "同一订单使用第二张优惠券被拒绝"},
+      {"id": "R8-P3", "type": "boundary", "description": "优惠券面额大于订单金额时实付金额为 0 元"}]}
+  ],
+  "reference_issues": [
+    {"id": "I1", "requirement_id": "R3", "type": "ambiguity", "description": "“满 99 元”按优惠前还是优惠后的金额计算不明确"},
+    {"id": "I2", "requirement_id": "R4", "type": "incompleteness", "description": "订单超时取消后库存、优惠券是否恢复未说明"},
+    {"id": "I3", "requirement_id": "R5", "type": "incompleteness", "description": "只列出状态，未定义状态之间允许的转换及触发条件"},
+    {"id": "I4", "requirement_id": "R7", "type": "incompleteness", "description": "退货退款是否退还运费、7 天按自然日还是 168 小时计算未说明"},
+    {"id": "I5", "requirement_id": "R8", "type": "inconsistency", "description": "优惠后金额可为 0 时与免运费门槛的计算顺序存在冲突或未定义"},
+    {"id": "I6", "requirement_id": "R2", "type": "incompleteness", "description": "库存是在下单时锁定还是支付时扣减未说明"}
+  ]
+}

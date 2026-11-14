@@ -1,0 +1,42 @@
+{
+  "name": "图书借阅系统",
+  "description": "借阅、归还、续借、罚款与预约",
+  "focus": "数量边界、库存约束",
+  "reference_requirements": [
+    {"id": "R1", "description": "已登录的注册用户可以借阅图书，借阅期限为 30 天", "test_points": [
+      {"id": "R1-P1", "type": "normal", "description": "已登录用户借阅成功，应还日期为借阅日起 30 天"},
+      {"id": "R1-P2", "type": "exception", "description": "未登录用户借阅被拒绝"}]},
+    {"id": "R2", "description": "每个用户同时在借的图书最多 5 本", "test_points": [
+      {"id": "R2-P1", "type": "boundary", "description": "在借 4 本时再借 1 本成功"},
+      {"id": "R2-P2", "type": "boundary", "description": "在借 5 本时再借被拒绝"},
+      {"id": "R2-P3", "type": "normal", "description": "在借 0 本时借阅成功"}]},
+    {"id": "R3", "description": "库存为 0 时不允许借阅，但可以预约", "test_points": [
+      {"id": "R3-P1", "type": "business_rule", "description": "库存为 0 时借阅被拒绝"},
+      {"id": "R3-P2", "type": "business_rule", "description": "库存为 0 时可以成功预约"},
+      {"id": "R3-P3", "type": "boundary", "description": "库存为 1 时借阅成功"}]},
+    {"id": "R4", "description": "用户可以归还已借阅的图书，归还后库存加 1", "test_points": [
+      {"id": "R4-P1", "type": "normal", "description": "归还已借图书成功且库存加 1"},
+      {"id": "R4-P2", "type": "exception", "description": "归还未借阅（不在本人借阅记录中）的图书被拒绝"}]},
+    {"id": "R5", "description": "逾期归还需按逾期天数缴纳罚款", "test_points": [
+      {"id": "R5-P1", "type": "business_rule", "description": "逾期归还产生罚款，金额与逾期天数相关"},
+      {"id": "R5-P2", "type": "boundary", "description": "在应还日期当天归还不产生罚款"},
+      {"id": "R5-P3", "type": "boundary", "description": "逾期 1 天归还产生罚款"}]},
+    {"id": "R6", "description": "存在未缴清罚款的用户不能继续借阅", "test_points": [
+      {"id": "R6-P1", "type": "business_rule", "description": "有未缴罚款时借阅被拒绝"},
+      {"id": "R6-P2", "type": "normal", "description": "罚款缴清后可以正常借阅"}]},
+    {"id": "R7", "description": "借阅期内可续借一次，续借 15 天；已逾期图书不能续借", "test_points": [
+      {"id": "R7-P1", "type": "normal", "description": "借阅期内首次续借成功，应还日期延长 15 天"},
+      {"id": "R7-P2", "type": "boundary", "description": "第二次续借被拒绝"},
+      {"id": "R7-P3", "type": "exception", "description": "已逾期图书续借被拒绝"}]},
+    {"id": "R8", "description": "图书可借时通知预约该书的用户", "test_points": [
+      {"id": "R8-P1", "type": "normal", "description": "被预约图书归还后，预约用户收到可借通知"}]}
+  ],
+  "reference_issues": [
+    {"id": "I1", "requirement_id": "R5", "type": "incompleteness", "description": "未说明每天罚款金额、是否有罚款上限"},
+    {"id": "I2", "requirement_id": "R5", "type": "ambiguity", "description": "逾期天数的计算口径不明确（应还当天是否算逾期、按自然日还是工作日）"},
+    {"id": "I3", "requirement_id": "R3", "type": "incompleteness", "description": "预约规则不完整：预约数量限制、预约保留期限、多人预约的顺序"},
+    {"id": "I4", "requirement_id": "R8", "type": "ambiguity", "description": "“尽快”通知没有明确的时限与通知方式"},
+    {"id": "I5", "requirement_id": "R7", "type": "incompleteness", "description": "续借的 15 天从何时起算（原应还日期或续借当天）不明确"},
+    {"id": "I6", "requirement_id": "R6", "type": "incompleteness", "description": "未缴罚款的用户能否续借、预约未说明"}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "用户注册系统",
+  "description": "手机号注册、密码校验、验证码、登录锁定与密码重置",
+  "focus": "输入边界、异常输入",
+  "reference_requirements": [
+    {"id": "R1", "description": "使用 11 位数字且未注册的手机号注册", "test_points": [
+      {"id": "R1-P1", "type": "normal", "description": "11 位未注册手机号注册成功"},
+      {"id": "R1-P2", "type": "boundary", "description": "10 位或 12 位手机号被拒绝"},
+      {"id": "R1-P3", "type": "exception", "description": "包含非数字字符的手机号被拒绝"},
+      {"id": "R1-P4", "type": "business_rule", "description": "已注册手机号再次注册被拒绝"}]},
+    {"id": "R2", "description": "密码长度 8-20 位，且同时包含字母和数字", "test_points": [
+      {"id": "R2-P1", "type": "boundary", "description": "7 位密码被拒绝"},
+      {"id": "R2-P2", "type": "boundary", "description": "8 位与 20 位合法密码被接受"},
+      {"id": "R2-P3", "type": "boundary", "description": "21 位密码被拒绝"},
+      {"id": "R2-P4", "type": "exception", "description": "纯数字或纯字母密码被拒绝"}]},
+    {"id": "R3", "description": "注册需输入短信验证码，5 分钟内有效", "test_points": [
+      {"id": "R3-P1", "type": "normal", "description": "5 分钟内输入正确验证码注册成功"},
+      {"id": "R3-P2", "type": "boundary", "description": "超过 5 分钟后验证码失效"},
+      {"id": "R3-P3", "type": "exception", "description": "输入错误验证码被拒绝"}]},
+    {"id": "R4", "description": "用户名长度 2-16 个字符，不能包含特殊字符", "test_points": [
+      {"id": "R4-P1", "type": "boundary", "description": "1 个字符的用户名被拒绝"},
+      {"id": "R4-P2", "type": "boundary", "description": "2 个与 16 个字符的用户名被接受"},
+      {"id": "R4-P3", "type": "boundary", "description": "17 个字符的用户名被拒绝"},
+      {"id": "R4-P4", "type": "exception", "description": "包含特殊字符的用户名被拒绝"}]},
+    {"id": "R5", "description": "使用手机号和密码登录，成功后跳转首页", "test_points": [
+      {"id": "R5-P1", "type": "normal", "description": "正确手机号和密码登录成功并跳转首页"},
+      {"id": "R5-P2", "type": "exception", "description": "密码错误登录失败"},
+      {"id": "R5-P3", "type": "exception", "description": "未注册手机号登录失败"}]},
+    {"id": "R6", "description": "连续输错密码 5 次后账号锁定 30 分钟", "test_points": [
+      {"id": "R6-P1", "type": "boundary", "description": "连续输错 4 次后仍可尝试登录"},
+      {"id": "R6-P2", "type": "boundary", "description": "连续输错 5 次后账号被锁定"},
+      {"id": "R6-P3", "type": "business_rule", "description": "锁定期间使用正确密码也无法登录"},
+      {"id": "R6-P4", "type": "boundary", "description": "锁定 30 分钟后可以重新登录"}]},
+    {"id": "R7", "description": "通过手机验证码重置密码，新密码不能与旧密码相同", "test_points": [
+      {"id": "R7-P1", "type": "normal", "description": "验证码正确且新密码合法时重置成功"},
+      {"id": "R7-P2", "type": "business_rule", "description": "新密码与旧密码相同被拒绝"},
+      {"id": "R7-P3", "type": "combination", "description": "新密码不满足密码规则时被拒绝"}]},
+    {"id": "R8", "description": "密码需安全存储", "test_points": [
+      {"id": "R8-P1", "type": "normal", "description": "数据库中不以明文存储密码"}]}
+  ],
+  "reference_issues": [
+    {"id": "I1", "requirement_id": "R4", "type": "ambiguity", "description": "“特殊字符”的范围未定义，中文/下划线是否允许不明确"},
+    {"id": "I2", "requirement_id": "R4", "type": "ambiguity", "description": "字符长度的计算方式不明确（中文按 1 个还是 2 个字符）"},
+    {"id": "I3", "requirement_id": "R4", "type": "incompleteness", "description": "用户名是否必填、是否需要唯一未说明"},
+    {"id": "I4", "requirement_id": "R3", "type": "incompleteness", "description": "验证码发送频率限制、错误次数限制未说明"},
+    {"id": "I5", "requirement_id": "R6", "type": "incompleteness", "description": "“连续”的判定与计数重置规则不明确；锁定期间能否通过重置密码解锁未说明"},
+    {"id": "I6", "requirement_id": "R8", "type": "untestability", "description": "“安全存储”没有可验证的标准（加密/哈希算法）"},
+    {"id": "I7", "requirement_id": "R2", "type": "ambiguity", "description": "是否允许包含特殊字符/空格未说明"}
+  ]
+}

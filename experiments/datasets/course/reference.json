@@ -1,0 +1,42 @@
+{
+  "name": "课程选课系统",
+  "description": "选课时间段、容量、学分、时间冲突、先修课与退课",
+  "focus": "人数限制、条件组合",
+  "reference_requirements": [
+    {"id": "R1", "description": "学生只能在管理员设置的选课时间段内选课", "test_points": [
+      {"id": "R1-P1", "type": "normal", "description": "选课时间段内选课成功"},
+      {"id": "R1-P2", "type": "boundary", "description": "选课时间段开始前或结束后选课被拒绝"},
+      {"id": "R1-P3", "type": "normal", "description": "管理员可以设置选课时间段"}]},
+    {"id": "R2", "description": "选课人数达到课程容量后不能再选", "test_points": [
+      {"id": "R2-P1", "type": "boundary", "description": "已选人数为容量-1 时选课成功"},
+      {"id": "R2-P2", "type": "boundary", "description": "已选人数等于容量时选课被拒绝"}]},
+    {"id": "R3", "description": "每学期总学分不少于 12、不超过 25", "test_points": [
+      {"id": "R3-P1", "type": "boundary", "description": "选课后总学分为 25 学分时成功"},
+      {"id": "R3-P2", "type": "boundary", "description": "选课后总学分超过 25 学分被拒绝"},
+      {"id": "R3-P3", "type": "boundary", "description": "总学分低于 12 学分时提交/确认选课被拒绝或提示"}]},
+    {"id": "R4", "description": "不能选择上课时间冲突的课程", "test_points": [
+      {"id": "R4-P1", "type": "business_rule", "description": "与已选课程时间完全或部分重叠时选课被拒绝"},
+      {"id": "R4-P2", "type": "normal", "description": "时间不冲突的课程可以选"}]},
+    {"id": "R5", "description": "选修需先修完指定先修课程", "test_points": [
+      {"id": "R5-P1", "type": "business_rule", "description": "已修完先修课程时选课成功"},
+      {"id": "R5-P2", "type": "business_rule", "description": "未修完先修课程时选课被拒绝"}]},
+    {"id": "R6", "description": "开课后两周内可退课，退课后名额释放", "test_points": [
+      {"id": "R6-P1", "type": "normal", "description": "开课两周内退课成功且课程名额加 1"},
+      {"id": "R6-P2", "type": "boundary", "description": "开课超过两周退课被拒绝"},
+      {"id": "R6-P3", "type": "combination", "description": "满员课程有人退课后，其他学生可以选上"}]},
+    {"id": "R7", "description": "选课人数少于 10 人的课程可能被取消", "test_points": [
+      {"id": "R7-P1", "type": "boundary", "description": "选课人数为 9 人时课程进入可取消状态"},
+      {"id": "R7-P2", "type": "boundary", "description": "选课人数为 10 人时课程不被取消"}]},
+    {"id": "R8", "description": "任课教师可以查看所授课程的学生名单", "test_points": [
+      {"id": "R8-P1", "type": "normal", "description": "任课教师查看本课程学生名单成功"},
+      {"id": "R8-P2", "type": "exception", "description": "非任课教师查看其他课程名单被拒绝"}]}
+  ],
+  "reference_issues": [
+    {"id": "I1", "requirement_id": "R3", "type": "incompleteness", "description": "最低 12 学分的校验时机不明确（选课过程中无法满足下限）"},
+    {"id": "I2", "requirement_id": "R6", "type": "inconsistency", "description": "退课后总学分可能低于 12 学分，与学分下限规则冲突"},
+    {"id": "I3", "requirement_id": "R7", "type": "ambiguity", "description": "“可能被取消”不确定，取消的决定方与时间点未说明"},
+    {"id": "I4", "requirement_id": "R5", "type": "ambiguity", "description": "“修完”是否要求及格、在读课程是否算修完不明确"},
+    {"id": "I5", "requirement_id": "R6", "type": "ambiguity", "description": "“开课后两周”的起算点（学期开学还是该课程首次上课）不明确"},
+    {"id": "I6", "requirement_id": "R2", "type": "incompleteness", "description": "满员后是否支持候补、名额释放后如何分配未说明"}
+  ]
+}
