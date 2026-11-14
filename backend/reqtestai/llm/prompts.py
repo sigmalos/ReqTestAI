@@ -20,6 +20,11 @@ CERTAINTY_RULES = """确定性标注规则（certainty）：
 严禁把 inferred / to_confirm 的内容标记为 explicit。"""
 
 
+CONFIRM_RULE = """待确认的判定口径：只有当需求无法确定“核心结论”（操作成功还是被拒绝、计算出的数值、状态如何变化）时，
+才标记为待确认（to_confirm）。若核心结论可以由需求确定（例如“最多 5 本”可确定已借 5 本时再借会被拒绝），
+仅提示文案、错误码等细节未规定，则保持确定（explicit / confirmed），并在预期结果中注明“（提示文案待确认）”。"""
+
+
 def _sys(role: str) -> dict:
     return {"role": "system", "content": role + "\n你只输出一个合法的 JSON 对象，不输出任何解释文字或 Markdown。"}
 
@@ -112,6 +117,7 @@ def scenario_messages(requirement: BaseModel, context: list[str], design_hints: 
 3. 每个场景的 expected_outcome 必须能从需求条目中得到支持，并在 basis 中写明依据；
    场景的前置状态必须是系统中可能真实存在的状态（不要构造“已在借 6 本”“续借次数为 2”这类违反约束、不可达的状态）；
 4. 需求中没有明确规定的预期行为不得编造：此类场景的 certainty 标记为 to_confirm，并在 expected_outcome 中写明“待确认：…”；
+{CONFIRM_RULE}
 5. 场景数量以落实设计建议为准，一般 4～10 个；场景之间不要重复或仅措辞不同；
 6. requirement_ids 至少包含 {getattr(requirement, 'id', '')}，若场景同时验证其他需求可一并列出。
 
@@ -139,6 +145,7 @@ def testcase_messages(requirement: BaseModel, scenarios: list[BaseModel]) -> lis
 2. 每条测试用例必须包含前置条件、具体的测试步骤、具体的输入数据（test_data，给出明确取值）和可判定的预期结果；
 3. 每条测试用例必须在 requirement_ids 中关联对应的需求编号；
 4. 不允许编造需求中没有明确规定的预期行为；场景为 to_confirm 或预期结果无法从需求确定时，certainty 标记为 to_confirm；
+{CONFIRM_RULE}
 5. 优先级：核心正常流程与关键约束为 high，一般异常为 medium，次要情形为 low。
 
 输出 JSON Schema：
@@ -157,7 +164,7 @@ def review_messages(requirement: BaseModel, cases: list[BaseModel]) -> list[dict
     user = f"""请检查下列测试用例与结构化需求的一致性，并补充遗漏的测试。
 对每条用例（按 case_id）检查：
 - 测试输入是否满足或有意违反需求约束，与用例类型是否相符；
-- 预期结果是否能从需求条目中得到支持（不能支持则 certainty=to_confirm）；
+- 预期结果是否能从需求条目中得到支持（核心结论不能支持则 certainty=to_confirm，否则为 confirmed）；
 - 步骤是否与需求描述一致。
 发现问题时 consistent=false 并在 problems 中简要说明。
 
