@@ -30,6 +30,7 @@ packages = ["reqtestai"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = ["live: 需要真实 LLM API 的测试（默认跳过，使用 -m live 运行）"]
 addopts = "-m 'not live'"
 

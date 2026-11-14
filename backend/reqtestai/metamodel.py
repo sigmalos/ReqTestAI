@@ -561,6 +561,8 @@ class TestCase(_Lenient):
 
 
 class TestCaseSet(_Lenient):
+    __test__ = False
+
     test_cases: list[TestCase] = Field(min_length=1)
 
 

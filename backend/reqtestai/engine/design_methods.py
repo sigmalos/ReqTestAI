@@ -20,11 +20,12 @@ from ..metamodel import DataType, Requirement, RequirementType, ScenarioType
 
 _NUM = r"(\d+(?:\.\d+)?)"
 _UNIT = r"\s*([本个位次天人元件张条项小时分钟秒岁字符MBGKBmb%]*)"
+_GAP = r"\s*(?:[一-龥]{0,6}?)\s*"  # 允许“最多借阅 5 本”这类动词与数字之间的少量汉字
 
-_MAX_PAT = re.compile(r"(最多|至多|不超过|不得超过|不能超过|不多于|不大于|不高于|上限为?|最高|最大|≤|<=)\s*" + _NUM + _UNIT)
-_MIN_PAT = re.compile(r"(至少|最少|不少于|不低于|不小于|下限为?|最低|最小|≥|>=)\s*" + _NUM + _UNIT)
+_MAX_PAT = re.compile(r"(最多|至多|不超过|不得超过|不能超过|不多于|不大于|不高于|上限为?|最高|最大|≤|<=)" + _GAP + _NUM + _UNIT)
+_MIN_PAT = re.compile(r"(至少|最少|不少于|不低于|不小于|下限为?|最低|最小|≥|>=)" + _GAP + _NUM + _UNIT)
 _RANGE_PAT = re.compile(_NUM + r"\s*(?:[-~～到至]|—)\s*" + _NUM + _UNIT)
-_THRESH_PAT = re.compile(r"(超过|大于|多于|高于|少于|小于|低于|满|>|<)\s*" + _NUM + _UNIT)
+_THRESH_PAT = re.compile(r"(超过|大于|多于|高于|少于|小于|低于|满|>|<)" + _GAP + _NUM + _UNIT)
 
 
 @dataclass(frozen=True)
