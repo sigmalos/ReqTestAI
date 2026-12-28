@@ -1,131 +1,204 @@
-# ReqTestAI
+<p align="center">
+  <img src="assets/favicon.svg" width="72" height="72" alt="">
+</p>
 
-> 基于大语言模型的需求理解与自动化测试用例生成工具
-> 《模型驱动的软件开发》课程项目
+<h1 align="center">ReqTestAI</h1>
 
-ReqTestAI 不是把需求直接丢给 LLM“一步生成”测试用例，而是借鉴模型驱动工程（MDE）的思想，以**结构化需求模型**作为需求理解与测试生成之间的中间表示，构建分阶段、可校验、可追踪的处理流程：
+<p align="center">
+  <strong>基于大语言模型的需求理解与测试用例生成工具</strong><br>
+  《模型驱动的软件开发》课程项目
+</p>
 
-```
-自然语言需求 ─▶ 需求理解 ─▶ 结构化需求模型 ─▶ 质量检查 ─▶ 测试场景 ─▶ 测试用例 ─▶ 一致性检查
-                    ▲              │                │                                    │
-                    └── 需求澄清回路 ┘  （确定性推导设计建议：边界值/等价类/决策表）           ▼
-                                                     测试补充 ◀── 覆盖反馈回路 ◀── 覆盖分析
-```
+<p align="center">
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#工作原理">工作原理</a> ·
+  <a href="#命令行">命令行</a> ·
+  <a href="#实验评估">实验评估</a> ·
+  <a href="docs/design.md">系统设计</a>
+</p>
 
-## 功能
+ReqTestAI 将自然语言需求转成**结构化需求模型**，再根据模型中的规则与约束生成测试场景和用例。你可以追溯每条用例的需求来源，找出遗漏的场景，并在需求变更后复核受影响的用例。
 
-| 模块 | 说明 |
+![图书借阅系统的覆盖率分析页面，展示需求覆盖率、场景类型分布和用例来源](assets/coverage.png)
+
+在这次[图书借阅实验](experiments/results/main/raw/library/C_full.json)中，8 条需求都关联了测试用例，但 66 条有效用例中仍有 31 条待确认。**需求覆盖率**反映有多少需求关联了用例，无法据此判断测试是否通过。
+
+## 工作原理
+
+项目采用模型驱动工程（MDE）的方法，用结构化需求模型连接需求分析和测试设计。大语言模型（LLM）提取需求，规则引擎推导边界值、等价类和约简决策表，LLM 再据此生成场景和用例。
+
+![处理流程从需求理解、结构化建模和质量检查，到测试设计、场景与用例生成、一致性检查和覆盖分析。用户澄清后重新分析需求，补充用例后重新计算覆盖率。](assets/workflow.svg)
+
+<p align="center">
+  <a href="assets/workflow.svg">查看流程大图</a> ·
+  <a href="assets/workflow.drawio">draw.io 源文件</a>
+</p>
+
+### 从一条需求到一条用例
+
+> 每个用户同时在借的图书最多 5 本。
+>
+> 摘自[图书借阅系统需求说明](experiments/datasets/library/requirements.md)第 2 条
+
+| 阶段 | 示例 |
 | --- | --- |
-| 需求导入 | Web 中直接输入、上传 TXT / Markdown，或一键导入 5 个示例需求 |
-| 需求理解 | LLM 将需求拆分为原子需求条目，抽取前置条件、输入参数（含取值范围）、业务规则、约束、预期行为、异常处理、依赖关系；每项信息标注 **原文明确 / 模型推断 / 待确认**；核验 `source_text` 是否真实来自原文 |
-| 质量检查 | 规则检查（模糊词、待确认条目、可测试性、数值冲突）+ LLM 检查，覆盖完整性、明确性、一致性、可测试性四个维度，并给出澄清问题；用户答复后可“带澄清重新分析” |
-| 测试设计 | 由需求模型**确定性推导**边界值、等价类、约简决策表与应覆盖的场景类型，作为“测试设计建议”交给 LLM 落实 |
-| 用例生成 | 三阶段 Prompt：需求 → 场景（正常/边界/异常/业务规则/组合）→ 标准用例 → 一致性检查与遗漏补充；相似度去重；不确定的预期结果标记“待确认” |
-| 覆盖分析 | 需求与用例多对多追踪；需求条目覆盖率 + 场景类型覆盖率；追踪矩阵；对未覆盖 / 部分覆盖需求迭代补充 |
-| 变更影响 | 修改需求后，关联用例自动标记为“待复核”；支持只重新生成指定需求的用例 |
-| 结果导出 | Markdown 报告、Excel（四个工作表）、CSV、JSON 模型制品 |
-| 实验评估 | 对比实验（A 人工 / B 直接生成 / C 本工具）与消融实验，LLM 裁判按统一参考口径评估 |
+| 结构化需求 `REQ-002` | 每位用户同时在借的图书数量上限为 5 本。 |
+| 边界值分析 | 取 0、4、5、6 本，分别检查下限、接近上限、达到上限和超出上限的情况。 |
+| 测试用例 `TC-009` | 用户已登录，当前在借 4 本。选择一本库存为 1 的图书，提交借阅请求。 |
+| 预期结果 | 借阅成功，用户在借数量从 4 本变为 5 本。 |
+| 待澄清问题 | 已逾期但尚未归还的图书是否计入 5 本限额？ |
 
-结构化输出由 Pydantic / JSON Schema 校验；校验失败时把错误回填给模型进行最多 *k* 次修正，仍失败的结果标记为待人工处理。
+### 核心功能
 
-## 技术栈
+- **导入与建模**　支持直接输入、上传 TXT 或 Markdown 文件，以及导入内置示例。系统提取前置条件、参数范围、业务规则、约束、预期行为、异常处理和依赖关系。
+- **来源与质量**　核验原文出处，区分「原文明确」「模型推断」「待确认」。结合规则和 LLM 检查完整性、明确性、一致性与可测试性，并提出澄清问题。
+- **场景与用例**　覆盖正常、边界、异常、业务规则和组合场景。生成用例后检查一致性、补充遗漏并标记重复项。
+- **覆盖与追踪**　通过追踪矩阵查看需求与用例的多对多关系，找出尚未覆盖的需求及缺失的场景类型，针对缺口补充用例。
+- **变更与复核**　修改需求后，关联用例自动标为「待复核」。可单独为变更的需求重新生成用例。
 
-| 层 | 技术 |
-| --- | --- |
-| 前端 | Vue 3 · Vite · Element Plus · ECharts |
-| 后端 | Python 3.11+ · FastAPI · Pydantic v2 · SQLAlchemy 2 · SQLite |
-| LLM | 任意 OpenAI 兼容网关（DeepSeek / Qwen / GLM / Kimi 等），默认 `DeepSeek-V4.1-Flash` |
+系统通过 JSON Schema 约束模型输出，用 Pydantic 校验结构，并检查编号和引用关系。校验失败时，系统将错误反馈给模型，默认最多修正 2 次。
 
 ## 快速开始
 
+- **后端**　Python 3.11+、[uv](https://docs.astral.sh/uv/getting-started/installation/) 和兼容 OpenAI API 的模型服务。
+- **前端**　Node.js（`^20.19.0` 或 `>=22.12.0`）和 npm。仅使用[命令行](#命令行)时可跳过前端。
+
 ### 1. 配置模型
 
-在项目根目录创建 `.env`（参考 `.env.example`）：
-
-```ini
-MODEL_BASE_URL=https://your-gateway.example.com   # 末尾 /v1 可省略
-MODEL_API_KEY=sk-xxxx
-MODEL_NAME=DeepSeek-V4.1-Flash                    # 开发测试建议使用 flash 模型
-LLM_THINKING=false                                # 关闭深度思考，显著节省 token
-```
-
-### 2. 启动
+首次使用时，在项目根目录复制 [`.env.example`](.env.example) 为 `.env`。已有配置可直接编辑。
 
 ```bash
-# 后端（需要 uv）
+cp -n .env.example .env
+```
+
+在 `.env` 中填写网关地址、密钥和网关支持的模型名称。地址末尾的 `/v1` 可省略。
+
+```dotenv
+MODEL_BASE_URL=https://your-gateway.example.com
+MODEL_API_KEY=your-api-key
+MODEL_NAME=DeepSeek-V4.1-Flash
+LLM_THINKING=false
+```
+
+> [!IMPORTANT]
+> 需求分析和用例生成会将需求内容发送给配置的模型服务，可能产生费用。请妥善保管密钥，避免提交 `.env`。
+
+### 2. 启动服务
+
+打开两个终端，均从项目根目录开始。
+
+**终端一 · FastAPI 后端**
+
+```bash
 cd backend
 uv sync
-uv run reqtestai serve            # http://127.0.0.1:8000 ，API 文档 /docs
-
-# 前端开发模式（另开终端）
-cd frontend
-npm install
-npm run dev                       # http://localhost:5173 ，/api 自动代理到 8000
+uv run reqtestai serve
 ```
 
-生产模式：执行 `npm run build` 后，后端会直接托管 `frontend/dist`，只需访问 `http://127.0.0.1:8000`。
+**终端二 · Vue 前端**
 
-### 3. 使用流程
+```bash
+cd frontend
+npm ci
+npm run dev
+```
 
-1. **项目** → 新建项目（输入 / 上传 / 示例需求）
-2. **需求分析** → 开始需求分析，查看结构化需求与质量问题；填写澄清答复后“带澄清重新分析”；确认或排除需求
-3. **测试用例** → 生成测试用例（可选是否结合质量问题、一致性检查、覆盖反馈），查看、筛选、编辑用例与测试场景
-4. **覆盖率分析** → 查看覆盖率、场景类型分布与追踪矩阵，一键对未覆盖需求补充用例
-5. **报告导出** → 导出 Markdown / Excel / CSV / JSON
+打开 [Web 界面](http://localhost:5173) 创建项目。开发服务器会将 `/api` 请求转发到后端。可通过 [API 文档](http://127.0.0.1:8000/docs) 查看接口，通过 [健康检查](http://127.0.0.1:8000/api/health) 确认服务状态。
 
-### 命令行
+<details>
+<summary>由后端直接托管前端页面</summary>
+
+从根目录执行以下命令。先构建前端，再启动后端，以便 FastAPI 加载 `frontend/dist`。
+
+```bash
+cd frontend
+npm ci
+npm run build
+cd ../backend
+uv run reqtestai serve
+```
+
+访问 <http://127.0.0.1:8000>，无需单独运行 Vite。
+
+</details>
+
+### 3. 生成第一组测试用例
+
+1. 在 **项目** 页选择 **新建项目 → 示例需求 → 图书借阅系统**，点击 **创建**。
+2. 在 **需求分析** 页点击 **开始需求分析**，核对需求并回答澄清问题。必要时选择 **带澄清重新分析**，再确认或排除需求。
+3. 在 **测试用例** 页点击 **生成测试用例**，选择是否参考质量检查结果，以及是否启用一致性检查和覆盖反馈。
+4. 在 **覆盖率分析** 页检查追踪矩阵。若有未覆盖或部分覆盖的需求，点击 **覆盖反馈补充**。
+5. 在 **报告导出** 页预览报告，下载 Markdown 报告、Excel 工作簿、CSV 用例或 JSON 模型制品。Excel 包含需求、问题、用例和覆盖分析四个工作表。
+
+> [!WARNING]
+> 重新分析会重建需求编号，并清空已有的测试场景和用例。如需保留当前结果，请先导出。
+
+## 命令行
+
+只需配置模型和 Python 环境即可处理需求文件。从项目根目录运行以下示例，结果将写入 `backend/result.json`。
 
 ```bash
 cd backend
-uv run reqtestai run ../experiments/datasets/library/requirements.md --preset full --out result.json
-# --preset 可选 full / v1_direct / v2_structured / v3_structured_quality
+uv run reqtestai run ../experiments/datasets/library/requirements.md \
+  --preset full --out result.json
 ```
+
+| `--preset` | 处理方式 |
+| --- | --- |
+| `full`（默认） | 结构化建模、质量检查、用例生成、一致性检查和覆盖反馈 |
+| `v1_direct` | 由 LLM 直接生成用例 |
+| `v2_structured` | 结构化建模、用例生成和一致性检查 |
+| `v3_structured_quality` | 结构化建模、质量检查、用例生成和一致性检查 |
+
+使用 `--model` 可临时指定模型。省略 `--out` 时，命令将 JSON 写入标准输出。
 
 ## 测试
 
+从项目根目录运行单元测试和 API 测试。默认使用 `FakeLLM`，跳过需要真实模型服务的 `live` 测试。
+
 ```bash
 cd backend
-uv run pytest            # 22 个单元 / 接口测试，使用 FakeLLM，不消耗 token
+uv run pytest
 ```
 
-## 实验
+## 实验评估
+
+[实验数据集](experiments/datasets/)包含图书借阅、用户注册、在线购物、课程选课和会议室预约 5 个案例。每个案例都附有原始需求和人工编写的参考需求、测试点及问题。
+
+下表摘自 [2026 年 11 月 14 日的实验汇总](experiments/results/main/summary.md)，各项均为 5 个案例的平均值。生成模型为 `DeepSeek-V4.1-Flash`，裁判模型为 `GLM-5.3-Flash`。
+
+| 指标 | B 组 · 直接生成 | C 组 · 完整流程 |
+| --- | ---: | ---: |
+| 测试点覆盖率 | 79.52% | 95.10% |
+| 测试用例有效率 | 99.50% | 94.53% |
+| 重复用例率 | 2.50% | 0.75% |
+| 测试设计耗时 | 35.82 秒 | 124.12 秒 |
+
+与直接生成相比，完整流程的测试点覆盖率提高了 15.58 个百分点，平均多用 88.30 秒。裁判模型的判定仍需人工抽查。评估口径和消融实验见[实验说明](docs/experiment.md)。
+
+<details>
+<summary>运行对比实验与消融实验</summary>
+
+从根目录执行以下命令。实验将实际调用生成模型和裁判模型，请先确认网关支持所选模型。
 
 ```bash
 cd backend
 uv run python ../experiments/run_experiments.py --judge-model GLM-5.3-Flash
 ```
 
-5 个案例（图书借阅、用户注册、在线购物、课程选课、会议室预约）均附带人工编制的参考需求、参考测试点与参考问题。实验设计、指标定义与最新结果见 [docs/experiment.md](docs/experiment.md) 和 `experiments/results/main/summary.md`。实验组 A（人工设计）需由小组成员手工完成，见 `experiments/manual/README.md`。
+结果保存在 `experiments/results/<时间戳>/`。A 组由成员独立编写用例，脚本只读取已有的人工数据，具体要求见[人工实验说明](experiments/manual/README.md)。
 
-## 目录结构
+</details>
 
-```
-ReqTestAI/
-├── backend/
-│   ├── reqtestai/
-│   │   ├── metamodel.py        # 结构化需求元模型（核心制品）
-│   │   ├── llm/                # OpenAI 兼容客户端、结构化输出修正回路、分任务 Prompt
-│   │   ├── engine/             # 与存储无关的处理引擎：分析、质量检查、测试设计、生成、去重、覆盖、流水线
-│   │   ├── services/           # 持久化、交互式工作流、后台任务、报告导出
-│   │   ├── api/                # RESTful 接口
-│   │   ├── db/                 # SQLAlchemy 实体
-│   │   ├── evaluation.py       # 实验评估（LLM 裁判）
-│   │   └── main.py / cli.py
-│   └── tests/
-├── frontend/                   # Vue 3 前端
-├── experiments/
-│   ├── datasets/               # 5 个案例：requirements.md + reference.json
-│   ├── manual/                 # 实验组 A 人工用例模板
-│   ├── results/                # 实验结果
-│   └── run_experiments.py
-└── docs/                       # 设计文档
-```
+## 项目结构
 
-## 文档
+| 目录 | 内容 |
+| --- | --- |
+| [`backend/reqtestai/`](backend/reqtestai/) | FastAPI 服务、[需求元模型](backend/reqtestai/metamodel.py)、[处理引擎](backend/reqtestai/engine/)、模型客户端与 SQLAlchemy 数据层 |
+| [`backend/tests/`](backend/tests/) | 引擎单元测试、API 测试与模型替身 |
+| [`frontend/src/`](frontend/src/) | Vue 3、Vite、Element Plus 和 ECharts 构建的 Web 界面 |
+| [`experiments/`](experiments/) | 数据集、人工用例模板、实验脚本和评估结果 |
+| [`docs/`](docs/) | [系统设计](docs/design.md)和[实验说明](docs/experiment.md) |
+| [`assets/`](assets/) | 项目图标、覆盖率分析截图、流程图及其 draw.io 源文件 |
 
-- [系统设计](docs/design.md)：架构、元模型、流水线、数据库、接口
-- [实验说明与结果](docs/experiment.md)
-
-## 小组成员
-
-李炎佳 · 谌卓凡 · 徐一凯　　指导教师：姜宇
+项目数据默认保存在本地 SQLite 数据库 `data/reqtestai.db`。

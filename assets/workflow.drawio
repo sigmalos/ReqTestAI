@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="reqtestai-workflow" name="ReqTestAI 处理流程">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1280" pageHeight="480" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="input" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#F4F8FD;strokeColor=#AAC5DF;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="32" y="80" width="208" height="130" />
+        </mxCell>
+        <mxCell id="input-icon" parent="input" vertex="1" style="shape=stencil(rZPREoIgEEW/hndcxpqezf6DFJMsYJTS/j5wnTGtnHB6wd3L2Z3rAoQlTcmNIEBbwvYEgIFbXFpOU94YkVnUCtmJHOXG1roSrcztwEtVilpav8tSwpIjz6pTrW/KFVACB1QLXYtB7fOLVOKspXJM/+lbDVXwWujBjBsn+fUrZrj346Orvvuf65CNkXtgBh+aj2y0C4BhO4EjGkKzZTpeD89Nu2AcDZ7dL2MLGsUMDhvFG73WMZ223SybgGX6PyYC71vg2blg/qqchI+bpU8=);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#21649D;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="input-name" parent="input" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#173D60;" value="自然语言需求">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="input-detail" parent="input" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#425D75;" value="输入文本或上传文件">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="understand" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#F4F8FD;strokeColor=#AAC5DF;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="284" y="80" width="208" height="130" />
+        </mxCell>
+        <mxCell id="understand-icon" parent="understand" vertex="1" style="shape=stencil(rZLREoIgEEW/hneFqclns/8gxSQNGKC0v28RKrFJe+gFudez63VnEclNQxVDOOkR2SOMCYYDZBNLahQrrfdqPrDK28Zq2bKeVzbwXDRMc+vekgKR/EjL9qTlVUBBgvDBu7XULLij7rhgZ8kFMONjbBWq8LTQgSVVYLnzK6aoy+NuF3lzPzd41iEOvMcyaj+hs5jOZjRc3h/yk/glxC7qmqaLGdIV+j8ZtssZNsv0SgbWdVyZ6VzjsXoV1g/H6/eUr2af7eEyXyew/FaT4gE=);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#21649D;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="understand-name" parent="understand" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#173D60;" value="需求理解">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="understand-detail" parent="understand" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#425D75;" value="拆分需求并提取规则">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="model" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#1F4E79;strokeColor=#1F4E79;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="536" y="80" width="208" height="130" />
+        </mxCell>
+        <mxCell id="model-icon" parent="model" vertex="1" style="shape=stencil(tVTbEoIgEP0a3nWZcXo3+w8yTLKAQQv7+0CYMcxLWb3g7uHs4bCACKd1SSRFEGmEtwgAgxlMWoYpqSXNG4cVrKUHB9eNEhXV7NB4PuMlVayxszhDON2TvDoqceWmIEKwc2ghFPVol58ZpyfBuOF0n07KV8FzoSXmRBrIjpM0SawfG13EzW6uddw4ccS7T6MR+Wl2MmCboF/IdeIdE6EqwKyHBQsh+Sv2i5GV21vq2myPPzWh7KXsxeJQzGU6PGx/UTeDhZa0YdSnDsRWSsd/1P6tbxMMn66B3B8EZw8=);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#FFFFFF;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="model-name" parent="model" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#FFFFFF;" value="结构化需求模型">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="model-detail" parent="model" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#E2F1FF;" value="条件、约束与预期行为">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="quality" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#F4F8FD;strokeColor=#AAC5DF;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="788" y="80" width="208" height="130" />
+        </mxCell>
+        <mxCell id="quality-icon" parent="quality" vertex="1" style="shape=stencil(lZPdFoIgDMefhnsd9nVt9h6kmGSJBynt7QNnx/Ckxg1u87fxHwNC46ZgNScQtIQeCQAFsxi3cF3W1DzVGMtFxzMMN1rJkrci0wMvqoIroe1fmhAan1laXpR8VCYhIHDCaC4VH6K9fxMVv0pRGab/9KWGLPhOtGDKahOy6yxWM6vHWnf5tM11yIZbBF/owo/qIwx7B975wJ+N5uiJjhUh4NLLSiY90mCZDnxqe8mOfE4k8jjrlSkaY5w/XtC/7oZ7EuFmWcOku4PPBMPQT7Ixpi/GhPDh0uQN);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#21649D;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="quality-name" parent="quality" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#173D60;" value="质量检查">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="quality-detail" parent="quality" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#425D75;" value="识别歧义与冲突">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="design" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#F4F8FD;strokeColor=#AAC5DF;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="1040" y="80" width="208" height="130" />
+        </mxCell>
+        <mxCell id="design-icon" parent="design" vertex="1" style="shape=stencil(rVPbEoIgEP0a3nVxujyb/QcpJlngIKX9fSDMGJhONr3g7vHs4bCwCKdtRRqKIOoQPiAADHrRaeWnpG1orixWsp4WFm6VFDXtWKEcn/GKSqbMX5whnJ5IXp+luHNdECE4WrQUkjp0yK+M04tgXHOGzyDlquC90BBz0mjIrLO0hhg/JrqJhzlc705jeU+bxfEH9ZEM+2W2DsZ9bCPWezAF33uYsH/0EIMnmyx6CMiw+5OHrd/ezbKJ4DJCE0HbEp+N11mW5qnPXJhTdtMCG29aJp2causgfP0askOIsxc=);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#21649D;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="design-name" parent="design" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#173D60;" value="测试设计建议">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="design-detail" parent="design" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#425D75;" value="边界值、等价类、决策表">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="scenario" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#F4F8FD;strokeColor=#AAC5DF;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="1040" y="270" width="208" height="130" />
+        </mxCell>
+        <mxCell id="scenario-icon" parent="scenario" vertex="1" style="shape=stencil(tZPdEoIgEIWfhntbxrJrs/cgxSQNGLS0tw+Exp/KLKcb2D1+e9h1AOGwzIikCLwa4R0CwKAXnWbDlJSSxpXVUtbQxMplpUROa5ZUjmc8o4pV5iuOEA4PJM6PSly4LvAQ7K2aCkWd2uYF4/QkGNdMu7VWrgr6hQaMidSSWd9ikph+THQWVzNcY9mt5W42W61fuHfwyl9AbyZhgElYB90E9hfPmW5Rw+B/0/ET/aFlWhRMlv3Th606d3cHg8EVDEZHzXAfdYv/6v6Y5Ud7HYyfg5bsq8TRHQ==);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#21649D;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="scenario-name" parent="scenario" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#173D60;" value="测试场景">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="scenario-detail" parent="scenario" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#425D75;" value="正常、边界、异常等">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="cases" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#F4F8FD;strokeColor=#AAC5DF;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="788" y="270" width="208" height="130" />
+        </mxCell>
+        <mxCell id="cases-icon" parent="cases" vertex="1" style="shape=stencil(rZTbEoIgEIafhntZ7HRt9h5kmHQQBy3r7QNhxsDCDt4gu3678/OLi0hSF7RiCKIWkTUCIKAWFRZuSOuKZY3J5fzGdiZdN1IcWct3jeV5WTDJG/2WpIgkW5od91JcSlUQIdiYbC4ks9kuPvGSHQQvFdM9ula2Cp4LNZjRSqX0+harqNajd2dx1Ye7GRZHBrybcPaiew/PfmZJFIRh8Qcd1gEQhNWmt8Z8u09sWzlNcRyUgLFLz8N07NIwjWK8/EYykDA9iW3gHy1oG4yY7NoG/hWaxrYRyZ5tA3pEhNQD5d2vaXu17rWwQ8a/UsPeauPPGJUyo46kDw==);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#21649D;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="cases-name" parent="cases" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#173D60;" value="测试用例">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="cases-detail" parent="cases" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#425D75;" value="步骤、数据与预期结果">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="review" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#F4F8FD;strokeColor=#AAC5DF;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="536" y="270" width="208" height="130" />
+        </mxCell>
+        <mxCell id="review-icon" parent="review" vertex="1" style="shape=stencil(pZPREoIgEEW/hndZyqlns/8gxSQLHKS0vw+EMiytqRdgr2fv7MKKSNKUtGYIohaRDQIgYBYTlmFIm5pl2mkF71ju5EYrWbGW59rzXJRMcW2/khSRZEezaq/kWZiECMHWqYVUzKt9fOSCHSQXhum33spnwXOiBTNaG8muk1hNbT32dJIX21znWIwdeHXh8o37AJOfWVjPwoD/oRcj2hyGdt17fHUVcWCLYb6IKKTjeTr0Hvf3oWJlB23qyXyZfljxKhjW+1U9rF7NzWE8fEZy/wBJbw==);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#21649D;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="review-name" parent="review" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#173D60;" value="一致性检查">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="review-detail" parent="review" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#425D75;" value="核对需求并补充遗漏">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="coverage" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#EFFAF7;strokeColor=#76B8AE;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="284" y="270" width="208" height="130" />
+        </mxCell>
+        <mxCell id="coverage-icon" parent="coverage" vertex="1" style="shape=stencil(rZPdDoMgDIWfhnss+4nXzr0HU5zMDYiy6d5+RUg2TDQz8Qbaw9fmlABhWVdzIwjQnrATAWCAC6Z1nPLOiMJ6rZKDKL3c2VY3opelDbxUtWildacsJyy78KK5tvqpsIASOHu10q0I6pjfpRI3LRUy4za2ClXwW+jAghuU3DqLGe78uOihX264IUzjuXeURc3nWEiXYbpMY/D15C/tH79p3HXZcAwnh20sJMc1HiZ0QrcxAfs1Jib0bp0HDKbPEyX/S1j+AQ==);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#107A6E;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="coverage-name" parent="coverage" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#105D55;" value="覆盖分析">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="coverage-detail" parent="coverage" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#285F59;" value="识别未覆盖或部分覆盖项">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="supplement" parent="1" vertex="1" style="rounded=1;arcSize=10;fillColor=#EFFAF7;strokeColor=#76B8AE;strokeWidth=1.8;html=0;container=1;collapsible=0;recursiveResize=1;" value="">
+          <mxGeometry as="geometry" x="32" y="270" width="208" height="130" />
+        </mxCell>
+        <mxCell id="supplement-icon" parent="supplement" vertex="1" style="shape=stencil(nZPdEoIgEIWfhttGd8uma6v3IMUkSxi1tLcPxMbQ/L2B3cO3O4dlIOjnMZWMgFMSPBIABLWoNLZTmksWFEaLeMVCI+dFJhJW8rBoeJ7GLOOFPsUTQf9Cg+SaiWeqChwCZ6NGImONWud3nrKb4Kli6q1u1VTBb6EGAyqVpNdBTFLtR0cP8dKXqwzrGe5tMvjTvGX1wXx4b8GHJTA6o7S3Hu56VkE7GfN0c6a2bBLO+kl04ZV+Xdfq6k54gHF6rQlvs7Mb41cYMNKrgG2vYsKMCrpfS0nmh+PpAw==);movable=0;resizable=0;rotatable=0;connectable=0;fillColor=none;strokeColor=#107A6E;strokeWidth=2.3;" value="">
+          <mxGeometry as="geometry" x="87" y="15" width="34" height="34" />
+        </mxCell>
+        <mxCell id="supplement-name" parent="supplement" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=1;fontSize=23;fontColor=#105D55;" value="测试补充">
+          <mxGeometry as="geometry" x="0" y="54" width="208" height="30" />
+        </mxCell>
+        <mxCell id="supplement-detail" parent="supplement" vertex="1" style="text;fillColor=none;strokeColor=none;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;movable=0;resizable=0;rotatable=0;connectable=0;fontStyle=0;fontSize=17;fontColor=#285F59;" value="补齐缺失的测试用例">
+          <mxGeometry as="geometry" x="0" y="87" width="208" height="30" />
+        </mxCell>
+        <mxCell id="input-to-understand" parent="1" edge="1" source="input" target="understand" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="understand-to-model" parent="1" edge="1" source="understand" target="model" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="model-to-quality" parent="1" edge="1" source="model" target="quality" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="quality-to-design" parent="1" edge="1" source="quality" target="design" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="design-to-scenario" parent="1" edge="1" source="design" target="scenario" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="scenario-to-cases" parent="1" edge="1" source="scenario" target="cases" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cases-to-review" parent="1" edge="1" source="cases" target="review" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="review-to-coverage" parent="1" edge="1" source="review" target="coverage" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#3F6789;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="coverage-to-supplement" parent="1" edge="1" source="coverage" target="supplement" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#11796C;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="quality-to-understand" parent="1" edge="1" source="quality" target="understand" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#21649D;exitX=0.5;exitY=0;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontColor=#21649D;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=4 3;" value="  需求澄清回路 · 根据用户答复重新分析  ">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="892" y="32" />
+              <mxPoint x="388" y="32" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="supplement-to-coverage" parent="1" edge="1" source="supplement" target="coverage" style="edgeStyle=none;rounded=1;arcSize=14;endArrow=block;endFill=1;endSize=4;strokeWidth=2.6;strokeColor=#11796C;exitX=0.5;exitY=1;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;fontFamily=PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;html=0;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontColor=#11796C;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=4 3;" value="  覆盖反馈回路  ">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="136" y="448" />
+              <mxPoint x="388" y="448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
